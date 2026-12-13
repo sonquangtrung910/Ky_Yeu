@@ -58,10 +58,8 @@ h1,h2{font:italic 600 clamp(44px,5.5vw,83px)/1.08 Book,Georgia,serif;letter-spac
 .when{border-block:1px solid #cabb9b;margin:20px 0 13px;padding:13px 0;font-size:15px}.when strong{font:italic 600 clamp(30px,4vw,42px) Book;display:block;color:var(--rose)}.when div{letter-spacing:.07em;font-size:12px}.tools{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:19px}
 .margin{position:absolute;top:22%;width:min(14vw,170px);left:max(3%,calc(50% - 540px));transform:rotate(-6deg);box-shadow:0 7px 14px #46381817}.margin.right{left:auto;right:max(3%,calc(50% - 540px));transform:rotate(8deg);top:53%}.margin img{width:100%;display:block}
 
-#camera{position:absolute;right:10%;top:14%;width:124px;height:88px;background:linear-gradient(#fff8ea 36%,#356179 37% 86%,#f4e4cf 87%);border-radius:13px;box-shadow:0 4px #ac896f,0 8px #89664b,0 15px 14px #644c3138;transform:perspective(440px) rotateY(-14deg) rotateX(14deg) rotateZ(8deg);transform-style:preserve-3d}
-#camera:before{content:'';position:absolute;left:30%;top:22%;width:41%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#476a79 10%,#151823 27%,#394249 43%,#181822 46%,#313c45 56%,#ddcdb8 57%,#fff 68%,#6d5146 69%);box-shadow:1px 4px 1px #393538;transform:translateZ(10px)}#camera:after{content:'';position:absolute;left:12px;top:10px;width:13px;height:13px;background:#be4f57;border-radius:50%;box-shadow:80px 1px 0 2px #383d4c}
-#camera span{position:absolute;top:122%;width:150%;left:-25%;font:22px Hand}#camera:active{transform:rotate(6deg) translateY(4px)}#letter:focus{outline:0}
-@media(max-width:1050px){.margin{display:none}#camera{position:relative;inset:auto;width:100px;height:74px;margin:40px auto 15px}#camera:after{box-shadow:64px 1px 0 2px #383d4c}}
+#letter:focus{outline:0}
+@media(max-width:1050px){.margin{display:none}}
 @media(max-width:760px){#cover{height:max(100svh,640px)}.nav{top:10px}.nav button{font-size:11px;min-height:44px}.intro{top:11%}.intro h1{font-size:clamp(38px,10.8vw,70px);margin:8px auto}.name{font-size:28px}#mail{width:min(58vw,35svh);top:45%}#gate{width:min(159%,101svh);bottom:1%}.tape{width:clamp(68px,21vw,115px);left:5%;top:58%;font-size:14px;padding:4px}.tape:before{top:-7px;height:15px}.lamp{right:6%;width:clamp(50px,14vw,80px);top:57%}.s1{left:8%;top:35%}.s2{right:7%;top:42%}.s3{top:28%;right:18%}.tap{font-size:21px}.sheet{padding-top:34px}.sheet h2{font-size:clamp(34px,9vw,49px)}.copy{font-size:14px;line-height:1.75}.when{font-size:14px}.tools .primary,.tools .secondary{min-height:44px}#skip{top:24%}}
 @media(max-width:760px) and (min-aspect-ratio: 3/5){#gate{width:104%}.tape{top:37%;left:3%;width:16vw}.lamp{top:37%;right:3%;width:12vw}#mail{top:47%;width:42vw}.s1,.s2{display:none}}
 @media(max-height:590px) and (orientation:landscape){#cover{height:600px}.intro h1{font-size:49px}#mail{width:234px}#gate{width:680px}.tape{width:100px;top:31%}.lamp{width:73px;top:32%}}
@@ -104,7 +102,6 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 @keyframes pulse{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}30%{opacity:.85}100%{transform:translate(-50%,-50%) scale(9);opacity:0}}
 #letter{background:linear-gradient(142deg,#b7d4ff,#f1edff 45%,#ffc9de);padding:46px 16px}.sheet{border:none;outline:none;border-radius:30px;box-shadow:0 6px 0 #d6c9f0,0 22px 60px #66558f26}
 .sheet h2{font-size:clamp(28px,3.7vw,44px);margin-top:9px}.when{background:linear-gradient(120deg,#ebf3ff,#ffebf4);border:0;border-radius:18px}.when strong{font:700 29px/1.5 Be;color:#303879;letter-spacing:-.05em}.sign,.salute{color:#a33977}.margin,.margin img{border-radius:16px}
-#camera{background:linear-gradient(#fff 36%,#829cda 37% 86%,#fac2d8 87%);box-shadow:0 4px #cb94c4,0 8px #a083ae,0 15px 14px #63539838}
 #cover .orb{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 29% 22%,white 0 3%,#ffffff3d 12%,transparent 33%),radial-gradient(circle at 70% 66%,#a2bcffb5,transparent 62%),linear-gradient(125deg,#a8c5fd80,#ff9eca99 65%,#fff);box-shadow:inset -3px -5px 9px #a984ec66,inset 2px 3px 5px white,0 9px 18px #6264ba22;animation:drift 5s ease-in-out infinite alternate}
 .o1{width:6vmin;left:8%;top:19%}.o2{width:10vmin;right:19%;top:74%;animation-delay:-2s!important}.o3{width:4vmin;left:20%;top:77%;animation-delay:-1s!important}
 @keyframes drift{to{transform:translateY(-17px) rotate(28deg)}}
@@ -118,6 +115,17 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 #mail:focus-visible{outline-offset:10px;outline-color:#6a65ac}
 @media(max-width:760px) and (max-height:750px){.tape{left:4%;top:65%}.lamp{right:4%;top:65%}#mail{top:45%;width:56vw;max-width:32svh}.tap{top:122%}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.tape{left:6%}.lamp{right:6%}#mail{width:42vw}.intro h1{font-size:8.8vw}}
+#invite{position:relative;isolation:isolate}
+.flying .nav{opacity:0;transition:opacity .35s}
+#invite.landing #cover{position:absolute;inset:0}
+#plane{left:0;top:0;will-change:transform}
+#flight{overflow:visible}
+#flight[hidden]{display:none}
+#plane i:first-child{background:linear-gradient(164deg,#a6c7ff,white 56%,#94ade4)}
+#plane i:nth-child(2){background:#858acb}
+#plane i:last-child{background:linear-gradient(-14deg,#f9abce,#fff0f9 52%,white)}
+#skip{top:8svh;min-height:44px}
+.landing #letter{z-index:5}
 </style></head><body data-guest>
 
 <main hidden id="invite">
@@ -129,8 +137,16 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 <button class="tape" id="photo"><img alt="SEVENTEEN đủ 13 thành viên">OT13 ♡</button>
 <button class="lamp" id="lamp" aria-label="Xem sticker bó hoa và lightstick"><img alt="Bó hoa và lightstick"></button>
 <button id="mail" aria-label="Mở thư mời kỷ yếu của Trần Minh Ánh"><span class="envelope"><span class="note">Gửi cậu,</span><span class="side"></span><span class="pocket"></span><span class="flap"></span><span class="seal"><img id="bong" alt=""></span></span><span class="tap">Chạm Carat Bong để mở thư</span></button>
-<svg id="flight" aria-hidden="true"><path id="trail" stroke="#677ae1" stroke-width="2" fill="none" stroke-dasharray="6 7" stroke-linecap="round"/></svg>
-<div id="plane" hidden><i></i><i></i><i></i></div><button id="skip" hidden>Bỏ qua hoạt cảnh</button></section>
+</section>
+<svg id="flight" aria-hidden="true" hidden>
+<defs>
+ <linearGradient id="sky"><stop stop-color="#789de9"/><stop offset=".55" stop-color="#bc88cf"/><stop offset="1" stop-color="#ec87b7"/></linearGradient>
+ <mask id="wake-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+  <path id="wake" fill="none" stroke="white" stroke-width="6"/>
+ </mask>
+</defs>
+<path id="trail" mask="url(#wake-mask)" stroke="url(#sky)" stroke-width="2" fill="none" stroke-dasharray="6 7" stroke-linecap="round"/></svg>
+<div id="plane" hidden><i></i><i></i><i></i></div><button id="skip" hidden>Bỏ qua hoạt cảnh</button>
 <section id="letter" tabindex="-1" hidden>
 <button class="margin" id="ribbon"></button><button class="margin right" id="flower"></button>
 <article class="sheet">
@@ -143,7 +159,6 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 <div class="sign">Trần Minh Ánh</div>
 <div class="tools"><button class="secondary" id="where">Điểm hẹn</button><a id="ics" class="primary" download="Ky-yeu-Minh-Anh.ics">Lưu vào lịch</a><button id="again" class="secondary">Mở lại thư</button></div>
 </article>
-<button id="camera" aria-label="Xem ảnh nhóm OT13"><span>Xem ảnh nhóm</span></button>
 </section>
 </main>
 <dialog id="zoom"><footer><strong id="zoomtitle"></strong><button id="close">Đóng ×</button></footer><img alt="" id="big"><p id="place" hidden style="padding:24px;font-size:18px">Trường THPT Nguyễn Huệ</p><a id="source" href="#" target="_blank" rel="noopener">Xem Ghim gốc ↗</a></dialog>
@@ -155,7 +170,7 @@ const url=i=>'https://www.pinterest.com/pin/'+items[i][3]+'/';
 function zoom(i){$("place").hidden=true;$("big").hidden=false;$('big').src=items[i][4];$('big').alt=$('zoomtitle').textContent=items[i][1];$('source').hidden=false;$('source').href=url(i);$('zoom').showModal()}
 $('close').onclick=()=>$('zoom').close()
 const guest=true;function render(){
- const ids=chosen(),extra=ids.filter(i=>!pref.includes(i));$('camera').hidden=!ids.includes(1);$('bong').hidden=!ids.includes(2);document.querySelector('.tap').textContent=ids.includes(2)?'Chạm Carat Bong để mở thư':'Chạm phong bì để mở thư';
+ const ids=chosen(),extra=ids.filter(i=>!pref.includes(i));$('bong').hidden=!ids.includes(2);document.querySelector('.tap').textContent=ids.includes(2)?'Chạm Carat Bong để mở thư':'Chạm phong bì để mở thư';
  for(const [id,i] of [['photo',1],['lamp',8],['ribbon',extra[0]??0],['flower',extra[1]??5]]){
  let b=$(id);b.hidden=!ids.includes(i);if(!b.querySelector('img'))b.innerHTML='<img alt="'+items[i][1]+'">';b.querySelector('img').src=items[i][4];b.onclick=()=>zoom(i)
  }
@@ -175,11 +190,41 @@ function petals(n){
  const a=el.animate([f(x,-4,0,0),f(x+5,16,125,.9),f(x+d-6,41,240,.82),f(x+d+4,67,420,.68),f(x+d,101,610,0)],{duration:3050+Math.random()*2100,delay:i?Math.random()*1300:0,easing:'linear'})
  a.onfinish=()=>el.remove()
  }}
-let raf,timer;
-function stop(){document.querySelectorAll('#cover>b').forEach(el=>el.remove());clearTimeout(timer);cancelAnimationFrame(raf);$('plane').hidden=true;$('trail').setAttribute('d','');$('skip').hidden=true}
+let timer
+const motion = new Set()
+function play(node, frames, duration, delay=0, easing='linear'){
+ const animation=node.animate(frames,{duration,delay,easing,fill:'both'})
+ motion.add(animation)
+ return animation
+}
+function stop(){
+ clearTimeout(timer)
+ for(const a of motion){a.onfinish=null;a.cancel()}
+ motion.clear()
+ document.querySelectorAll('#cover>b').forEach(el=>el.remove())
+ $('invite').classList.remove('landing')
+ $('flight').setAttribute('hidden','')
+ $('plane').hidden=$('skip').hidden=true
+ $('letter').inert=false
+ $('cover').inert=false
+}
 function clearPetals(){document.querySelectorAll('.petal').forEach(el=>el.remove())}
-function reset(){stop();clearPetals();$('cover').classList.remove('flying');$('cover').hidden=false;$('letter').hidden=true;$('mail').disabled=false;scrollTo(0,0);if(!guest)$('mail').focus({preventScroll:true})}
-function openLetter(){stop();$('cover').hidden=true;$('letter').hidden=false;scrollTo(0,0);$('letter').focus({preventScroll:true});if(!reduced())$('letter').querySelector('article').animate([{opacity:0,transform:'perspective(900px) rotateX(-16deg) translateY(40px)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'})}
+function reset(){
+ stop()
+ clearPetals()
+ $('cover').classList.remove('flying')
+ $('cover').hidden=false
+ $('letter').hidden=true
+ $('mail').disabled=false
+ scrollTo(0,0)
+ if(!guest)$('mail').focus({preventScroll:true})
+}
+function openLetter(){
+ stop()
+ $('cover').hidden=true
+ $('letter').hidden=false
+ $('letter').focus({preventScroll:true})
+}
 function burst(){
 for(let i=0;i<26;i++){
  let v=document.createElement("b"),t=i*Math.PI*2/26,r=(.2+Math.random()*.31)*Math.min(innerWidth,innerHeight)
@@ -189,21 +234,73 @@ for(let i=0;i<26;i++){
  v.animate([move(0,0),move(.6,1),move(1,0)],{duration:1300+Math.random()*650,delay:180+Math.random()*250,easing:"ease-out"}).onfinish=()=>v.remove()
 }
 }
+// The plane, its fading wake and the card share one timeline.
 function fly(){
- const pl=$('plane'),tr=$('trail'),w=$('cover').clientWidth,h=$('cover').clientHeight,route=document.createElementNS('http://www.w3.org/2000/svg','path');
- route.setAttribute('d','M '+w*.5+' '+h*.26+' C '+w*.02+' 0 '+(-w*.16)+' '+h*.6+' '+w*.25+' '+h*.5+' S '+w*.85+' '+h*.16+' '+w*1.15+' '+h*.46)
- const len=route.getTotalLength(),start=performance.now();pl.hidden=false;
- function loop(now){
- let t=Math.min(1,(now-start)/2600),dist=len*(t*.68+.32*t*t),pt=route.getPointAtLength(dist),nxt=route.getPointAtLength(dist+2),ang=Math.atan2(nxt.y-pt.y,nxt.x-pt.x)
- let path='';for(let j=Math.max(0,dist-w*.44);j<dist;j+=4){const v=route.getPointAtLength(j);path+=(path?'L':'M')+v.x+' '+v.y}
- tr.setAttribute('d',path);pl.style.left=pt.x+'px';pl.style.top=pt.y+'px';pl.style.transform='translate(-50%,-50%) perspective(560px) rotate('+ang+'rad) rotateX('+(Math.sin(t*11)*46)+'deg) scale('+Math.min(t*9,1)*(1+.17*Math.sin(t*13))+')'
- if(t<1)raf=requestAnimationFrame(loop);else openLetter()
- }raf=requestAnimationFrame(loop)
+ if(reduced())return openLetter()
+ const cover=$('cover'), letter=$('letter'), plane=$('plane')
+ const w=cover.clientWidth,h=Math.min(cover.clientHeight,innerHeight)
+ const route=$('trail'), wake=$('wake')
+ const path='M '+w*.5+' '+h*.28+' C '+w*.12+' '+h*.02+' '+(-w*.08)+' '+h*.69+' '+w*.32+' '+h*.55+
+            ' C '+w*.63+' '+h*.4415+' '+w*.78+' '+h*.015+' '+w*1.15+' '+h*.06
+ route.setAttribute('d',path)
+ wake.setAttribute('d',path)
+ $('invite').classList.add('landing')
+ letter.inert=true
+ letter.hidden=false
+ $('flight').removeAttribute('hidden')
+ plane.hidden=false
+ const len=route.getTotalLength(), tail=len*.23, duration=2640
+ wake.setAttribute('stroke-dasharray',tail+' '+(len+1))
+ // Sample once. Unwrap angles at the left turn so the paper never spins backwards.
+ const poses=[], offsets=[]
+ let previous=0
+ for(let i=0;i<=100;i++){
+  const t=i/100, dist=len*(.74*t+.26*t*t)
+  const p=route.getPointAtLength(dist)
+  const a=route.getPointAtLength(Math.max(0,dist-1))
+  const b=route.getPointAtLength(Math.min(len,dist+1))
+  let angle=Math.atan2(b.y-a.y,b.x-a.x)
+  if(i)angle=previous+Math.atan2(Math.sin(angle-previous),Math.cos(angle-previous))
+  previous=angle
+  const bank=36*Math.sin(2*Math.PI*t)*Math.sin(Math.PI*t)
+  const scale=(1-Math.pow(1-Math.min(t*6,1),3))*(.92+.2*Math.sin(t*Math.PI)-.34*t*t)
+  poses.push({transform:'translate3d('+p.x+'px,'+p.y+'px,0) translate(-50%,-50%) rotate('+angle+'rad) rotateX('+bank+'deg) scale('+scale+')'})
+  offsets.push({strokeDashoffset:(tail-dist)+'px'})
+ }
+ play(plane,poses,duration)
+ play(wake,offsets,duration)
+ play($('flight'),[{opacity:0},{opacity:.86,offset:.18},{opacity:.68,offset:.72},{opacity:0}],duration-180)
+ const soft='cubic-bezier(.22,.72,.23,1)'
+ play($('skip'),[{opacity:1},{opacity:0}],320,1510)
+ for(const sticker of cover.querySelectorAll('.tape,.lamp')){
+  play(sticker,[{opacity:1},{opacity:0}],670,1190,'ease-in-out')
+ }
+ play(letter,[{opacity:0},{opacity:1}],900,1520,'ease-in-out')
+ play(letter.querySelector('.sheet'),[
+  {opacity:0,transform:'translate3d(-8px,54px,0)'},
+  {opacity:1,transform:'translate3d(0,0,0)'}
+ ],840,2050,soft)
+ for(const el of letter.querySelectorAll('.margin')){
+  play(el,[{opacity:0},{opacity:1}],650,2190,'ease-in-out')
+ }
+ const finish=play(letter.querySelector('.sign'),[{opacity:0},{opacity:1}],620,2270,'ease-in-out')
+ finish.onfinish=openLetter
 }
-$('mail').onclick=()=>{if(reduced())return openLetter();$('mail').disabled=true;$('cover').classList.add('flying');$('skip').hidden=false;$('skip').focus({preventScroll:true});petals(44);burst();timer=setTimeout(fly,2350)}
-$('skip').onclick=$('direct').onclick=()=>{clearPetals();openLetter()};$('again').onclick=reset;
-$('camera').onclick=()=>{if(!reduced())document.body.animate([{opacity:.25},{opacity:1}],{duration:270});$('zoomtitle').textContent='OT13 · 14.02.2027';$('place').hidden=true;$('big').hidden=false;$('big').src=items[1][4];$('big').alt='SEVENTEEN OT13';$('source').hidden=true;$('zoom').showModal();}
-if(guest){render();document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement===document.body&&!$('cover').hidden&&!$('zoom').open)$('mail').click()})}
+$('mail').onclick=()=>{
+ scrollTo(0,0)
+ if(reduced())return openLetter()
+ $('mail').disabled=true
+ $('cover').classList.add('flying')
+ $('skip').hidden=false
+ $('skip').focus({preventScroll:true})
+ $('cover').inert=true
+ petals(44)
+ burst()
+ timer=setTimeout(fly,2350)
+}
+$('skip').onclick=$('direct').onclick=()=>{clearPetals();scrollTo(0,0);openLetter()}
+$('again').onclick=reset
+if(guest){render();document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement===document.body&&!$('cover').hidden&&!$('zoom').open&&!e.repeat){e.preventDefault();$('mail').click()}})}
 </script></body></html>
 
 <!-- Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro),
