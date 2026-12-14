@@ -900,7 +900,7 @@ body:not(.quiet) .reading #letter .band{animation:satin 11.4s 1.8s ease-in-out i
 
 
 /* ==========================================================================
-   LUXURY 3D ELEVATION · GYRO SPATIAL DEPTH · HAUTE STATIONERY REFINEMENTS
+   LUXURY 3D ELEVATION · HAUTE STATIONERY REFINEMENTS
    ========================================================================== */
 :root{
   --glass-bg: linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,255,255,.46));
@@ -1053,14 +1053,6 @@ body.quiet .music-btn.playing .eq i{animation:none!important;height:9px}
   .music-label{display:none}
   .nav .music-btn{width:40px;padding:0}
 }
-
-/* Subtle iOS Gyroscope permission pill (only shown when iOS needs explicit tap) */
-#tiltBtn, #tiltBtnLetter{
-  color:#434c91;
-  font-size:11.5px;
-  padding:0 12px;
-}
-#tiltBtn svg, #tiltBtnLetter svg{flex-shrink:0}
 
 /* Luxury cover entrance choreography */
 @keyframes luxFadeUp{
@@ -1459,21 +1451,7 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
   background:linear-gradient(135deg, #fff, #ffedf6);
   border-color:#f6c8df;
 }
-.letter-controls #tiltBtnLetter{
-  width:auto;
-  padding:0 10px;
-  border-radius:999px;
-  display:inline-flex;
-  gap:5px;
-  font-size:10.5px;
-  font-weight:600;
-}
-.letter-controls #tiltBtnLetter:before{
-  inset:4px 0;
-  border-radius:999px;
-}
-
-/* Enable subtle silk parallax across all screen sizes when motion is active (for mobile tilt!) */
+/* Enable subtle silk parallax for pointer movement */
 @media(prefers-reduced-motion:no-preference){
   body:not(.quiet) #letter .silk-weave{translate:calc(-12px * var(--mx,0)) calc(-8px * var(--my,0))}
   body:not(.quiet) #letter .silk-pearl{translate:calc(14px * var(--mx,0)) calc(12px * var(--my,0))}
@@ -2695,11 +2673,8 @@ body:not(.quiet) #cover.entering #datebar{animation-name:dateRise}
 .credit{color:#495182ad}
 #letter .letter-controls{top:7px;right:10px;left:10px;gap:0;pointer-events:none}
 #letter .letter-controls button{width:42px;height:42px;pointer-events:auto}
-#letter .letter-controls #tiltBtnLetter{order:2;margin-left:auto;padding:0;justify-content:center}
-#tiltBtnLetter span{display:none}
-#letter .letter-controls #tiltBtnLetter:before{inset:4px}
 #letter .letter-controls #still{order:3}
-#letter .letter-controls #tiltBtnLetter[hidden]~#still{margin-left:auto}
+#letter .letter-controls #still{margin-left:auto}
 #letter .letter-controls [data-song-options]{order:1}
 #letter .letter-controls #musicLetter{order:0}
 #cover .nav [data-song-options]{width:40px;padding:0;justify-content:center}
@@ -2712,7 +2687,6 @@ body:not(.quiet) #cover.entering #datebar{animation-name:dateRise}
  #letter .letter-controls button{width:39px;height:39px}
  #letter .over{padding-top:1px}
  #mail .tap{font-size:13px;padding-inline:13px}
- #tiltBtn{font-size:12px}
 }
 @media(max-width:600px) and (orientation:portrait){
  #cover{height:max(568px,100svh)}
@@ -3016,10 +2990,6 @@ body.quiet #cover :is(#coverShaderCanvas, #coverStageCanvas, #coverCursorGlow, .
 <div id="coverCursorGlow" aria-hidden="true"></div>
 <div class="nav">
   <button id="back" hidden>← Chọn sticker</button>
-  <button type="button" id="tiltBtn" class="pill-btn" hidden aria-label="Bật tương tác nghiêng 3D">
-    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M2 12c0-2.8 1.2-5.2 3-6.8M22 12c0 2.8-1.2 5.2-3 6.8"/></svg>
-    <span>Nghiêng 3D</span>
-  </button>
   <button type="button" id="musicCover" class="pill-btn music-btn" aria-label="Phát nhạc Pinwheel — SEVENTEEN" aria-pressed="false" title="Pinwheel · SEVENTEEN">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="music-label">Pinwheel</span>
@@ -3128,10 +3098,6 @@ body.quiet #cover :is(#coverShaderCanvas, #coverStageCanvas, #coverCursorGlow, .
  <circle fill="white" r="3.2"/><circle fill="white" r="3.2"/>
 </svg>
 <div class="letter-controls">
-  <button id="tiltBtnLetter" type="button" hidden aria-label="Bật tương tác nghiêng 3D" title="Bật nghiêng 3D">
-    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M2 12c0-2.8 1.2-5.2 3-6.8M22 12c0 2.8-1.2 5.2-3 6.8"/></svg>
-    <span>3D</span>
-  </button>
   <button id="musicLetter" type="button" class="music-btn" aria-label="Phát nhạc Pinwheel — SEVENTEEN" aria-pressed="false" title="Pinwheel · SEVENTEEN">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
   </button>
@@ -7340,12 +7306,11 @@ function setupPrism(letter) {
 }
 
 // ============================================================================
-// UNIFIED SPATIAL 3D ENGINE: MOBILE GYROSCOPE TILT + DESKTOP PRECISION POINTER
+// SPATIAL 3D ENGINE: DESKTOP POINTER
 // ============================================================================
 ;(() => {
   const cover = $('cover'), letter = $('letter'), mail = $('mail'), sheet = letter.querySelector('.mount')
   const prism = setupPrism(letter), still = $('still'), calm = $('calm'), zoom = $('zoom')
-  const tiltBtns = [$('tiltBtn'), $('tiltBtnLetter')].filter(Boolean)
   const os = matchMedia('(prefers-reduced-motion: reduce)')
   const isCoarsePointer = matchMedia('(hover: none) and (pointer: coarse)').matches
 
@@ -7354,10 +7319,6 @@ function setupPrism(letter) {
   const clamp = v => Math.max(-1, Math.min(1, v))
 
   let settling = false, release = 0, frame = 0, last = 0, lastHeavyDraw = 0, heavyDirty = false, pointer = null, quiet = false
-  let gyroActive = false, gyroListening = false
-  let baseBeta = null, baseGamma = null
-  let smoothGx = 0, smoothGy = 0
-  let lastGyroTime = 0
 
   function charm(id, heart) {
     const canvas = $(id)
@@ -7379,34 +7340,6 @@ function setupPrism(letter) {
   const accents = document.querySelectorAll('.charm')
   const heart = charm('sugarHeart', true), star = charm('sugarStar', false)
 
-  function setTiltBtnsVisible(show) {
-    for (const b of tiltBtns) b.hidden = !show
-  }
-
-  // Apply normalized tilt vector (nx, ny in [-1, 1]) for phone gyroscope or organic sway
-  function applyTiltVector(nx, ny, strengthScale = 1) {
-    const px = clamp(nx * strengthScale)
-    const py = clamp(ny * strengthScale)
-    target.px = px
-    target.py = py
-    target.x = 50 + 48 * px
-    target.y = 50 + 48 * py
-
-    if (cover.hidden) {
-      // Letter card 3D tilt (luxuriously tactile on mobile tilt, crisp readability)
-      const mobileBoost = isCoarsePointer ? .72 : 1
-      target.rx = -(5.4 * py) * mobileBoost
-      target.ry = (7.4 * px) * mobileBoost
-    } else {
-      // Envelope 3D tilt
-      target.rx = -(10.5 * py)
-      target.ry = (13.8 * px)
-    }
-    target.hx = clamp(px * 1.05)
-    target.hy = clamp(py * 1.05)
-    target.sx = clamp(px * 0.95)
-    target.sy = clamp(py * 0.95)
-  }
 
   // Desktop mouse sampling
   function samplePointer({ x, y }) {
@@ -7439,170 +7372,6 @@ function setupPrism(letter) {
       target[key + 'y'] = clamp(.6 * py + 1.55 * dy * local)
     }
     pose(heart, 'h'); pose(star, 's')
-  }
-
-  // Gyroscope orientation handler with adaptive resting posture & orientation lock awareness
-  function recalibrateGyro() {
-    baseBeta = null
-    baseGamma = null
-    smoothGx=smoothGy=0
-    gyroActive=false
-  }
-
-  function onDeviceOrientation(e) {
-    if (!Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return
-    if (!isCoarsePointer && !gyroActive && e.beta === 0 && e.gamma === 0 && (e.alpha === 0 || e.alpha == null)) return
-    if (reduced() || zoom.open || !$('skip').hidden) return
-
-    // Map sensor axes cleanly for portrait and landscape orientations
-    const screenAngle = (screen.orientation && typeof screen.orientation.angle === 'number')
-      ? screen.orientation.angle
-      : (typeof window.orientation === 'number' ? window.orientation : 0)
-
-    let rawX = e.gamma
-    let rawY = e.beta
-    if (screenAngle === 90) {
-      rawX = e.beta
-      rawY = -e.gamma
-    } else if (screenAngle === -90 || screenAngle === 270) {
-      rawX = -e.beta
-      rawY = e.gamma
-    } else if (screenAngle === 180) {
-      rawX = -e.gamma
-      rawY = -e.beta
-    }
-
-    // Establish natural holding posture baseline automatically
-    if (baseBeta === null || baseGamma === null) {
-      baseGamma=rawX; baseBeta=rawY
-    }
-    // Measure the device relative to its first actual holding angle in either orientation.
-    if(Math.abs(rawX-baseGamma)>110||Math.abs(rawY-baseBeta)>110){
-      recalibrateGyro();return
-    }
-    const stillZone=n=>Math.sign(n)*Math.max(0,Math.abs(n)-1.1)
-    const dGamma=stillZone(rawX-baseGamma), dBeta=stillZone(rawY-baseBeta)
-    baseGamma+=(rawX-baseGamma)*.006
-    baseBeta+=(rawY-baseBeta)*.006
-    // Smooth low-pass filter to remove hand tremor jitter
-    smoothGx += (dGamma - smoothGx) * 0.24
-    smoothGy += (dBeta - smoothGy) * 0.24
-
-    // Soft non-linear curve: lively on small wrist tilt, silky saturation at edges
-    const nx = Math.tanh(smoothGx / 21) * 1.12
-    const ny = Math.tanh(smoothGy / 22) * 1.12
-
-    if (!gyroActive) {
-      gyroActive = true
-      setTiltBtnsVisible(false)
-    }
-    lastGyroTime = performance.now()
-    settling = false
-    applyTiltVector(nx, ny, 1)
-    startLoop()
-  }
-
-  function attachGyro() {
-    if (gyroListening) return
-    gyroListening = true
-    window.addEventListener('deviceorientation', onDeviceOrientation, true)
-  }
-
-  let gyroGestureArmed = false
-  let gyroAttemptedOnGesture = false
-  let touchStartX = 0
-  let touchStartY = 0
-  let touchMoved = false
-
-  function invokeDeviceOrientationPermission() {
-    const DOE = window.DeviceOrientationEvent
-    if (!DOE || typeof DOE.requestPermission !== 'function') {
-      return Promise.resolve('unsupported')
-    }
-    try {
-      // MUST be called synchronously before any await so iOS 13+ Safari sees the active user gesture
-      const result = DOE.requestPermission()
-      return (result && typeof result.then === 'function')
-        ? result.catch(() => 'denied')
-        : Promise.resolve(result)
-    } catch {
-      return Promise.resolve('denied')
-    }
-  }
-
-  function onGyroTouchStart(e) {
-    if (!e.touches || !e.touches.length) return
-    touchStartX = e.touches[0].clientX
-    touchStartY = e.touches[0].clientY
-    touchMoved = false
-  }
-
-  function onGyroTouchMove(e) {
-    if (touchMoved || !e.touches || !e.touches.length) return
-    if (Math.hypot(e.touches[0].clientX - touchStartX, e.touches[0].clientY - touchStartY) > 10) {
-      touchMoved = true
-    }
-  }
-
-  function removeGyroGestureListeners() {
-    if (!gyroGestureArmed) return
-    gyroGestureArmed = false
-    document.removeEventListener('touchstart', onGyroTouchStart, true)
-    document.removeEventListener('touchmove', onGyroTouchMove, true)
-    document.removeEventListener('touchend', onFirstGyroGesture, true)
-    document.removeEventListener('click', onFirstGyroGesture, true)
-    document.removeEventListener('keydown', onFirstGyroGesture, true)
-  }
-
-  function onFirstGyroGesture(e) {
-    if (e.type === 'touchend' && touchMoved) return // Ignore scroll/drag so it does NOT consume the one-shot gesture
-    if (e.type === 'keydown') {
-      if (e.repeat || (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar')) return
-    }
-    if (gyroListening || gyroAttemptedOnGesture) {
-      removeGyroGestureListeners()
-      return
-    }
-    gyroAttemptedOnGesture = true
-    // Disarm synchronously BEFORE requestPermission so valid touchend -> click never double-fires
-    removeGyroGestureListeners()
-    // Never call preventDefault() or stopPropagation() — primary action (#mail, #musicCover, etc.) proceeds normally
-    invokeDeviceOrientationPermission().then(res => {
-      if (res === 'granted') {
-        attachGyro()
-        startLoop()
-      }
-    })
-  }
-
-  function armGyroGestureListeners() {
-    if (gyroGestureArmed || gyroListening || gyroAttemptedOnGesture) return
-    gyroGestureArmed = true
-    document.addEventListener('touchstart', onGyroTouchStart, { capture: true, passive: true })
-    document.addEventListener('touchmove', onGyroTouchMove, { capture: true, passive: true })
-    document.addEventListener('touchend', onFirstGyroGesture, { capture: true, passive: true })
-    document.addEventListener('click', onFirstGyroGesture, true)
-    document.addEventListener('keydown', onFirstGyroGesture, true)
-  }
-
-  // Initialize mobile tilt automatically where supported
-  setTiltBtnsVisible(false)
-  if (typeof window.DeviceOrientationEvent !== 'undefined') {
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      // Attempt silently on page entry; catches both sync throws & rejected Promises
-      invokeDeviceOrientationPermission().then(res => {
-        if (res === 'granted') {
-          attachGyro()
-          startLoop()
-        } else {
-          // Standard iOS 13+ block outside gesture: wait for very first existing interaction
-          armGyroGestureListeners()
-        }
-      })
-    } else {
-      // Android Chrome/Firefox, sensor-enabled browsers, desktop emulation: instant auto-attach
-      attachGyro()
-    }
   }
 
   function paint(drawHeavy = true) {
@@ -7653,7 +7422,7 @@ function setupPrism(letter) {
     if (reduced() || document.hidden || zoom.open) return
 
     const lowCoarse = isCoarsePointer && getPerfTier() === 'low'
-    if (lowCoarse && !gyroActive && !pointer && !settling && last && (now - last) < 30) {
+    if (lowCoarse && !pointer && !settling && last && (now - last) < 30) {
       frame = requestAnimationFrame(tick)
       return
     }
@@ -7661,19 +7430,12 @@ function setupPrism(letter) {
     if (pointer) {
       samplePointer(pointer)
       pointer = null
-    } else if (isCoarsePointer && (!gyroActive || (now - lastGyroTime > 2600))) {
-      // Gentle ambient breathing motion on mobile when gyroscope isn't feeding yet
-      if (!zoom.open && $('skip').hidden) {
-        const t = now * 0.00055
-        if(cover.hidden)Object.assign(target,rest)
-        else applyTiltVector(Math.sin(t)*.34,Math.cos(t*.78)*.26,1)
-      }
     }
 
     const dt = last ? Math.min(64, Math.max(1, now - last)) : 16
     const tau = mail.classList.contains('pressing')
       ? 46
-      : gyroActive ? 74 : (settling ? 165 : 88)
+      : settling ? 165 : 88
     const amount = 1 - Math.exp(-dt / tau)
 
     let changed=false
@@ -7722,7 +7484,7 @@ function setupPrism(letter) {
     settling = cover.hidden && !immediate
     pointer = null
     mail.classList.remove('pressing')
-    if (!gyroActive) Object.assign(target, rest)
+    Object.assign(target, rest)
     if (!immediate && !reduced()) { startLoop(); return }
     cancelAnimationFrame(frame)
     frame = last = lastHeavyDraw = 0
@@ -7738,9 +7500,7 @@ function setupPrism(letter) {
 
   function track(e) {
     if (!e.isPrimary || reduced() || zoom.open || !$('skip').hidden) return
-    // On mobile/touch devices, 3D effects are driven by tilting the phone, NOT touch-dragging!
     if(e.pointerType==='touch'||(isCoarsePointer&&e.pointerType!=='mouse'))return
-    gyroActive = false
     if (cover.hidden) {
       clearTimeout(release)
       release = setTimeout(() => center(), 1650)
@@ -7795,15 +7555,14 @@ function setupPrism(letter) {
   }, passive)
   document.addEventListener('pointercancel', () => {
     mail.classList.remove('pressing')
-    if (!gyroActive) center()
+    center()
   }, passive)
   document.documentElement.addEventListener('pointerleave', e => {
     if (e.pointerType === 'mouse') center()
   }, passive)
-  window.addEventListener('orientationchange', recalibrateGyro, passive)
-  letter.addEventListener('unsealed', () => { recalibrateGyro(); center(true) })
-  letter.addEventListener('reseal', () => { recalibrateGyro(); center(true) })
-  window.addEventListener('blur', () => { if (!gyroActive) center() })
+  letter.addEventListener('unsealed', () => center(true))
+  letter.addEventListener('reseal', () => center(true))
+  window.addEventListener('blur', () => { center() })
   window.addEventListener('resize', () => {
     coverDust.resize()
     letterDust.resize()
@@ -7813,12 +7572,11 @@ function setupPrism(letter) {
     if (document.hidden) {
       cancelAnimationFrame(frame); frame = 0
     } else {
-      recalibrateGyro()
       startLoop()
     }
   })
   document.addEventListener('click', e => {
-    if (mail.contains(e.target) && !gyroActive) center()
+    if (mail.contains(e.target)) center()
     else if (e.target.closest('#photo,#lamp,#disc,#where,#contact')) {
       clearTimeout(release)
       pointer = null
@@ -7827,10 +7585,10 @@ function setupPrism(letter) {
   }, true)
   zoom.addEventListener('close', () => {
     if (zoom.open) return
-    if (!gyroActive) center()
+    center()
     startLoop()
   })
-  window.__getSpatialLoopState = () => ({ frame, gyroActive, gyroListening, settling, lastHeavyDraw })
+  window.__getSpatialLoopState = () => ({ frame, settling, lastHeavyDraw })
 })()
 
 // Backdrop click closes dialog cleanly
