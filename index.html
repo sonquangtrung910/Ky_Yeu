@@ -1877,6 +1877,19 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
   22%{opacity:.82}
   100%{opacity:0; transform:translate(-50%, -50%) scale(3.2)}
 }
+#contactBackdropFx{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+#contactShaderCanvas{
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
 #contactAmbientFx{
   position:fixed;
   inset:0;
@@ -1890,6 +1903,106 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
   height:100%;
   pointer-events:none;
 }
+#contactLaunchLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:3;
+}
+.launch-filaments{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+.launch-filaments .lf-glow{
+  stroke:rgba(255,198,228,.55);
+  stroke-width:7px;
+  filter:blur(4px);
+}
+.launch-filaments .lf-core{
+  stroke:#fff;
+  stroke-width:1.8px;
+  filter:drop-shadow(0 0 6px rgba(166,203,255,.92)) drop-shadow(0 0 10px rgba(255,184,214,.85));
+}
+.launch-filaments .lf-core.lf-b{
+  stroke:#fff4fa;
+}
+.launch-ripple{
+  position:fixed;
+  left:0;
+  top:0;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%, -50%) scale(1);
+  border:1.5px solid rgba(255,255,255,.92);
+  background:radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(255,195,222,.35) 55%, rgba(166,203,255,.12) 100%);
+  box-shadow:0 0 22px rgba(255,184,214,.65), inset 0 0 14px rgba(166,203,255,.5);
+  will-change:transform, opacity;
+}
+.launch-spark,
+.copy-spark{
+  position:fixed;
+  left:0;
+  top:0;
+  pointer-events:none;
+  z-index:5;
+  font-size:12px;
+  line-height:1;
+  color:#fff;
+  text-shadow:0 0 8px #fff, 0 0 14px rgba(255,184,214,.95), 0 0 18px rgba(166,203,255,.85);
+  transform:translate(-50%, -50%);
+  will-change:transform, opacity;
+}
+.copy-spark{
+  font-size:11px;
+}
+.contact-filigree{
+  position:absolute;
+  inset:8px;
+  width:calc(100% - 16px);
+  height:calc(100% - 16px);
+  pointer-events:none;
+  z-index:4;
+  overflow:visible;
+}
+.contact-filigree .filigree-frame{
+  stroke:url(#contactFiligreeGrad);
+  stroke-width:1.15;
+  stroke-opacity:.72;
+  vector-effect:non-scaling-stroke;
+}
+.contact-filigree .filigree-corner{
+  stroke:url(#contactFiligreeGrad);
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.85));
+}
+.contact-specular{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:4;
+  opacity:0;
+  transition:opacity 280ms ease;
+  background:
+    radial-gradient(380px circle at var(--cLightX, 50%) var(--cLightY, 36%), rgba(255,255,255,.42) 0%, rgba(237,232,255,.16) 36%, transparent 72%),
+    linear-gradient(122deg, transparent 28%, rgba(255,255,255,.18) 48%, rgba(255,214,238,.12) 55%, transparent 72%);
+  mix-blend-mode:screen;
+}
+#zoom:not(.contact-desktop) .contact-filigree,
+#zoom:not(.contact-desktop) .contact-specular,
+#zoom.contact-desktop #contactFlash{
+  display:none;
+}
 /* Phase 2: Ascending Modal Reveal & Stagger */
 @media (prefers-reduced-motion:no-preference){
   body:not(.quiet) #zoom[open].contact-mode.contact-rising::backdrop{
@@ -1897,6 +2010,23 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
   }
   body:not(.quiet) #zoom[open].contact-mode.contact-rising .zoom-surface{
     animation:contactModalRise 680ms cubic-bezier(.16, 1, .3, 1) 150ms backwards;
+  }
+  body:not(.quiet) #zoom[open].contact-desktop.contact-rising .zoom-surface{
+    animation:contactDesktopLaunch 640ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  body:not(.quiet) #zoom[open].contact-desktop.contact-rising .portrait-window{
+    animation:contactPortraitPrism 560ms cubic-bezier(.22, 1, .36, 1) 160ms backwards;
+  }
+  body:not(.quiet) #zoom[open].contact-desktop.contact-rising .contact-divider::before,
+  body:not(.quiet) #zoom[open].contact-desktop.contact-rising .contact-divider::after{
+    animation:contactDividerExpand 500ms cubic-bezier(.22, 1, .36, 1) 300ms backwards;
+  }
+  body:not(.quiet) #zoom[open].contact-desktop.contact-closing .zoom-surface{
+    animation:contactDesktopClose 220ms cubic-bezier(.4, 0, .2, 1) forwards;
+    pointer-events:none;
+  }
+  body:not(.quiet) #zoom[open].contact-desktop.contact-closing::backdrop{
+    animation:contactBackdropFadeOut 220ms ease-out forwards;
   }
   body:not(.quiet) #zoom[open].contact-mode.contact-rising .portrait-stage{
     animation:contactChildRise 520ms cubic-bezier(.16, 1, .3, 1) 190ms backwards;
@@ -1942,6 +2072,51 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
 @keyframes contactChildRise{
   0%{opacity:0; transform:translate3d(0, 16px, 0)}
   100%{opacity:1; transform:none}
+}
+@keyframes contactDesktopLaunch{
+  0%{
+    opacity:0;
+    transform:perspective(1380px) translate3d(var(--launch-dx, 0px), var(--launch-dy, 0px), -90px) rotateX(-7deg) scale(0.84);
+    filter:drop-shadow(0 0 28px rgba(255,214,238,.65));
+  }
+  55%{
+    opacity:1;
+  }
+  100%{
+    opacity:1;
+    transform:perspective(1380px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter:none;
+  }
+}
+@keyframes contactPortraitPrism{
+  0%{
+    opacity:0;
+    clip-path:inset(10% 10% 10% 10% round 17px);
+    transform:scale(1.06);
+  }
+  100%{
+    opacity:1;
+    clip-path:inset(0% 0% 0% 0% round 17px);
+    transform:scale(1);
+  }
+}
+@keyframes contactDividerExpand{
+  0%{transform:scaleX(0); opacity:0}
+  100%{transform:scaleX(1); opacity:1}
+}
+@keyframes contactDesktopClose{
+  0%{
+    opacity:1;
+    transform:perspective(1380px) rotateX(var(--cRx, 0deg)) rotateY(var(--cRy, 0deg)) translate3d(0, 0, 0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:perspective(1380px) translate3d(0, 14px, 0) scale(0.96);
+  }
+}
+@keyframes contactBackdropFadeOut{
+  0%{opacity:1}
+  100%{opacity:0}
 }
 .portrait-stage{
   position:relative;
@@ -2176,9 +2351,11 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
 }
 .contact-divider::before{
   background:linear-gradient(90deg, transparent, rgba(156,175,234,.75));
+  transform-origin:right center;
 }
 .contact-divider::after{
   background:linear-gradient(90deg, rgba(225,149,192,.75), transparent);
+  transform-origin:left center;
 }
 #contactCard .contact-list{
   margin-top:0;
@@ -2211,6 +2388,90 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
   background:#3c438b;
   border-color:#3c438b;
   color:#fff;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body:not(.quiet) #zoom.contact-desktop.contact-open .zoom-surface{
+    transform:perspective(1380px) rotateX(var(--cRx, 0deg)) rotateY(var(--cRy, 0deg));
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .contact-specular{
+    opacity:.28;
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-window{
+    clip-path:none;
+    opacity:1;
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-stage{
+    transform-style:preserve-3d;
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-aura{
+    translate:calc(var(--cx, 0) * -8px) calc(var(--cy, 0) * -6px) -14px;
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-frame{
+    transform-style:preserve-3d;
+    transform:translate3d(calc(var(--cx, 0) * 5px), calc(var(--cy, 0) * 4px), 10px);
+    transition:box-shadow .42s var(--ease-luxury);
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-frame:hover{
+    transform:translate3d(calc(var(--cx, 0) * 5px), calc(var(--cy, 0) * 4px - 2px), 12px) scale(1.015);
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-img{
+    transform:translate3d(calc(var(--cx, 0) * -4px), calc(var(--cy, 0) * -3px), 0) scale(1.045);
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-spark{
+    translate:calc(var(--cx, 0) * 9px) calc(var(--cy, 0) * 7px) 22px;
+  }
+  body:not(.quiet) #zoom.contact-desktop.contact-open .portrait-pearl{
+    transform:translate3d(calc(var(--cx, 0) * 7px), calc(var(--cy, 0) * 6px), 18px);
+  }
+}
+#zoom.contact-desktop #contactCard .contact-row{
+  position:relative;
+  overflow:hidden;
+  transition:transform .22s var(--ease-luxury), border-color .22s, box-shadow .22s;
+}
+#zoom.contact-desktop #contactCard .contact-row > *{
+  position:relative;
+  z-index:1;
+}
+#zoom.contact-desktop #contactCard .contact-row::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s ease;
+  background:radial-gradient(220px circle at var(--rowX, 50%) var(--rowY, 50%), rgba(255,198,228,.34) 0%, rgba(166,203,255,.22) 44%, transparent 74%);
+}
+#zoom.contact-desktop #contactCard .contact-row:hover::before{
+  opacity:1;
+}
+#zoom.contact-desktop #contactCard .contact-row:hover{
+  transform:translateY(-2px);
+  border-color:#e8b9d5;
+  box-shadow:inset 0 1px 0 #fff, 0 10px 22px rgba(168,78,132,.14);
+}
+#zoom.contact-desktop #contactCard .contact-row:active{
+  transform:scale(0.985);
+}
+#zoom.contact-desktop #contactCard .contact-icon{
+  transition:transform .24s var(--ease-luxury);
+}
+#zoom.contact-desktop #contactCard .contact-row:hover .contact-icon{
+  transform:rotate(-3deg) scale(1.04);
+}
+#zoom.contact-desktop #contactCard .copy-chip{
+  min-width:112px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+}
+#zoom.contact-desktop #contactCard .copy-check{
+  flex-shrink:0;
 }
 @media (max-width:480px){
   #zoom.contact-mode .zoom-surface{
@@ -2293,8 +2554,15 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
 }
 body.quiet .portrait-window::after,
 body.quiet #contactFlash,
+body.quiet #contactBackdropFx,
 body.quiet #contactAmbientFx,
-body.quiet .contact-motes{
+body.quiet #contactLaunchLayer,
+body.quiet .contact-filigree,
+body.quiet .contact-specular,
+body.quiet .contact-motes,
+body.quiet .launch-ripple,
+body.quiet .launch-spark,
+body.quiet .copy-spark{
   display:none;
 }
 body.quiet .portrait-spark{
@@ -2304,8 +2572,15 @@ body.quiet .portrait-spark{
 @media (prefers-reduced-motion:reduce){
   .portrait-window::after,
   #contactFlash,
+  #contactBackdropFx,
   #contactAmbientFx,
-  .contact-motes{
+  #contactLaunchLayer,
+  .contact-filigree,
+  .contact-specular,
+  .contact-motes,
+  .launch-ripple,
+  .launch-spark,
+  .copy-spark{
     display:none;
   }
   .portrait-spark{
@@ -2618,10 +2893,37 @@ body:not(.quiet) #cover.entering #datebar{animation-name:dateRise}
     <div class="flash-beam"></div>
     <div class="flash-ring"></div>
   </div>
+  <div id="contactBackdropFx" class="contact-backdrop-fx" aria-hidden="true" hidden>
+    <canvas id="contactShaderCanvas"></canvas>
+  </div>
   <div id="contactAmbientFx" class="contact-ambient-fx" aria-hidden="true" hidden>
     <canvas id="contactFxCanvas"></canvas>
   </div>
+  <div id="contactLaunchLayer" class="contact-launch-layer" aria-hidden="true" hidden>
+    <svg class="launch-filaments" fill="none" stroke-linecap="round">
+      <path class="lf-glow lf-a"/>
+      <path class="lf-glow lf-b"/>
+      <path class="lf-core lf-a"/>
+      <path class="lf-core lf-b"/>
+    </svg>
+  </div>
   <div class="zoom-surface">
+    <svg class="contact-filigree" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="contactFiligreeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a6cbff"/>
+          <stop offset="35%" stop-color="#ffffff"/>
+          <stop offset="68%" stop-color="#ffb8d6"/>
+          <stop offset="100%" stop-color="#cbbcf6"/>
+        </linearGradient>
+      </defs>
+      <rect class="filigree-frame" rx="20" ry="20"/>
+      <path class="filigree-corner fc-tl"/>
+      <path class="filigree-corner fc-tr"/>
+      <path class="filigree-corner fc-bl"/>
+      <path class="filigree-corner fc-br"/>
+    </svg>
+    <span class="contact-specular" aria-hidden="true"></span>
     <footer><strong id="zoomtitle"></strong><button type="button" id="close">Đóng ×</button></footer>
   <img alt="" id="big">
   <div id="placeCard" class="modal-card" hidden>
@@ -2730,7 +3032,53 @@ document.addEventListener('click', async e => {
   }
   const prev = btn.dataset.origLabel || (btn.dataset.origLabel = btn.textContent)
   clearTimeout(Number(btn.dataset.copyTimer || 0))
-  btn.textContent = 'Đã sao chép ✓'
+  const z = $('zoom')
+  const isDesktopCopy = Boolean(btn.closest('#contactCard') && z && z.classList.contains('contact-desktop') && !reduced())
+  if (isDesktopCopy) {
+    btn.innerHTML = '<svg class="copy-check" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.6 11.8L12.8 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đã sao chép</span>'
+    const checkPath = btn.querySelector('.copy-check path')
+    if (checkPath && checkPath.animate) {
+      checkPath.style.strokeDasharray = '16'
+      checkPath.style.strokeDashoffset = '16'
+      trackContactAnim(checkPath.animate(
+        [{ strokeDashoffset: '16' }, { strokeDashoffset: '0' }],
+        { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+      ))
+    }
+    if (z) {
+      const r = btn.getBoundingClientRect()
+      const cx = r.left + r.width / 2
+      const cy = r.top + r.height / 2
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('span')
+        spark.className = 'copy-spark'
+        spark.textContent = i % 2 === 0 ? '✦' : '✧'
+        spark.style.left = `${cx}px`
+        spark.style.top = `${cy}px`
+        z.appendChild(spark)
+        if (spark.animate) {
+          const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4
+          const dist = 22 + Math.random() * 22
+          const sx = Math.cos(angle) * dist
+          const sy = Math.sin(angle) * dist
+          const rot = (Math.random() - 0.5) * 140
+          const anim = trackContactAnim(spark.animate(
+            [
+              { transform: 'translate(-50%, -50%) scale(0.35) rotate(0deg)', opacity: 0 },
+              { transform: `translate(calc(-50% + ${(sx * 0.48).toFixed(1)}px), calc(-50% + ${(sy * 0.48).toFixed(1)}px)) scale(1.1) rotate(${(rot * 0.5).toFixed(1)}deg)`, opacity: 1, offset: 0.25 },
+              { transform: `translate(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px)) scale(0.15) rotate(${rot.toFixed(1)}deg)`, opacity: 0 }
+            ],
+            { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' }
+          ))
+          anim.addEventListener('finish', () => spark.remove(), { once: true })
+        } else {
+          spark.remove()
+        }
+      }
+    }
+  } else {
+    btn.textContent = 'Đã sao chép ✓'
+  }
   btn.classList.add('copied')
   btn.dataset.copyTimer = String(setTimeout(() => {
     btn.textContent = prev
@@ -3025,199 +3373,259 @@ window.__soundStudio = soundStudio
 // ============================================================================
 // DIALOGS: STICKERS, ĐIỂM HẸN (83 ĐINH TIÊN HOÀNG) & LIÊN LẠC (TRẦN MINH ÁNH)
 // ============================================================================
+const isDesktopContactShowcase = () =>
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  window.innerWidth > 760
+window.__isDesktopContactShowcase = isDesktopContactShowcase
+
+function getPerfTier() {
+  if (reduced()) return 'minimal'
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData)
+  // Safari and Firefox omit navigator.deviceMemory; default to 8 so capable machines are not downgraded
+  const mem = typeof navigator.deviceMemory === 'number' ? navigator.deviceMemory : 8
+  const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 4
+  if (saveData) return 'low'
+  if (isDesktopContactShowcase()) {
+    // Reserve desktop upfront 'low' for genuinely constrained hardware; rely on FPS watchdog for slow GPUs
+    if (cores <= 2 || mem <= 2) return 'low'
+    return 'high'
+  }
+  if (cores <= 4 || mem <= 3) return 'low'
+  return 'balanced'
+}
+window.__getPerfTier = getPerfTier
+
 let contactRevealTimer = 0
 let contactRiseHandler = null
-let contactFxRaf = 0
-let contactFxLast = 0
-let contactFxFrame = 0
-let contactFxW = 1
-let contactFxH = 1
-let contactFxDpr = 1
-let contactFxTier = ''
-let contactPetals = []
-let contactMotes = []
+let launchLayerTimer = 0
+let closeTimer = 0
+let isContactClosing = false
+let modalTiltRaf = 0
+let modalTiltActive = false
+let modalTiltCx = 0
+let modalTiltCy = 0
+let modalTiltTx = 0
+let modalTiltTy = 0
+let modalTiltLast = 0
+const contactAnims = new Set()
 
-const CONTACT_PETAL_PALETTE = [
-  ['#ffc3de', '#f285b7'], // Rose Quartz
-  ['#ffd9ea', '#ff9fc7'], // Sakura Pearl
-  ['#d6e8ff', '#9dc4ff'], // Serenity Sky
-  ['#ffffff', '#f8efff']  // Ivory Pearl
-]
-const CONTACT_MOTE_COLORS = [
-  '255,255,255',
-  '255,195,222',
-  '198,224,255',
-  '237,232,255'
-]
-
-function getContactFxCounts() {
-  const vw = Math.max(1, window.innerWidth)
-  if (vw >= 920) return { tier: 'desktop', petals: 34, motes: 24 }
-  if (vw >= 601) return { tier: 'tablet', petals: 26, motes: 18 }
-  return { tier: 'phone', petals: 18, motes: 12 }
+function trackContactAnim(anim) {
+  if (!anim) return anim
+  contactAnims.add(anim)
+  const cleanup = () => { contactAnims.delete(anim) }
+  anim.addEventListener?.('finish', cleanup, { once: true })
+  anim.addEventListener?.('cancel', cleanup, { once: true })
+  return anim
 }
 
-function makeContactPetal(i, randomY = false) {
-  const z = 0.35 + Math.random() * 0.65
-  const size = (7.5 + Math.random() * 7.5) * (0.65 + 0.5 * z)
-  return {
-    x: Math.random() * contactFxW,
-    y: randomY ? (-24 + Math.random() * (contactFxH + 24)) : (-16 - Math.random() * 60),
-    z,
-    size,
-    vy: (24 + Math.random() * 28) * (0.6 + 0.65 * z),
-    vx: (Math.random() - 0.35) * 14 * z,
-    swayAmp: 12 + Math.random() * 20,
-    swayFreq: 0.7 + Math.random() * 0.9,
-    phase: Math.random() * Math.PI * 2,
-    rot: Math.random() * Math.PI * 2,
-    vRot: (Math.random() - 0.5) * 1.35,
-    tilt: Math.random() * Math.PI * 2,
-    vTilt: 1.2 + Math.random() * 1.8,
-    kind: i % 2 === 0 ? 'petal' : 'blossom',
-    colors: CONTACT_PETAL_PALETTE[i % CONTACT_PETAL_PALETTE.length],
-    alpha: 0.56 + 0.36 * z
+const ContactFxEngine = (() => {
+  const PETAL_PALETTE = [
+    ['#ffc3de', '#f285b7'], // Rose Quartz
+    ['#ffd9ea', '#ff9fc7'], // Sakura Pearl
+    ['#d6e8ff', '#9dc4ff'], // Serenity Sky
+    ['#ffffff', '#f8efff']  // Ivory Pearl
+  ]
+  const MOTE_COLORS = [
+    '255,255,255',
+    '255,195,222',
+    '198,224,255',
+    '237,232,255'
+  ]
+  const FOCAL = 520
+
+  const VERT_SRC = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos * 0.5 + 0.5;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `
+
+  const FRAG_SRC = `
+    precision mediump float;
+    varying vec2 v_uv;
+    uniform float u_time;
+    uniform vec2 u_resolution;
+    uniform vec2 u_origin;
+    uniform float u_impulse;
+    uniform vec2 u_tilt;
+    uniform vec4 u_cardRect;
+    uniform float u_alpha;
+
+    float sdRoundBox(vec2 p, vec2 b, float r) {
+      vec2 q = abs(p) - b + vec2(r);
+      return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+    }
+
+    void main() {
+      vec2 uv = v_uv;
+      float aspect = u_resolution.x / max(u_resolution.y, 1.0);
+
+      vec2 origAspect = (uv - u_origin) * vec2(aspect, 1.0);
+      float dOrigin = length(origAspect);
+      float waveR = (1.0 - u_impulse) * 1.15;
+      float ring = exp(-pow((dOrigin - waveR) * 11.0, 2.0)) * u_impulse;
+      vec2 radialDir = dOrigin > 0.0001 ? origAspect / dOrigin : vec2(0.0);
+      vec2 dispUv = uv - radialDir * ring * 0.036;
+      vec2 p = (dispUv - 0.5) * vec2(aspect, 1.0);
+
+      vec2 q = p * 2.3 + vec2(u_time * 0.11, -u_time * 0.08) + u_tilt * 0.16;
+      q += 0.28 * vec2(sin(q.y * 2.1 + u_time * 0.35), cos(q.x * 2.0 - u_time * 0.28));
+      float w1 = sin(q.x * 3.1 + cos(q.y * 2.7 + u_time * 0.42));
+      float w2 = cos(q.y * 2.9 - sin(q.x * 2.4 - u_time * 0.36));
+      float caustic = pow(smoothstep(-0.2, 0.95, 0.5 + 0.5 * (w1 * w2)), 2.35);
+
+      vec3 irid = 0.55 + 0.45 * cos(6.28318 * (caustic * 0.68 + 0.15 * dispUv.x + 0.08 * u_tilt.x + vec3(0.02, 0.22, 0.44)));
+      vec3 serenity = vec3(0.651, 0.796, 1.0);
+      vec3 rose = vec3(1.0, 0.765, 0.871);
+      vec3 lavender = vec3(0.929, 0.910, 1.0);
+      vec3 baseCol = mix(serenity, rose, smoothstep(0.15, 0.85, dispUv.x * 0.65 + (1.0 - dispUv.y) * 0.35));
+      vec3 col = mix(baseCol, mix(lavender, irid, 0.45), 0.55 * caustic);
+
+      vec2 cardDiff = (uv - u_cardRect.xy) * vec2(aspect, 1.0);
+      vec2 cardHalf = max(u_cardRect.zw * vec2(aspect, 1.0), vec2(0.02));
+      float sdf = sdRoundBox(cardDiff, cardHalf, min(0.04, min(cardHalf.x, cardHalf.y) * 0.5));
+      float halo = exp(-max(sdf, 0.0) * 10.5) * smoothstep(-0.08, 0.02, sdf + 0.04);
+      vec3 haloCol = mix(vec3(0.95, 0.97, 1.0), vec3(1.0, 0.88, 0.94), 0.5 + 0.5 * sin(u_time * 0.6 + uv.x * 3.14));
+      col = mix(col, haloCol, clamp(halo * 0.55, 0.0, 0.6));
+
+      col += vec3(1.0, 0.96, 0.99) * ring * 0.52;
+
+      float alpha = clamp((0.14 + 0.28 * caustic + halo * 0.22 + ring * 0.42) * u_alpha, 0.0, 0.62);
+      gl_FragColor = vec4(col * alpha, alpha);
+    }
+  `
+
+  let atlas = null
+  let glState = null
+  let ctx2d = null
+  let active = false
+  let mode = 'off'
+  let tier = 'high'
+  let isDesktop = false
+  let rafId = 0
+  let shaderRafId = 0
+  let contextLost = false
+
+  let fxW = 1
+  let fxH = 1
+  let fxDpr = 1
+  let shaderW = 1
+  let shaderH = 1
+
+  let startTime = 0
+  let fadeInStart = 0
+  let fadeOutStart = 0
+  let fadeOutDuration = 0
+  let impulseStart = 0
+  let originPxX = 0
+  let originPxY = 0
+  let originUvX = 0.5
+  let originUvY = 0.5
+  let cardRectUv = [0.5, 0.5, 0.2, 0.3]
+
+  let targetTiltX = 0
+  let targetTiltY = 0
+  let tiltX = 0
+  let tiltY = 0
+
+  let fxLast = 0
+  let fxFrame = 0
+  let dtEma = 16.67
+  let fpsAvg = 60
+  let minDt = 0
+  let burstTimer = 0
+  let burstOriginX = 0
+  let burstOriginY = 0
+
+  let shaderLast = 0
+  let lastShader2d = 0
+
+  let particles3d = []
+  let mobilePetals = []
+  let mobileMotes = []
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v
   }
-}
 
-function makeContactMote(i) {
-  const z = 0.35 + Math.random() * 0.65
-  return {
-    x: Math.random() * contactFxW,
-    y: Math.random() * contactFxH,
-    z,
-    r: (2.2 + Math.random() * 4.4) * (0.7 + 0.4 * z),
-    vy: -(8 + Math.random() * 14) * z,
-    vx: (Math.random() - 0.5) * 12 * z,
-    phase: Math.random() * Math.PI * 2,
-    twinkle: 1.1 + Math.random() * 1.7,
-    color: CONTACT_MOTE_COLORS[i % CONTACT_MOTE_COLORS.length],
-    star: i % 4 === 0
-  }
-}
-
-function seedContactParticles(force = false) {
-  const counts = getContactFxCounts()
-  if (force || counts.tier !== contactFxTier || !contactPetals.length) {
-    contactFxTier = counts.tier
-    contactPetals = Array.from({ length: counts.petals }, (_, i) => makeContactPetal(i, true))
-    contactMotes = Array.from({ length: counts.motes }, (_, i) => makeContactMote(i))
-  }
-  const canvas = $('contactFxCanvas')
-  if (canvas) canvas.dataset.particles = String(contactPetals.length + contactMotes.length)
-}
-
-function resizeContactFx() {
-  const canvas = $('contactFxCanvas')
-  if (!canvas) return
-  contactFxDpr = Math.min(window.devicePixelRatio || 1, 2)
-  contactFxW = Math.max(1, window.innerWidth)
-  contactFxH = Math.max(1, window.innerHeight)
-  canvas.width = Math.round(contactFxW * contactFxDpr)
-  canvas.height = Math.round(contactFxH * contactFxDpr)
-  canvas.style.width = contactFxW + 'px'
-  canvas.style.height = contactFxH + 'px'
-  seedContactParticles(false)
-}
-
-function drawSakuraPetal(ctx, p) {
-  const s = p.size
-  const flutter = Math.cos(p.tilt)
-  const sy = (flutter >= 0 ? 1 : -1) * (0.22 + 0.78 * Math.abs(flutter))
-  ctx.save()
-  ctx.translate(p.x, p.y)
-  ctx.rotate(p.rot)
-  ctx.scale(1, sy)
-  ctx.globalAlpha = p.alpha
-
-  const g = ctx.createLinearGradient(0, -s, 0, s)
-  g.addColorStop(0, p.colors[0])
-  g.addColorStop(1, p.colors[1])
-  ctx.fillStyle = g
-
-  ctx.beginPath()
-  ctx.moveTo(0, s * 0.9)
-  ctx.bezierCurveTo(-s * 0.78, s * 0.42, -s * 0.72, -s * 0.52, -s * 0.22, -s * 0.92)
-  ctx.lineTo(0, -s * 0.64)
-  ctx.lineTo(s * 0.22, -s * 0.92)
-  ctx.bezierCurveTo(s * 0.72, -s * 0.52, s * 0.78, s * 0.42, 0, s * 0.9)
-  ctx.closePath()
-  ctx.fill()
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.48)'
-  ctx.lineWidth = 0.7
-  ctx.stroke()
-  ctx.restore()
-}
-
-function drawSakuraBlossom(ctx, p) {
-  const s = p.size * 0.76
-  const flutter = Math.cos(p.tilt * 0.85)
-  const sy = 0.45 + 0.55 * Math.abs(flutter)
-  ctx.save()
-  ctx.translate(p.x, p.y)
-  ctx.rotate(p.rot)
-  ctx.scale(1, sy)
-  ctx.globalAlpha = p.alpha * 0.92
-
-  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 1.15)
-  g.addColorStop(0, '#ffffff')
-  g.addColorStop(0.45, p.colors[0])
-  g.addColorStop(1, p.colors[1])
-  ctx.fillStyle = g
-
-  for (let k = 0; k < 5; k++) {
-    ctx.save()
-    ctx.rotate((k * Math.PI * 2) / 5)
-    ctx.beginPath()
-    ctx.moveTo(0, 0)
-    ctx.bezierCurveTo(-s * 0.42, -s * 0.35, -s * 0.45, -s * 0.95, -s * 0.12, -s * 1.12)
-    ctx.lineTo(0, -s * 0.88)
-    ctx.lineTo(s * 0.12, -s * 1.12)
-    ctx.bezierCurveTo(s * 0.45, -s * 0.95, s * 0.42, -s * 0.35, 0, 0)
-    ctx.closePath()
-    ctx.fill()
-    ctx.restore()
+  function makeOffscreen(w, h) {
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    return c
   }
 
-  ctx.fillStyle = 'rgba(255, 242, 206, 0.9)'
-  ctx.beginPath()
-  ctx.arc(0, 0, Math.max(1.2, s * 0.18), 0, Math.PI * 2)
-  ctx.fill()
-  ctx.restore()
-}
+  function buildContactSpriteAtlas() {
+    if (atlas) return atlas
+    const petals = PETAL_PALETTE.map(colors => {
+      const c = makeOffscreen(64, 64)
+      const ctx = c.getContext('2d')
+      const s = 22
+      ctx.translate(32, 32)
+      const g = ctx.createLinearGradient(0, -s, 0, s)
+      g.addColorStop(0, colors[0])
+      g.addColorStop(1, colors[1])
+      ctx.fillStyle = g
+      ctx.beginPath()
+      ctx.moveTo(0, s * 0.9)
+      ctx.bezierCurveTo(-s * 0.78, s * 0.42, -s * 0.72, -s * 0.52, -s * 0.22, -s * 0.92)
+      ctx.lineTo(0, -s * 0.64)
+      ctx.lineTo(s * 0.22, -s * 0.92)
+      ctx.bezierCurveTo(s * 0.72, -s * 0.52, s * 0.78, s * 0.42, 0, s * 0.9)
+      ctx.closePath()
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(255,255,255,0.48)'
+      ctx.lineWidth = 1.1
+      ctx.stroke()
+      return c
+    })
 
-function stepContactFx(now) {
-  contactFxRaf = 0
-  const z = $('zoom')
-  const canvas = $('contactFxCanvas')
-  if (!z || !z.open || !z.classList.contains('contact-mode') || !canvas || reduced() || document.hidden) {
-    if (canvas) canvas.dataset.running = 'false'
-    return
-  }
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
+    const blossoms = PETAL_PALETTE.map(colors => {
+      const c = makeOffscreen(72, 72)
+      const ctx = c.getContext('2d')
+      const s = 19
+      ctx.translate(36, 36)
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 1.15)
+      g.addColorStop(0, '#ffffff')
+      g.addColorStop(0.45, colors[0])
+      g.addColorStop(1, colors[1])
+      ctx.fillStyle = g
+      for (let k = 0; k < 5; k++) {
+        ctx.save()
+        ctx.rotate((k * Math.PI * 2) / 5)
+        ctx.beginPath()
+        ctx.moveTo(0, 0)
+        ctx.bezierCurveTo(-s * 0.42, -s * 0.35, -s * 0.45, -s * 0.95, -s * 0.12, -s * 1.12)
+        ctx.lineTo(0, -s * 0.88)
+        ctx.lineTo(s * 0.12, -s * 1.12)
+        ctx.bezierCurveTo(s * 0.45, -s * 0.95, s * 0.42, -s * 0.35, 0, 0)
+        ctx.closePath()
+        ctx.fill()
+        ctx.restore()
+      }
+      ctx.fillStyle = 'rgba(255, 242, 206, 0.92)'
+      ctx.beginPath()
+      ctx.arc(0, 0, Math.max(1.8, s * 0.18), 0, Math.PI * 2)
+      ctx.fill()
+      return c
+    })
 
-  const dt = contactFxLast ? Math.min(0.05, Math.max(0.001, (now - contactFxLast) / 1000)) : 0.016
-  contactFxLast = now
-  const t = now * 0.001
-
-  ctx.setTransform(contactFxDpr, 0, 0, contactFxDpr, 0, 0)
-  ctx.clearRect(0, 0, contactFxW, contactFxH)
-
-  for (const m of contactMotes) {
-    m.y += m.vy * dt
-    m.x += (m.vx + Math.sin(t * 0.7 + m.phase) * 5) * dt
-    if (m.y < -20) { m.y = contactFxH + 20; m.x = Math.random() * contactFxW }
-    if (m.x < -20) m.x = contactFxW + 20
-    if (m.x > contactFxW + 20) m.x = -20
-
-    const alpha = (0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * m.twinkle + m.phase))) * (0.45 + 0.55 * m.z)
-    if (m.star) {
-      const s = m.r * 1.75
-      ctx.save()
-      ctx.translate(m.x, m.y)
-      ctx.fillStyle = `rgba(${m.color},${alpha.toFixed(3)})`
+    const stars = ['#ffffff', '#ffc3de', '#c6e0ff'].map(col => {
+      const c = makeOffscreen(48, 48)
+      const ctx = c.getContext('2d')
+      const s = 15
+      ctx.translate(24, 24)
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 20)
+      g.addColorStop(0, 'rgba(255,255,255,0.65)')
+      g.addColorStop(0.45, 'rgba(237,232,255,0.22)')
+      g.addColorStop(1, 'rgba(255,255,255,0)')
+      ctx.fillStyle = g
+      ctx.beginPath()
+      ctx.arc(0, 0, 20, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = col
       ctx.beginPath()
       ctx.moveTo(0, -s)
       ctx.quadraticCurveTo(0, 0, s, 0)
@@ -3225,65 +3633,1083 @@ function stepContactFx(now) {
       ctx.quadraticCurveTo(0, 0, -s, 0)
       ctx.quadraticCurveTo(0, 0, 0, -s)
       ctx.fill()
-      ctx.restore()
-    } else {
-      const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 2.5)
-      grad.addColorStop(0, `rgba(${m.color},${(alpha * 0.92).toFixed(3)})`)
-      grad.addColorStop(0.45, `rgba(${m.color},${(alpha * 0.35).toFixed(3)})`)
-      grad.addColorStop(1, `rgba(${m.color},0)`)
-      ctx.fillStyle = grad
+      return c
+    })
+
+    const bokeh = [
+      { rgb: '255,255,255', r: 22, mid: 0.72, midStop: 0.42 }, // sharp
+      { rgb: '255,214,234', r: 26, mid: 0.52, midStop: 0.48 }, // medium
+      { rgb: '214,232,255', r: 30, mid: 0.28, midStop: 0.55 }  // wide blur
+    ].map(spec => {
+      const c = makeOffscreen(64, 64)
+      const ctx = c.getContext('2d')
+      ctx.translate(32, 32)
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, spec.r)
+      g.addColorStop(0, `rgba(${spec.rgb}, 0.94)`)
+      g.addColorStop(spec.midStop, `rgba(${spec.rgb}, ${spec.mid})`)
+      g.addColorStop(1, `rgba(${spec.rgb}, 0)`)
+      ctx.fillStyle = g
       ctx.beginPath()
-      ctx.arc(m.x, m.y, m.r * 2.5, 0, Math.PI * 2)
+      ctx.arc(0, 0, spec.r, 0, Math.PI * 2)
       ctx.fill()
+      return c
+    })
+
+    const causticLobes = [
+      'rgba(166,203,255,', // Serenity Sky
+      'rgba(255,195,222,', // Rose Quartz
+      'rgba(237,232,255,'  // Lavender Mist
+    ].map(prefix => {
+      const c = makeOffscreen(256, 256)
+      const ctx = c.getContext('2d')
+      const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
+      g.addColorStop(0, prefix + '0.42)')
+      g.addColorStop(0.45, prefix + '0.18)')
+      g.addColorStop(1, prefix + '0)')
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, 256, 256)
+      return c
+    })
+
+    atlas = { petals, blossoms, stars, bokeh, causticLobes }
+    return atlas
+  }
+
+  function compileShader(gl, type, src) {
+    const sh = gl.createShader(type)
+    if (!sh) return null
+    gl.shaderSource(sh, src)
+    gl.compileShader(sh)
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      gl.deleteShader(sh)
+      return null
+    }
+    return sh
+  }
+
+  function bindContextLostListener(canvas) {
+    if (!canvas || canvas.dataset.glLossBound === 'true') return
+    canvas.dataset.glLossBound = 'true'
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault()
+      contextLost = true
+      if (active && mode === 'webgl') switchTo2DCaustic()
+    })
+  }
+
+  function initWebGLSingleton(canvas) {
+    if (glState && glState.canvas === canvas && glState.gl && !glState.gl.isContextLost()) {
+      return glState
+    }
+    if (contextLost || !canvas) return null
+
+    const opts = {
+      alpha: true,
+      antialias: false,
+      premultipliedAlpha: true,
+      powerPreference: 'low-power'
+    }
+    let gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)
+    if (!gl && ctx2d) {
+      const fresh = document.createElement('canvas')
+      fresh.id = 'contactShaderCanvas'
+      canvas.replaceWith(fresh)
+      ctx2d = null
+      canvas = fresh
+      gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)
+    }
+    if (!gl) return null
+
+    bindContextLostListener(canvas)
+    const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC)
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC)
+    if (!vs || !fs) return null
+
+    const prog = gl.createProgram()
+    gl.attachShader(prog, vs)
+    gl.attachShader(prog, fs)
+    gl.linkProgram(prog)
+    gl.deleteShader(vs)
+    gl.deleteShader(fs)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.deleteProgram(prog)
+      return null
+    }
+
+    const buf = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+
+    const aPos = gl.getAttribLocation(prog, 'a_pos')
+    gl.enableVertexAttribArray(aPos)
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0)
+
+    gl.useProgram(prog)
+    gl.disable(gl.BLEND)
+
+    glState = {
+      canvas,
+      gl,
+      prog,
+      buf,
+      aPos,
+      locs: {
+        u_time: gl.getUniformLocation(prog, 'u_time'),
+        u_resolution: gl.getUniformLocation(prog, 'u_resolution'),
+        u_origin: gl.getUniformLocation(prog, 'u_origin'),
+        u_impulse: gl.getUniformLocation(prog, 'u_impulse'),
+        u_tilt: gl.getUniformLocation(prog, 'u_tilt'),
+        u_cardRect: gl.getUniformLocation(prog, 'u_cardRect'),
+        u_alpha: gl.getUniformLocation(prog, 'u_alpha')
+      }
+    }
+    return glState
+  }
+
+  function ensure2DCausticContext() {
+    let canvas = $('contactShaderCanvas')
+    if (!canvas) return null
+    if (glState && glState.canvas === canvas) {
+      const fresh = document.createElement('canvas')
+      fresh.id = 'contactShaderCanvas'
+      canvas.replaceWith(fresh)
+      glState = null
+      ctx2d = null
+      canvas = fresh
+    }
+    let ctx = canvas.getContext('2d')
+    if (!ctx) {
+      const fresh = document.createElement('canvas')
+      fresh.id = 'contactShaderCanvas'
+      canvas.replaceWith(fresh)
+      glState = null
+      canvas = fresh
+      ctx = canvas.getContext('2d')
+    }
+    ctx2d = ctx
+    return ctx2d
+  }
+
+  function switchTo2DCaustic() {
+    mode = '2d-caustic'
+    buildContactSpriteAtlas()
+    ensure2DCausticContext()
+    resizeShaderCanvas()
+    lastShader2d = 0
+  }
+
+  function resizeShaderCanvas() {
+    const canvas = $('contactShaderCanvas')
+    if (!canvas) return
+    const vw = Math.max(1, window.innerWidth)
+    const vh = Math.max(1, window.innerHeight)
+    if (mode === 'webgl') {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const scale = 0.7
+      shaderW = Math.max(1, Math.round(vw * dpr * scale))
+      shaderH = Math.max(1, Math.round(vh * dpr * scale))
+      if (canvas.width !== shaderW) canvas.width = shaderW
+      if (canvas.height !== shaderH) canvas.height = shaderH
+      if (glState && glState.gl) {
+        glState.gl.viewport(0, 0, shaderW, shaderH)
+      }
+    } else if (mode === '2d-caustic') {
+      const scale = 0.5
+      shaderW = Math.max(1, Math.round(vw * scale))
+      shaderH = Math.max(1, Math.round(vh * scale))
+      if (canvas.width !== shaderW) canvas.width = shaderW
+      if (canvas.height !== shaderH) canvas.height = shaderH
     }
   }
 
-  for (let i = 0; i < contactPetals.length; i++) {
-    const p = contactPetals[i]
-    p.y += p.vy * dt
-    p.x += (p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp) * dt
-    p.rot += p.vRot * dt
-    p.tilt += p.vTilt * dt
+  function make3DParticle(i, totalPetals, isPetal) {
+    const wz = -180 + Math.random() * 600
+    const spreadX = fxW * 0.72
+    const spreadY = fxH * 0.72
+    return {
+      isPetal,
+      kind: isPetal ? (i % 2 === 0 ? 'petal' : 'blossom') : 'mote',
+      star: !isPetal && i % 3 === 0,
+      variant: i % 4,
+      wx: (Math.random() - 0.5) * spreadX * 2,
+      wy: (Math.random() - 0.5) * spreadY * 2,
+      wz,
+      vx: (Math.random() - 0.5) * 18,
+      vy: isPetal ? (22 + Math.random() * 26) : -(10 + Math.random() * 14),
+      vz: (Math.random() - 0.5) * 14,
+      vRad: 0,
+      vSwirl: 0,
+      swirlDirX: 0,
+      swirlDirY: 0,
+      radDirX: 0,
+      radDirY: 0,
+      baseSize: isPetal ? (0.44 + Math.random() * 0.34) : (0.34 + Math.random() * 0.42),
+      rotZ: Math.random() * Math.PI * 2,
+      vRotZ: (Math.random() - 0.5) * 1.4,
+      pitch: Math.random() * Math.PI * 2,
+      vPitch: 1.1 + Math.random() * 1.9,
+      roll: Math.random() * Math.PI * 2,
+      vRoll: (Math.random() - 0.5) * 1.5,
+      phase: Math.random() * Math.PI * 2,
+      twinkle: 1.1 + Math.random() * 1.6,
+      alpha: isPetal ? (0.62 + Math.random() * 0.32) : (0.42 + Math.random() * 0.46)
+    }
+  }
 
-    if (p.y > contactFxH + 26) {
-      const fresh = makeContactPetal(i, false)
-      contactPetals[i] = fresh
+  function seed3DParticles(targetTier) {
+    const petalCount = targetTier === 'high' ? 30 : 16
+    const moteCount = targetTier === 'high' ? 18 : 8
+    const list = []
+    for (let i = 0; i < petalCount; i++) list.push(make3DParticle(i, petalCount, true))
+    for (let i = 0; i < moteCount; i++) list.push(make3DParticle(i, moteCount, false))
+    particles3d = list
+    const canvas = $('contactFxCanvas')
+    if (canvas) canvas.dataset.particles = String(particles3d.length)
+  }
+
+  function makeMobilePetal(i, randomY = false) {
+    const z = 0.35 + Math.random() * 0.65
+    const size = (7.5 + Math.random() * 7.5) * (0.65 + 0.5 * z)
+    return {
+      x: Math.random() * fxW,
+      y: randomY ? (-24 + Math.random() * (fxH + 24)) : (-16 - Math.random() * 60),
+      z,
+      size,
+      vy: (24 + Math.random() * 28) * (0.6 + 0.65 * z),
+      vx: (Math.random() - 0.35) * 14 * z,
+      swayAmp: 12 + Math.random() * 20,
+      swayFreq: 0.7 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 1.35,
+      tilt: Math.random() * Math.PI * 2,
+      vTilt: 1.2 + Math.random() * 1.8,
+      kind: i % 2 === 0 ? 'petal' : 'blossom',
+      variant: i % 4,
+      alpha: 0.56 + 0.36 * z
+    }
+  }
+
+  function makeMobileMote(i) {
+    const z = 0.35 + Math.random() * 0.65
+    return {
+      x: Math.random() * fxW,
+      y: Math.random() * fxH,
+      z,
+      r: (2.2 + Math.random() * 4.4) * (0.7 + 0.4 * z),
+      vy: -(8 + Math.random() * 14) * z,
+      vx: (Math.random() - 0.5) * 12 * z,
+      phase: Math.random() * Math.PI * 2,
+      twinkle: 1.1 + Math.random() * 1.7,
+      variant: i % 4,
+      star: i % 4 === 0
+    }
+  }
+
+  function seedMobileParticles(targetTier) {
+    const pCount = targetTier === 'low' ? 10 : 16
+    const mCount = targetTier === 'low' ? 6 : 10
+    mobilePetals = Array.from({ length: pCount }, (_, i) => makeMobilePetal(i, true))
+    mobileMotes = Array.from({ length: mCount }, (_, i) => makeMobileMote(i))
+    const canvas = $('contactFxCanvas')
+    if (canvas) canvas.dataset.particles = String(mobilePetals.length + mobileMotes.length)
+  }
+
+  function resizeFxCanvas() {
+    const canvas = $('contactFxCanvas')
+    if (!canvas) return
+    fxW = Math.max(1, window.innerWidth)
+    fxH = Math.max(1, window.innerHeight)
+    if (isDesktop) {
+      fxDpr = tier === 'high' ? Math.min(window.devicePixelRatio || 1, 2) : Math.min(window.devicePixelRatio || 1, 1.5)
     } else {
-      if (p.x < -30) p.x = contactFxW + 26
-      if (p.x > contactFxW + 30) p.x = -26
+      fxDpr = tier === 'low' ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)
     }
-
-    if (p.kind === 'blossom') drawSakuraBlossom(ctx, p)
-    else drawSakuraPetal(ctx, p)
+    canvas.width = Math.max(1, Math.round(fxW * fxDpr))
+    canvas.height = Math.max(1, Math.round(fxH * fxDpr))
+    canvas.style.width = fxW + 'px'
+    canvas.style.height = fxH + 'px'
   }
 
-  contactFxFrame++
-  canvas.dataset.running = 'true'
-  canvas.dataset.frame = String(contactFxFrame)
-  canvas.dataset.particles = String(contactPetals.length + contactMotes.length)
-  contactFxRaf = requestAnimationFrame(stepContactFx)
+  function getMasterAlpha(now) {
+    const fadeIn = fadeInStart ? clamp((now - fadeInStart) / 240, 0, 1) : 1
+    if (!fadeOutStart || fadeOutDuration <= 0) return fadeIn
+    const out = 1 - clamp((now - fadeOutStart) / fadeOutDuration, 0, 1)
+    return fadeIn * out
+  }
+
+  function stepShader(now) {
+    shaderRafId = 0
+    if (!active || !isDesktop || mode === 'off' || mode === 'mobile-2d' || reduced() || document.hidden) {
+      const sc = $('contactShaderCanvas')
+      if (sc) sc.dataset.running = 'false'
+      return
+    }
+
+    const alpha = getMasterAlpha(now)
+    const elapsed = (now - startTime) * 0.001
+    const impProgress = impulseStart ? clamp((now - impulseStart) / 1100, 0, 1) : 1
+    const impulse = impProgress < 1 ? Math.pow(1 - impProgress, 3) : 0
+
+    if (mode === 'webgl' && glState && glState.gl) {
+      const gl = glState.gl
+      if (gl.isContextLost()) {
+        contextLost = true
+        switchTo2DCaustic()
+      } else {
+        const locs = glState.locs
+        gl.useProgram(glState.prog)
+        gl.uniform1f(locs.u_time, elapsed)
+        gl.uniform2f(locs.u_resolution, shaderW, shaderH)
+        gl.uniform2f(locs.u_origin, originUvX, originUvY)
+        gl.uniform1f(locs.u_impulse, impulse)
+        gl.uniform2f(locs.u_tilt, tiltX, -tiltY)
+        gl.uniform4f(locs.u_cardRect, cardRectUv[0], cardRectUv[1], cardRectUv[2], cardRectUv[3])
+        gl.uniform1f(locs.u_alpha, alpha)
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+        glState.canvas.dataset.running = 'true'
+        shaderRafId = requestAnimationFrame(stepShader)
+        return
+      }
+    }
+
+    if (mode === '2d-caustic') {
+      const ctx = ctx2d || ensure2DCausticContext()
+      if (ctx) {
+        if (!lastShader2d || now - lastShader2d >= 32) {
+          lastShader2d = now
+          ctx.clearRect(0, 0, shaderW, shaderH)
+          ctx.save()
+          ctx.globalAlpha = clamp(alpha * 0.56, 0, 0.58)
+          const lobes = atlas.causticLobes
+          const baseR = Math.max(shaderW, shaderH) * 0.52
+          const positions = [
+            [0.32 + Math.sin(elapsed * 0.32) * 0.14 + tiltX * 0.06, 0.34 + Math.cos(elapsed * 0.25) * 0.12 + tiltY * 0.05, 1.05],
+            [0.68 + Math.cos(elapsed * 0.28) * 0.14 - tiltX * 0.05, 0.62 + Math.sin(elapsed * 0.34) * 0.12 - tiltY * 0.04, 1.12],
+            [0.50 + Math.sin(elapsed * 0.22 + 1.4) * 0.16 + tiltX * 0.04, 0.48 + Math.cos(elapsed * 0.30 + 0.9) * 0.14 + tiltY * 0.04, 0.96]
+          ]
+          for (let i = 0; i < 3; i++) {
+            const [nx, ny, sMul] = positions[i]
+            const r = baseR * sMul
+            ctx.drawImage(lobes[i], nx * shaderW - r, ny * shaderH - r, r * 2, r * 2)
+          }
+          if (impulse > 0.005) {
+            const ox = originPxX * 0.5
+            const oy = originPxY * 0.5
+            const ringR = Math.max(4, (1 - impulse) * Math.hypot(shaderW, shaderH) * 0.65)
+            ctx.globalAlpha = clamp(impulse * alpha * 0.45, 0, 0.55)
+            ctx.strokeStyle = '#fff5fb'
+            ctx.lineWidth = 2.5
+            ctx.beginPath()
+            ctx.arc(ox, oy, ringR, 0, Math.PI * 2)
+            ctx.stroke()
+          }
+          ctx.restore()
+          ctx.canvas.dataset.running = 'true'
+        }
+        shaderRafId = requestAnimationFrame(stepShader)
+      }
+    }
+  }
+
+  function stepDesktopParticles(now) {
+    rafId = 0
+    const canvas = $('contactFxCanvas')
+    if (!active || !canvas || reduced() || document.hidden) {
+      if (canvas) canvas.dataset.running = 'false'
+      return
+    }
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    const rawDtMs = fxLast ? Math.max(1, now - fxLast) : 16.67
+    fxLast = now
+    const clampedMs = Math.min(120, rawDtMs)
+    dtEma = fxFrame ? dtEma * 0.88 + clampedMs * 0.12 : clampedMs
+    fpsAvg = Math.round(1000 / Math.max(1, dtEma))
+
+    fxFrame++
+    if (fxFrame <= 90 && fxFrame >= 24 && mode === 'webgl' && dtEma > 36) {
+      switchTo2DCaustic()
+      const keptPetals = particles3d.filter(p => p.isPetal).slice(0, 16)
+      const keptMotes = particles3d.filter(p => !p.isPetal).slice(0, 8)
+      particles3d = keptPetals.concat(keptMotes)
+      tier = 'adaptive-low'
+      canvas.dataset.tier = 'adaptive-low'
+      canvas.dataset.particles = String(particles3d.length)
+    }
+
+    const dt = Math.min(0.05, Math.max(0.001, rawDtMs / 1000))
+    const t = now * 0.001
+    const masterAlpha = getMasterAlpha(now)
+
+    tiltX += (targetTiltX - tiltX) * Math.min(1, dt * 8)
+    tiltY += (targetTiltY - tiltY) * Math.min(1, dt * 8)
+
+    let burstDecay = 0
+    if (burstTimer > 0) {
+      burstTimer = Math.max(0, burstTimer - dt)
+      const elapsedBurst = 1.25 - burstTimer
+      burstDecay = Math.exp(-elapsedBurst * 2.4)
+    }
+
+    ctx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0)
+    ctx.clearRect(0, 0, fxW, fxH)
+
+    const halfW = fxW * 0.5
+    const halfH = fxH * 0.5
+    const boundX = fxW * 0.88
+    const boundY = fxH * 0.88
+
+    for (let i = 0; i < particles3d.length; i++) {
+      const p = particles3d[i]
+
+      // Pointer wind coupling
+      p.vx = p.vx * (1 - Math.min(0.4, dt * 1.4)) + tiltX * 38 * dt
+
+      // Helical vortex contribution
+      const bx = burstDecay > 0.002 ? (p.radDirX * p.vRad + p.swirlDirX * p.vSwirl) * burstDecay : 0
+      const by = burstDecay > 0.002 ? (p.radDirY * p.vRad + p.swirlDirY * p.vSwirl) * burstDecay : 0
+
+      p.wx += (p.vx + Math.sin(t * 0.85 + p.phase) * 18 + bx) * dt
+      p.wy += (p.vy + by) * dt
+      p.wz += p.vz * dt
+
+      if (p.wz < -180) { p.wz = -180; p.vz = Math.abs(p.vz) }
+      else if (p.wz > 420) { p.wz = 420; p.vz = -Math.abs(p.vz) }
+
+      if (p.isPetal) {
+        p.rotZ += p.vRotZ * dt
+        p.pitch += p.vPitch * dt
+        p.roll += p.vRoll * dt
+        if (p.wy > boundY) {
+          p.wy = -boundY - Math.random() * 40
+          p.wx = (Math.random() - 0.5) * boundX * 1.6
+        }
+      } else {
+        if (p.wy < -boundY) {
+          p.wy = boundY + Math.random() * 30
+          p.wx = (Math.random() - 0.5) * boundX * 1.6
+        }
+      }
+      if (p.wx < -boundX) p.wx = boundX
+      else if (p.wx > boundX) p.wx = -boundX
+
+      const projScale = FOCAL / (FOCAL + p.wz)
+      if (projScale <= 0.08) continue
+      const sx = halfW + (p.wx - tiltX * p.wz * 0.16) * projScale
+      const sy = halfH + (p.wy - tiltY * p.wz * 0.12) * projScale
+
+      if (sx < -64 || sx > fxW + 64 || sy < -64 || sy > fxH + 64) continue
+
+      const depthFade = p.wz < -110 ? clamp((p.wz + 180) / 70, 0.25, 1) : (p.wz > 320 ? clamp((420 - p.wz) / 100, 0.25, 1) : 1)
+
+      if (p.isPetal) {
+        const cosPitch = Math.cos(p.pitch)
+        const foreshorten = 0.25 + 0.75 * Math.abs(cosPitch)
+        const rollScale = 0.62 + 0.38 * Math.abs(Math.cos(p.roll))
+        const sprite = p.kind === 'blossom' ? atlas.blossoms[p.variant] : atlas.petals[p.variant]
+        const hw = sprite.width * 0.5
+        const hh = sprite.height * 0.5
+
+        ctx.save()
+        ctx.translate(sx, sy)
+        ctx.rotate(p.rotZ)
+        ctx.scale(projScale * p.baseSize * rollScale, projScale * p.baseSize * foreshorten)
+        ctx.globalAlpha = clamp(p.alpha * depthFade * masterAlpha, 0, 1)
+        ctx.drawImage(sprite, -hw, -hh)
+
+        if (cosPitch > 0.74) {
+          const catchlight = (cosPitch - 0.74) / 0.26
+          const hiSprite = p.kind === 'blossom' ? atlas.blossoms[3] : atlas.petals[3]
+          ctx.globalCompositeOperation = 'lighter'
+          ctx.globalAlpha = clamp(0.28 * catchlight * depthFade * masterAlpha, 0, 0.4)
+          ctx.drawImage(hiSprite, -hiSprite.width * 0.5, -hiSprite.height * 0.5)
+        }
+        ctx.restore()
+      } else {
+        const twinkle = 0.38 + 0.62 * (0.5 + 0.5 * Math.sin(t * p.twinkle + p.phase))
+        let sprite
+        if (p.wz < -60 || p.wz > 260) {
+          sprite = atlas.bokeh[2]
+        } else if (p.star) {
+          sprite = atlas.stars[p.variant % 3]
+        } else {
+          sprite = atlas.bokeh[p.variant % 2]
+        }
+        const s = projScale * p.baseSize
+        ctx.save()
+        ctx.translate(sx, sy)
+        ctx.scale(s, s)
+        ctx.globalAlpha = clamp(p.alpha * twinkle * depthFade * masterAlpha, 0, 1)
+        ctx.drawImage(sprite, -sprite.width * 0.5, -sprite.height * 0.5)
+        ctx.restore()
+      }
+    }
+
+    canvas.dataset.running = 'true'
+    canvas.dataset.frame = String(fxFrame)
+    canvas.dataset.particles = String(particles3d.length)
+    rafId = requestAnimationFrame(stepDesktopParticles)
+  }
+
+  function stepMobileParticles(now) {
+    rafId = 0
+    const canvas = $('contactFxCanvas')
+    if (!active || !canvas || reduced() || document.hidden) {
+      if (canvas) canvas.dataset.running = 'false'
+      return
+    }
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    if (fxLast && minDt > 0 && (now - fxLast) / 1000 < minDt) {
+      rafId = requestAnimationFrame(stepMobileParticles)
+      return
+    }
+
+    const rawDtMs = fxLast ? Math.max(1, now - fxLast) : 16.67
+    fxLast = now
+    const clampedMs = Math.min(120, rawDtMs)
+    dtEma = fxFrame ? dtEma * 0.88 + clampedMs * 0.12 : clampedMs
+    fpsAvg = Math.round(1000 / Math.max(1, dtEma))
+    fxFrame++
+
+    if (tier === 'balanced' && minDt === 0 && fxFrame >= 24 && fxFrame <= 90 && dtEma > 36) {
+      minDt = 0.032
+      canvas.dataset.tier = 'adaptive-low'
+    }
+
+    const dt = Math.min(0.05, Math.max(0.001, rawDtMs / 1000))
+    const t = now * 0.001
+    const masterAlpha = getMasterAlpha(now)
+
+    ctx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0)
+    ctx.clearRect(0, 0, fxW, fxH)
+
+    for (let i = 0; i < mobileMotes.length; i++) {
+      const m = mobileMotes[i]
+      m.y += m.vy * dt
+      m.x += (m.vx + Math.sin(t * 0.7 + m.phase) * 5) * dt
+      if (m.y < -20) { m.y = fxH + 20; m.x = Math.random() * fxW }
+      if (m.x < -20) m.x = fxW + 20
+      if (m.x > fxW + 20) m.x = -20
+
+      const alpha = (0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * m.twinkle + m.phase))) * (0.45 + 0.55 * m.z) * masterAlpha
+      const sprite = m.star ? atlas.stars[m.variant % 3] : atlas.bokeh[m.variant % 2]
+      const drawSize = m.star ? (m.r * 4.4) : (m.r * 5.2)
+      ctx.save()
+      ctx.globalAlpha = clamp(alpha, 0, 1)
+      ctx.drawImage(sprite, m.x - drawSize * 0.5, m.y - drawSize * 0.5, drawSize, drawSize)
+      ctx.restore()
+    }
+
+    for (let i = 0; i < mobilePetals.length; i++) {
+      const p = mobilePetals[i]
+      p.y += p.vy * dt
+      p.x += (p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp) * dt
+      p.rot += p.vRot * dt
+      p.tilt += p.vTilt * dt
+
+      if (p.y > fxH + 26) {
+        mobilePetals[i] = makeMobilePetal(i, false)
+      } else {
+        if (p.x < -30) p.x = fxW + 26
+        if (p.x > fxW + 30) p.x = -26
+      }
+
+      const sprite = p.kind === 'blossom' ? atlas.blossoms[p.variant] : atlas.petals[p.variant]
+      const flutter = Math.cos(p.tilt * (p.kind === 'blossom' ? 0.85 : 1))
+      const sy = p.kind === 'blossom'
+        ? (0.45 + 0.55 * Math.abs(flutter))
+        : ((flutter >= 0 ? 1 : -1) * (0.22 + 0.78 * Math.abs(flutter)))
+      const scale = (p.size * 2.15) / sprite.width
+
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.rot)
+      ctx.scale(scale, scale * sy)
+      ctx.globalAlpha = clamp(p.alpha * (p.kind === 'blossom' ? 0.92 : 1) * masterAlpha, 0, 1)
+      ctx.drawImage(sprite, -sprite.width * 0.5, -sprite.height * 0.5)
+      ctx.restore()
+    }
+
+    canvas.dataset.running = 'true'
+    canvas.dataset.frame = String(fxFrame)
+    canvas.dataset.particles = String(mobilePetals.length + mobileMotes.length)
+    rafId = requestAnimationFrame(stepMobileParticles)
+  }
+
+  function pulse(originX, originY, gather = false) {
+    const vw = Math.max(1, window.innerWidth)
+    const vh = Math.max(1, window.innerHeight)
+    const ox = Number.isFinite(originX) ? originX : vw * 0.5
+    const oy = Number.isFinite(originY) ? originY : vh * 0.5
+    originPxX = ox
+    originPxY = oy
+    originUvX = clamp(ox / vw, 0, 1)
+    originUvY = clamp(1 - oy / vh, 0, 1)
+    impulseStart = performance.now()
+
+    if (isDesktop && particles3d.length) {
+      burstOriginX = ox - vw * 0.5
+      burstOriginY = oy - vh * 0.5
+      burstTimer = 1.25
+      for (let i = 0; i < particles3d.length; i++) {
+        const p = particles3d[i]
+        if (gather && i % 3 === 0) {
+          p.wx = burstOriginX + (Math.random() - 0.5) * 140
+          p.wy = burstOriginY + (Math.random() - 0.5) * 140
+          p.wz = 20 + (Math.random() - 0.5) * 120
+        }
+        const dx = p.wx - burstOriginX
+        const dy = p.wy - burstOriginY
+        const dist = Math.hypot(dx, dy) || 1
+        p.radDirX = dx / dist
+        p.radDirY = dy / dist
+        p.swirlDirX = -p.radDirY
+        p.swirlDirY = p.radDirX
+        const falloff = 1 / (1 + dist * 0.0035)
+        p.vRad = (140 + Math.random() * 190) * falloff
+        p.vSwirl = (110 + Math.random() * 160) * falloff
+      }
+    }
+  }
+
+  function setTilt(nx, ny) {
+    targetTiltX = clamp(Number.isFinite(nx) ? nx : 0, -1, 1)
+    targetTiltY = clamp(Number.isFinite(ny) ? ny : 0, -1, 1)
+  }
+
+  function setCardRect(rect) {
+    if (!rect || !rect.width || !rect.height) return
+    const vw = Math.max(1, window.innerWidth)
+    const vh = Math.max(1, window.innerHeight)
+    const cx = (rect.left + rect.width * 0.5) / vw
+    const cy = 1 - (rect.top + rect.height * 0.5) / vh
+    const hw = (rect.width * 0.5) / vw
+    const hh = (rect.height * 0.5) / vh
+    cardRectUv = [cx, cy, hw, hh]
+  }
+
+  function fadeOut(durationMs = 200) {
+    fadeOutStart = performance.now()
+    fadeOutDuration = Math.max(1, durationMs)
+  }
+
+  function resize() {
+    if (!active) return
+    resizeFxCanvas()
+    if (isDesktop && mode !== 'off') resizeShaderCanvas()
+  }
+
+  function stop() {
+    active = false
+    mode = 'off'
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+    if (shaderRafId) {
+      cancelAnimationFrame(shaderRafId)
+      shaderRafId = 0
+    }
+    fxLast = 0
+    shaderLast = 0
+    lastShader2d = 0
+    fadeOutStart = 0
+    fadeOutDuration = 0
+    burstTimer = 0
+    targetTiltX = 0
+    targetTiltY = 0
+    tiltX = 0
+    tiltY = 0
+
+    const fxCanvas = $('contactFxCanvas')
+    if (fxCanvas) {
+      const ctx = fxCanvas.getContext('2d')
+      if (ctx) ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height)
+      fxCanvas.dataset.running = 'false'
+    }
+    const ambient = $('contactAmbientFx')
+    if (ambient) ambient.hidden = true
+
+    const shaderCanvas = $('contactShaderCanvas')
+    if (shaderCanvas) {
+      if (glState && glState.canvas === shaderCanvas && glState.gl && !glState.gl.isContextLost()) {
+        const gl = glState.gl
+        gl.viewport(0, 0, shaderCanvas.width, shaderCanvas.height)
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+      } else if (ctx2d && ctx2d.canvas === shaderCanvas) {
+        ctx2d.clearRect(0, 0, shaderCanvas.width, shaderCanvas.height)
+      }
+      shaderCanvas.dataset.running = 'false'
+    }
+    const backdrop = $('contactBackdropFx')
+    if (backdrop) backdrop.hidden = true
+  }
+
+  function start(opts = {}) {
+    stop()
+    if (reduced() || opts.tier === 'minimal') {
+      mode = 'off'
+      return
+    }
+
+    buildContactSpriteAtlas()
+
+    isDesktop = Boolean(opts.desktop)
+    tier = opts.tier || (isDesktop ? 'high' : 'balanced')
+    const now = performance.now()
+    startTime = now
+    fadeInStart = now
+    fadeOutStart = 0
+    fadeOutDuration = 0
+    fxLast = 0
+    fxFrame = 0
+    dtEma = 16.67
+    fpsAvg = 60
+    minDt = (!isDesktop && tier === 'low') ? 0.032 : 0
+
+    const ambient = $('contactAmbientFx')
+    const fxCanvas = $('contactFxCanvas')
+    const backdrop = $('contactBackdropFx')
+    const shaderCanvas = $('contactShaderCanvas')
+    if (!ambient || !fxCanvas) return
+
+    active = true
+    fxCanvas.dataset.tier = tier
+    resizeFxCanvas()
+
+    if (opts.cardRect) setCardRect(opts.cardRect)
+    else {
+      const surface = document.querySelector('#zoom .zoom-surface')
+      if (surface) setCardRect(surface.getBoundingClientRect())
+    }
+
+    if (isDesktop) {
+      seed3DParticles(tier)
+      pulse(opts.originX, opts.originY, true)
+
+      if (backdrop && shaderCanvas) {
+        backdrop.hidden = false
+        if (tier === 'high' && !contextLost && initWebGLSingleton(shaderCanvas)) {
+          mode = 'webgl'
+        } else {
+          mode = '2d-caustic'
+          ensure2DCausticContext()
+        }
+        resizeShaderCanvas()
+        if (!document.hidden) {
+          shaderLast = 0
+          lastShader2d = 0
+          shaderRafId = requestAnimationFrame(stepShader)
+        }
+      }
+
+      ambient.hidden = false
+      fxCanvas.dataset.running = 'true'
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(stepDesktopParticles)
+      }
+    } else {
+      mode = 'mobile-2d'
+      if (backdrop) backdrop.hidden = true
+      seedMobileParticles(tier)
+      ambient.hidden = false
+      fxCanvas.dataset.running = 'true'
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(stepMobileParticles)
+      }
+    }
+  }
+
+  function getState() {
+    const particleCount = isDesktop ? particles3d.length : (mobilePetals.length + mobileMotes.length)
+    return {
+      active,
+      mode,
+      tier,
+      rafId,
+      shaderRafId,
+      particleCount,
+      fpsAvg,
+      contextLost
+    }
+  }
+
+  return {
+    start,
+    pulse,
+    setTilt,
+    setCardRect,
+    fadeOut,
+    resize,
+    stop,
+    getState
+  }
+})()
+window.__contactFxEngine = ContactFxEngine
+
+function inferDefaultContactDesktop() {
+  if (typeof isDesktopContactShowcase === 'function') return isDesktopContactShowcase()
+  return window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 760
 }
 
-function startContactFx() {
-  const ambient = $('contactAmbientFx')
-  const canvas = $('contactFxCanvas')
-  if (!ambient || !canvas) return
+function inferDefaultPerfTier() {
+  return getPerfTier()
+}
+
+function startContactFx(opts = {}) {
   if (reduced()) {
     stopContactFx(true)
     return
   }
-  ambient.hidden = false
-  resizeContactFx()
-  canvas.dataset.running = 'true'
-  if (!contactFxRaf && !document.hidden) {
-    contactFxLast = 0
-    contactFxRaf = requestAnimationFrame(stepContactFx)
+  const desktop = typeof opts.desktop === 'boolean' ? opts.desktop : inferDefaultContactDesktop()
+  const tier = opts.tier || inferDefaultPerfTier(desktop)
+  const z = $('zoom')
+  const surface = z ? z.querySelector('.zoom-surface') : null
+  const cardRect = opts.cardRect || (surface ? surface.getBoundingClientRect() : null)
+  ContactFxEngine.start({
+    desktop,
+    tier,
+    originX: Number.isFinite(opts.originX) ? opts.originX : window.innerWidth * 0.5,
+    originY: Number.isFinite(opts.originY) ? opts.originY : window.innerHeight * 0.5,
+    cardRect
+  })
+}
+
+function setModalTiltVars(cx, cy) {
+  const z = $('zoom')
+  const surface = z ? z.querySelector('.zoom-surface') : null
+  if (!surface) return
+  surface.style.setProperty('--cx', cx.toFixed(4))
+  surface.style.setProperty('--cy', cy.toFixed(4))
+  surface.style.setProperty('--cRx', `${(-cy * 4.5).toFixed(2)}deg`)
+  surface.style.setProperty('--cRy', `${(cx * 6.0).toFixed(2)}deg`)
+  surface.style.setProperty('--cLightX', `${(50 + cx * 42).toFixed(1)}%`)
+  surface.style.setProperty('--cLightY', `${(36 + cy * 34).toFixed(1)}%`)
+  ContactFxEngine.setTilt(cx, cy)
+}
+
+function stepModalTilt(now) {
+  const z = $('zoom')
+  if (!modalTiltActive || !z || !z.open || !z.classList.contains('contact-desktop') || !z.classList.contains('contact-open') || reduced()) {
+    modalTiltRaf = 0
+    return
   }
+  const dt = modalTiltLast ? Math.min(0.05, Math.max(0.001, (now - modalTiltLast) / 1000)) : 0.016
+  modalTiltLast = now
+  const k = 1 - Math.exp(-dt / 0.09)
+  const dx = modalTiltTx - modalTiltCx
+  const dy = modalTiltTy - modalTiltCy
+  if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) {
+    modalTiltCx = modalTiltTx
+    modalTiltCy = modalTiltTy
+    setModalTiltVars(modalTiltCx, modalTiltCy)
+    modalTiltRaf = 0
+    return
+  }
+  modalTiltCx += dx * k
+  modalTiltCy += dy * k
+  setModalTiltVars(modalTiltCx, modalTiltCy)
+  modalTiltRaf = requestAnimationFrame(stepModalTilt)
+}
+
+function onDesktopModalPointerMove(e) {
+  const z = $('zoom')
+  if (!modalTiltActive || !z || !z.open || !z.classList.contains('contact-desktop') || !z.classList.contains('contact-open') || reduced()) return
+  const hw = Math.max(1, window.innerWidth * 0.5)
+  const hh = Math.max(1, window.innerHeight * 0.5)
+  modalTiltTx = Math.max(-1, Math.min(1, (e.clientX - hw) / hw))
+  modalTiltTy = Math.max(-1, Math.min(1, (e.clientY - hh) / hh))
+  if (!modalTiltRaf) {
+    modalTiltLast = 0
+    modalTiltRaf = requestAnimationFrame(stepModalTilt)
+  }
+}
+
+function startDesktopModalTilt() {
+  stopDesktopModalTilt()
+  const z = $('zoom')
+  if (!z || !z.open || !z.classList.contains('contact-desktop') || !z.classList.contains('contact-open') || reduced()) return
+  modalTiltActive = true
+  modalTiltCx = 0
+  modalTiltCy = 0
+  modalTiltTx = 0
+  modalTiltTy = 0
+  modalTiltLast = 0
+  setModalTiltVars(0, 0)
+  document.addEventListener('pointermove', onDesktopModalPointerMove, { passive: true })
+}
+
+function stopDesktopModalTilt() {
+  modalTiltActive = false
+  document.removeEventListener('pointermove', onDesktopModalPointerMove)
+  if (modalTiltRaf) {
+    cancelAnimationFrame(modalTiltRaf)
+    modalTiltRaf = 0
+  }
+}
+
+function syncContactFiligree(animateDraw = false) {
+  const z = $('zoom')
+  const surface = z ? z.querySelector('.zoom-surface') : null
+  const svg = surface ? surface.querySelector('.contact-filigree') : null
+  if (!surface || !svg) return
+  const W = Math.max(24, Math.round(surface.clientWidth - 16))
+  const H = Math.max(24, Math.round(surface.clientHeight - 16))
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`)
+  const frame = svg.querySelector('.filigree-frame')
+  if (frame) {
+    frame.setAttribute('x', '1')
+    frame.setAttribute('y', '1')
+    frame.setAttribute('width', String(W - 2))
+    frame.setAttribute('height', String(H - 2))
+  }
+  const c = 28
+  const m = 7
+  const r = 12
+  const tl = svg.querySelector('.fc-tl')
+  const tr = svg.querySelector('.fc-tr')
+  const bl = svg.querySelector('.fc-bl')
+  const br = svg.querySelector('.fc-br')
+  if (tl) tl.setAttribute('d', `M ${m} ${m + c} L ${m} ${m + r} Q ${m} ${m} ${m + r} ${m} L ${m + c} ${m}`)
+  if (tr) tr.setAttribute('d', `M ${W - m - c} ${m} L ${W - m - r} ${m} Q ${W - m} ${m} ${W - m} ${m + r} L ${W - m} ${m + c}`)
+  if (bl) bl.setAttribute('d', `M ${m} ${H - m - c} L ${m} ${H - m - r} Q ${m} ${H - m} ${m + r} ${H - m} L ${m + c} ${H - m}`)
+  if (br) br.setAttribute('d', `M ${W - m - c} ${H - m} L ${W - m - r} ${H - m} Q ${W - m} ${H - m} ${W - m} ${H - m - r} L ${W - m} ${H - m - c}`)
+
+  const els = [frame, tl, tr, bl, br].filter(Boolean)
+  for (const el of els) {
+    if (el.getAnimations) {
+      for (const a of el.getAnimations()) {
+        a.onfinish = null
+        a.cancel()
+        contactAnims.delete(a)
+      }
+    }
+    if (animateDraw && typeof el.getTotalLength === 'function') {
+      const len = el.getTotalLength()
+      if (len > 0) {
+        el.style.strokeDasharray = String(len)
+        el.style.strokeDashoffset = String(len)
+        if (el.animate) {
+          trackContactAnim(el.animate(
+            [{ strokeDashoffset: len, opacity: 0.2 }, { strokeDashoffset: 0, opacity: 1 }],
+            { duration: 720, delay: 140, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+          ))
+        } else {
+          el.style.strokeDashoffset = '0'
+        }
+      }
+    } else {
+      el.style.strokeDasharray = ''
+      el.style.strokeDashoffset = ''
+    }
+  }
+}
+
+function runDesktopLaunchFx(originX, originY, cardRect) {
+  const layer = $('contactLaunchLayer')
+  if (!layer) return
+  clearTimeout(launchLayerTimer)
+  launchLayerTimer = 0
+  layer.hidden = false
+  const svg = layer.querySelector('.launch-filaments')
+  const vw = Math.max(1, window.innerWidth)
+  const vh = Math.max(1, window.innerHeight)
+  const cx = cardRect.left + cardRect.width * 0.5
+  const topCleftY = Math.max(68, cardRect.top + 34)
+  const heartH = Math.max(220, originY - topCleftY)
+  const heartW = Math.min(vw * 0.40, Math.max(cardRect.width * 0.66, heartH * 0.60))
+  const cheekY = originY - heartH * 0.58
+  const lobeCtrlY = Math.max(14, topCleftY - heartH * 0.28)
+  const dA = `M ${originX.toFixed(1)} ${originY.toFixed(1)} C ${(originX - heartW * 0.16).toFixed(1)} ${(originY - heartH * 0.18).toFixed(1)}, ${(cx - heartW).toFixed(1)} ${(originY - heartH * 0.30).toFixed(1)}, ${(cx - heartW).toFixed(1)} ${cheekY.toFixed(1)} C ${(cx - heartW).toFixed(1)} ${lobeCtrlY.toFixed(1)}, ${(cx - heartW * 0.18).toFixed(1)} ${lobeCtrlY.toFixed(1)}, ${cx.toFixed(1)} ${topCleftY.toFixed(1)}`
+  const dB = `M ${originX.toFixed(1)} ${originY.toFixed(1)} C ${(originX + heartW * 0.16).toFixed(1)} ${(originY - heartH * 0.18).toFixed(1)}, ${(cx + heartW).toFixed(1)} ${(originY - heartH * 0.30).toFixed(1)}, ${(cx + heartW).toFixed(1)} ${cheekY.toFixed(1)} C ${(cx + heartW).toFixed(1)} ${lobeCtrlY.toFixed(1)}, ${(cx + heartW * 0.18).toFixed(1)} ${lobeCtrlY.toFixed(1)}, ${cx.toFixed(1)} ${topCleftY.toFixed(1)}`
+  if (svg) {
+    svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`)
+    svg.querySelectorAll('.lf-a').forEach(p => p.setAttribute('d', dA))
+    svg.querySelectorAll('.lf-b').forEach(p => p.setAttribute('d', dB))
+    svg.querySelectorAll('path').forEach(path => {
+      const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 200
+      path.style.strokeDasharray = String(len)
+      path.style.strokeDashoffset = String(len)
+      if (path.animate) {
+        trackContactAnim(path.animate(
+          [
+            { strokeDashoffset: len, opacity: 0 },
+            { strokeDashoffset: len * 0.38, opacity: 1, offset: 0.36 },
+            { strokeDashoffset: 0, opacity: 0.96, offset: 0.72 },
+            { strokeDashoffset: 0, opacity: 0 }
+          ],
+          { duration: 760, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+        ))
+      }
+    })
+  }
+  const ripple = document.createElement('span')
+  ripple.className = 'launch-ripple'
+  ripple.style.left = `${originX}px`
+  ripple.style.top = `${originY}px`
+  layer.appendChild(ripple)
+  if (ripple.animate) {
+    const rAnim = trackContactAnim(ripple.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.92 },
+        { transform: 'translate(-50%, -50%) scale(10)', opacity: 0 }
+      ],
+      { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' }
+    ))
+    rAnim.addEventListener('finish', () => ripple.remove(), { once: true })
+  } else {
+    ripple.remove()
+  }
+  for (let i = 0; i < 8; i++) {
+    const spark = document.createElement('span')
+    spark.className = 'launch-spark'
+    spark.textContent = i % 2 === 0 ? '✦' : '✧'
+    spark.style.left = `${originX}px`
+    spark.style.top = `${originY}px`
+    layer.appendChild(spark)
+    if (spark.animate) {
+      const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35
+      const dist = 32 + Math.random() * 56
+      const sx = Math.cos(angle) * dist
+      const sy = Math.sin(angle) * dist
+      const rot = (Math.random() - 0.5) * 140
+      const sAnim = trackContactAnim(spark.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.4) rotate(0deg)', opacity: 0 },
+          { transform: `translate(calc(-50% + ${(sx * 0.45).toFixed(1)}px), calc(-50% + ${(sy * 0.45).toFixed(1)}px)) scale(1.1) rotate(${(rot * 0.5).toFixed(1)}deg)`, opacity: 1, offset: 0.28 },
+          { transform: `translate(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px)) scale(0.2) rotate(${rot.toFixed(1)}deg)`, opacity: 0 }
+        ],
+        { duration: 540, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' }
+      ))
+      sAnim.addEventListener('finish', () => spark.remove(), { once: true })
+    } else {
+      spark.remove()
+    }
+  }
+  launchLayerTimer = setTimeout(() => {
+    launchLayerTimer = 0
+    const l = $('contactLaunchLayer')
+    if (l) l.hidden = true
+  }, 840)
 }
 
 function stopContactFx(keepMode = false) {
   clearTimeout(contactRevealTimer)
   contactRevealTimer = 0
+  clearTimeout(launchLayerTimer)
+  launchLayerTimer = 0
+  clearTimeout(closeTimer)
+  closeTimer = 0
+  isContactClosing = false
+  stopDesktopModalTilt()
+
   const z = $('zoom')
   const surface = z ? z.querySelector('.zoom-surface') : null
   if (contactRiseHandler && surface) {
@@ -3291,34 +4717,77 @@ function stopContactFx(keepMode = false) {
   }
   contactRiseHandler = null
 
+  for (const a of contactAnims) {
+    a.onfinish = null
+    a.cancel()
+  }
+  contactAnims.clear()
+
+  document.querySelectorAll('.launch-ripple, .launch-spark, .copy-spark').forEach(el => el.remove())
+
+  if (!keepMode) {
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      const tid = Number(btn.dataset.copyTimer || 0)
+      if (tid) {
+        clearTimeout(tid)
+        btn.dataset.copyTimer = ''
+      }
+      if (btn.classList.contains('copied')) {
+        btn.classList.remove('copied')
+        if (btn.dataset.origLabel) btn.textContent = btn.dataset.origLabel
+      }
+    })
+  }
+
+  const launchLayer = $('contactLaunchLayer')
+  if (launchLayer) launchLayer.hidden = true
+
   const flash = $('contactFlash')
   if (flash) {
     flash.classList.remove('active')
     flash.hidden = true
   }
 
-  if (contactFxRaf) {
-    cancelAnimationFrame(contactFxRaf)
-    contactFxRaf = 0
-  }
-  contactFxLast = 0
+  ContactFxEngine.stop()
 
-  const canvas = $('contactFxCanvas')
-  if (canvas) {
-    const ctx = canvas.getContext('2d')
-    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
-    canvas.dataset.running = 'false'
+  if (surface) {
+    for (const prop of ['--cx', '--cy', '--cRx', '--cRy', '--cLightX', '--cLightY', '--launch-dx', '--launch-dy']) {
+      surface.style.removeProperty(prop)
+    }
   }
-  const ambient = $('contactAmbientFx')
-  if (ambient) ambient.hidden = true
 
   if (z) {
-    z.classList.remove('contact-rising')
+    z.classList.remove('contact-rising', 'contact-closing')
     if (keepMode && z.open && z.classList.contains('contact-mode')) {
       z.classList.add('contact-open')
     } else {
-      z.classList.remove('contact-open', 'contact-mode')
+      z.classList.remove('contact-open', 'contact-mode', 'contact-desktop')
     }
+  }
+}
+
+function closeContactDialog() {
+  const z = $('zoom')
+  if (!z || !z.open) return
+  if (z.classList.contains('contact-desktop') && !reduced()) {
+    if (isContactClosing) return
+    isContactClosing = true
+    clearTimeout(contactRevealTimer)
+    contactRevealTimer = 0
+    clearTimeout(launchLayerTimer)
+    launchLayerTimer = 0
+    stopDesktopModalTilt()
+    z.classList.remove('contact-rising', 'contact-open')
+    z.classList.add('contact-closing')
+    ContactFxEngine.fadeOut(200)
+    closeTimer = setTimeout(() => {
+      isContactClosing = false
+      closeTimer = 0
+      if (z.open) z.close()
+      stopContactFx()
+    }, 220)
+  } else {
+    z.close()
   }
 }
 
@@ -3342,20 +4811,54 @@ function openDialog(mode, opts = {}) {
   }
 
   if (mode === 'contact') {
+    const originX = Number.isFinite(opts.originX) ? opts.originX : window.innerWidth * 0.5
+    const originY = Number.isFinite(opts.originY) ? opts.originY : window.innerHeight * 0.5
+    const desktopShowcase = isDesktopContactShowcase() && !reduced()
+    z.classList.toggle('contact-desktop', desktopShowcase)
     $('contactCard').scrollTop = 0
     z.showModal()
+
     if (!reduced()) {
       const flash = $('contactFlash')
       const zoomSurface = z.querySelector('.zoom-surface')
       z.classList.add('contact-rising')
-      if (flash) {
-        flash.hidden = false
-        flash.classList.remove('active')
-        void flash.offsetWidth
-        flash.classList.add('active')
+
+      if (desktopShowcase && zoomSurface) {
+        if (flash) {
+          flash.classList.remove('active')
+          flash.hidden = true
+        }
+        const cardRect = zoomSurface.getBoundingClientRect()
+        const dx = Math.max(-180, Math.min(180, originX - window.innerWidth * 0.5)) * 0.44
+        const dy = Math.max(-160, Math.min(160, originY - window.innerHeight * 0.5)) * 0.44
+        zoomSurface.style.setProperty('--launch-dx', `${dx.toFixed(1)}px`)
+        zoomSurface.style.setProperty('--launch-dy', `${dy.toFixed(1)}px`)
+
+        runDesktopLaunchFx(originX, originY, cardRect)
+        syncContactFiligree(true)
+        soundStudio.playContactBloom()
+        ContactFxEngine.start({
+          desktop: true,
+          tier: getPerfTier(),
+          originX,
+          originY,
+          cardRect
+        })
+      } else {
+        if (flash) {
+          flash.hidden = false
+          flash.classList.remove('active')
+          void flash.offsetWidth
+          flash.classList.add('active')
+        }
+        soundStudio.playContactBloom()
+        startContactFx({
+          desktop: false,
+          tier: getPerfTier(),
+          originX,
+          originY
+        })
       }
-      soundStudio.playContactBloom()
-      startContactFx()
 
       const finishContactReveal = () => {
         clearTimeout(contactRevealTimer)
@@ -3364,22 +4867,29 @@ function openDialog(mode, opts = {}) {
           zoomSurface.removeEventListener('animationend', contactRiseHandler)
         }
         contactRiseHandler = null
-        if (!z.open || !z.classList.contains('contact-mode')) return
+        if (!z.open || !z.classList.contains('contact-mode') || isContactClosing) return
         z.classList.remove('contact-rising')
         z.classList.add('contact-open')
+        if (zoomSurface) {
+          zoomSurface.style.removeProperty('--launch-dx')
+          zoomSurface.style.removeProperty('--launch-dy')
+        }
         if (flash) {
           flash.classList.remove('active')
           flash.hidden = true
         }
+        if (z.classList.contains('contact-desktop')) {
+          startDesktopModalTilt()
+        }
       }
       if (zoomSurface) {
         contactRiseHandler = e => {
-          if (e.target !== zoomSurface || e.animationName !== 'contactModalRise') return
+          if (e.target !== zoomSurface || (e.animationName !== 'contactModalRise' && e.animationName !== 'contactDesktopLaunch')) return
           finishContactReveal()
         }
         zoomSurface.addEventListener('animationend', contactRiseHandler)
       }
-      contactRevealTimer = setTimeout(finishContactReveal, 900)
+      contactRevealTimer = setTimeout(finishContactReveal, desktopShowcase ? 780 : 900)
     } else {
       z.classList.add('contact-open')
       soundStudio.playSoftClick()
@@ -3394,32 +4904,70 @@ function openDialog(mode, opts = {}) {
 $('zoom').addEventListener('close', () => {
   if (!$('zoom').open) stopContactFx()
 })
+$('zoom').addEventListener('cancel', e => {
+  const z = $('zoom')
+  if (z && z.open && z.classList.contains('contact-desktop') && !reduced()) {
+    e.preventDefault()
+    if (isContactClosing) return
+    soundStudio.playSoftClick()
+    closeContactDialog()
+  }
+})
 window.addEventListener('resize', () => {
   const z = $('zoom')
-  if (z && z.open && z.classList.contains('contact-mode')) resizeContactFx()
+  if (z && z.open && z.classList.contains('contact-mode')) {
+    ContactFxEngine.resize()
+    if (z.classList.contains('contact-desktop')) syncContactFiligree(false)
+    const surface = z.querySelector('.zoom-surface')
+    if (surface) ContactFxEngine.setCardRect(surface.getBoundingClientRect())
+  }
 }, { passive: true })
 window.addEventListener('orientationchange', () => {
   const z = $('zoom')
-  if (z && z.open && z.classList.contains('contact-mode')) resizeContactFx()
+  if (z && z.open && z.classList.contains('contact-mode')) {
+    ContactFxEngine.resize()
+    if (z.classList.contains('contact-desktop')) syncContactFiligree(false)
+    const surface = z.querySelector('.zoom-surface')
+    if (surface) ContactFxEngine.setCardRect(surface.getBoundingClientRect())
+  }
 }, { passive: true })
 document.addEventListener('visibilitychange', () => {
   const z = $('zoom')
   if (!z || !z.open || !z.classList.contains('contact-mode')) return
   if (document.hidden) {
-    if (contactFxRaf) {
-      cancelAnimationFrame(contactFxRaf)
-      contactFxRaf = 0
+    if (isContactClosing) {
+      clearTimeout(closeTimer)
+      closeTimer = 0
+      isContactClosing = false
+      if (z.open) z.close()
+      stopContactFx()
+      return
     }
-    const canvas = $('contactFxCanvas')
-    if (canvas) canvas.dataset.running = 'false'
-  } else if (!reduced()) {
-    startContactFx()
+    stopDesktopModalTilt()
+    ContactFxEngine.stop()
+  } else if (!reduced() && !isContactClosing) {
+    const isDesk = z.classList.contains('contact-desktop')
+    startContactFx({ desktop: isDesk })
+    if (isDesk && z.classList.contains('contact-open')) startDesktopModalTilt()
   }
 })
 
 $('close').onclick = () => {
   soundStudio.playSoftClick()
-  $('zoom').close()
+  closeContactDialog()
+}
+
+const contactCardSpot = $('contactCard')
+if (contactCardSpot) {
+  contactCardSpot.addEventListener('pointermove', e => {
+    const z = $('zoom')
+    if (!z || !z.open || !z.classList.contains('contact-desktop') || reduced()) return
+    const row = e.target.closest('.contact-row')
+    if (!row) return
+    const r = row.getBoundingClientRect()
+    row.style.setProperty('--rowX', `${(e.clientX - r.left).toFixed(1)}px`)
+    row.style.setProperty('--rowY', `${(e.clientY - r.top).toFixed(1)}px`)
+  }, { passive: true })
 }
 
 function render() {
@@ -3433,7 +4981,13 @@ function render() {
 }
 
 $('where').onclick = () => openDialog('place', { title: 'Điểm hẹn' })
-$('contact').onclick = () => openDialog('contact', { title: 'Liên lạc' })
+$('contact').onclick = e => {
+  const rect = $('contact').getBoundingClientRect()
+  const hasPoint = e && e.detail > 0 && Number.isFinite(e.clientX) && (e.clientX || e.clientY)
+  const originX = hasPoint ? e.clientX : (rect.left + rect.width / 2 || window.innerWidth / 2)
+  const originY = hasPoint ? e.clientY : (rect.top + rect.height / 2 || window.innerHeight / 2)
+  openDialog('contact', { title: 'Liên lạc', originX, originY })
+}
 
 // ============================================================================
 // PETALS, STARDUST BURST & LUMINOUS BOKEH DEPTH FIELD
@@ -3494,15 +5048,49 @@ function createAmbientDust(canvas) {
   if (!canvas) return { draw: () => {}, resize: () => {} }
   const ctx = canvas.getContext('2d')
   if (!ctx) return { draw: () => {}, resize: () => {} }
-  let w = 1, h = 1, dpr = 1
+  let w = 1, h = 1, dpr = 1, activeCount = 0, clearedForQuiet = false
   const palette = [
     '255, 255, 255',
     '255, 214, 236',
     '194, 222, 255',
     '242, 230, 255'
   ]
-  const count = innerWidth < 640 ? 22 : 34
-  const particles = Array.from({ length: count }, (_, i) => {
+  const ORB_R = 20, ORB_SIZE = 48
+  const STAR_S = 18, STAR_SIZE = 48
+  const orbSprites = palette.map(rgb => {
+    const c = document.createElement('canvas')
+    c.width = ORB_SIZE
+    c.height = ORB_SIZE
+    const octx = c.getContext('2d')
+    const g = octx.createRadialGradient(24, 24, 0, 24, 24, ORB_R)
+    g.addColorStop(0, `rgba(${rgb},0.95)`)
+    g.addColorStop(0.42, `rgba(${rgb},0.36)`)
+    g.addColorStop(1, `rgba(${rgb},0)`)
+    octx.fillStyle = g
+    octx.beginPath()
+    octx.arc(24, 24, ORB_R, 0, Math.PI * 2)
+    octx.fill()
+    return c
+  })
+  const starSprites = palette.map(rgb => {
+    const c = document.createElement('canvas')
+    c.width = STAR_SIZE
+    c.height = STAR_SIZE
+    const sctx = c.getContext('2d')
+    sctx.translate(24, 24)
+    sctx.fillStyle = `rgb(${rgb})`
+    sctx.beginPath()
+    sctx.moveTo(0, -STAR_S)
+    sctx.quadraticCurveTo(0, 0, STAR_S, 0)
+    sctx.quadraticCurveTo(0, 0, 0, STAR_S)
+    sctx.quadraticCurveTo(0, 0, -STAR_S, 0)
+    sctx.quadraticCurveTo(0, 0, 0, -STAR_S)
+    sctx.fill()
+    return c
+  })
+
+  const MAX_PARTICLES = 34
+  const particles = Array.from({ length: MAX_PARTICLES }, (_, i) => {
     const z = 0.25 + Math.random() * 0.85
     return {
       x: Math.random(),
@@ -3513,28 +5101,64 @@ function createAmbientDust(canvas) {
       vx: (Math.random() - 0.5) * 0.004,
       phase: Math.random() * Math.PI * 2,
       twinkle: 0.7 + Math.random() * 1.4,
-      color: palette[i % palette.length],
+      colorIdx: i % palette.length,
       star: i % 5 === 0
     }
   })
 
+  function syncTier() {
+    const tier = getPerfTier()
+    if (tier === 'minimal') {
+      dpr = 1
+      activeCount = 0
+      return
+    }
+    if (isDesktopContactShowcase()) {
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      activeCount = 34
+    } else if (tier === 'low') {
+      dpr = 1
+      activeCount = 10
+    } else {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25)
+      activeCount = 18
+    }
+  }
+
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2)
+    syncTier()
     w = Math.max(1, canvas.clientWidth)
     h = Math.max(1, canvas.clientHeight)
     canvas.width = Math.round(w * dpr)
     canvas.height = Math.round(h * dpr)
+    if (!activeCount) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      clearedForQuiet = true
+    } else {
+      clearedForQuiet = false
+    }
   }
   resize()
 
   let lastTime = performance.now()
   function draw(now, px, py) {
+    if (reduced() || !activeCount) {
+      lastTime = now
+      if (clearedForQuiet) return
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      clearedForQuiet = true
+      return
+    }
+    clearedForQuiet = false
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000))
     lastTime = now
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, w, h)
     const t = now * 0.001
-    for (const p of particles) {
+    for (let i = 0; i < activeCount; i++) {
+      const p = particles[i]
       p.y += p.vy * dt
       p.x += p.vx * dt
       if (p.y < -0.05) { p.y = 1.05; p.x = Math.random() }
@@ -3545,30 +5169,16 @@ function createAmbientDust(canvas) {
       const sy = p.y * h + py * p.z * 22
       const alpha = (0.22 + 0.48 * (0.5 + 0.5 * Math.sin(t * p.twinkle + p.phase))) * (0.45 + 0.55 * p.z)
 
+      ctx.globalAlpha = alpha
       if (p.star) {
-        const s = p.r * 2.4
-        ctx.save()
-        ctx.translate(sx, sy)
-        ctx.fillStyle = `rgba(${p.color},${alpha.toFixed(3)})`
-        ctx.beginPath()
-        ctx.moveTo(0, -s)
-        ctx.quadraticCurveTo(0, 0, s, 0)
-        ctx.quadraticCurveTo(0, 0, 0, s)
-        ctx.quadraticCurveTo(0, 0, -s, 0)
-        ctx.quadraticCurveTo(0, 0, 0, -s)
-        ctx.fill()
-        ctx.restore()
+        const size = (p.r * 2.4 / STAR_S) * STAR_SIZE
+        ctx.drawImage(starSprites[p.colorIdx], sx - size * 0.5, sy - size * 0.5, size, size)
       } else {
-        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, p.r * 3.1)
-        g.addColorStop(0, `rgba(${p.color},${(alpha * 0.95).toFixed(3)})`)
-        g.addColorStop(0.42, `rgba(${p.color},${(alpha * 0.36).toFixed(3)})`)
-        g.addColorStop(1, `rgba(${p.color},0)`)
-        ctx.fillStyle = g
-        ctx.beginPath()
-        ctx.arc(sx, sy, p.r * 3.1, 0, Math.PI * 2)
-        ctx.fill()
+        const size = (p.r * 3.1 / ORB_R) * ORB_SIZE
+        ctx.drawImage(orbSprites[p.colorIdx], sx - size * 0.5, sy - size * 0.5, size, size)
       }
     }
+    ctx.globalAlpha = 1
   }
   return { draw, resize }
 }
@@ -3741,8 +5351,11 @@ function fly() {
   }
 
   // Emit delicate luminous sparkles along the plane's flight curve
+  clearInterval(wakeInterval)
   const flightStart = performance.now()
   wakeInterval = setInterval(() => {
+    if (reduced()) { clearInterval(wakeInterval); wakeInterval = 0; return }
+    if (document.hidden) return
     const t = (performance.now() - flightStart) / duration
     if (t >= 0.88) { clearInterval(wakeInterval); wakeInterval = 0; return }
     const dist = len * (.74 * t + .26 * t * t)
@@ -4168,6 +5781,7 @@ function setupPrism(letter) {
       if (raf || mute() || !visible || !shown || $('zoom').open) return
       const start = performance.now()
       function sway(time) {
+        if (!shown || !visible || mute() || $('zoom').open) { gleam = 0; return }
         const t = Math.min(1, (time - start) / 2350)
         if (t >= 1) { gleam = 0; lastX = NaN; render(); rest(); return }
         draw(ax, ay, .34 * Math.sin(t * Math.PI) ** 2)
@@ -4210,7 +5824,7 @@ function setupPrism(letter) {
   }
   function turn(t) {
     raf = 0
-    if (mute() || !shown) { stopLight(); render(); return }
+    if (mute() || !shown || $('zoom').open) { stopLight(); render(); return }
     const progress = Math.max(0, Math.min(1, 1 - (deadline - t) / 1050))
     spin = progress === 1 ? 0 : Math.PI * 2 * (1 - Math.pow(1 - progress, 3)) * (.73 + .27 * progress)
     if (!spin) lastX = NaN
@@ -4314,14 +5928,13 @@ function setupPrism(letter) {
   const tiltBtns = [$('tiltBtn'), $('tiltBtnLetter')].filter(Boolean)
   const os = matchMedia('(prefers-reduced-motion: reduce)')
   const isCoarsePointer = matchMedia('(hover: none) and (pointer: coarse)').matches
-  const isTouchCapable = isCoarsePointer || ('ontouchstart' in window && navigator.maxTouchPoints > 0)
 
   const rest = { px: 0, py: 0, rx: 0, ry: 0, x: 50, y: 50, hx: 0, hy: 0, sx: 0, sy: 0 }
   const current = { ...rest }, target = { ...rest }
   const clamp = v => Math.max(-1, Math.min(1, v))
 
-  let settling = false, release = 0, frame = 0, last = 0, pointer = null, quiet = false
-  let gyroActive = false, gyroListening = false, gyroRequested = false
+  let settling = false, release = 0, frame = 0, last = 0, lastHeavyDraw = 0, heavyDirty = false, pointer = null, quiet = false
+  let gyroActive = false, gyroListening = false
   let baseBeta = null, baseGamma = null
   let smoothGx = 0, smoothGy = 0
   let lastGyroTime = 0
@@ -4475,58 +6088,104 @@ function setupPrism(letter) {
     window.addEventListener('deviceorientation', onDeviceOrientation, true)
   }
 
-  async function requestGyroAccess(explicitButton = false) {
-    if (gyroActive) { setTiltBtnsVisible(false); return }
+  let gyroGestureArmed = false
+  let gyroAttemptedOnGesture = false
+  let touchStartX = 0
+  let touchStartY = 0
+  let touchMoved = false
+
+  function invokeDeviceOrientationPermission() {
     const DOE = window.DeviceOrientationEvent
-    if (!DOE) return
-    if (typeof DOE.requestPermission === 'function') {
-      if (gyroRequested) return
-      gyroRequested = true
-      try {
-        const res = await DOE.requestPermission()
-        if (res === 'granted') {
-          attachGyro()
-          setTiltBtnsVisible(false)
-          if (explicitButton) showToast('Đã bật tương tác nghiêng 3D ✧', 2000)
-        } else {
-          gyroRequested=false;setTiltBtnsVisible(true)
-          if(explicitButton)
-          showToast('Hãy cho phép cảm biến chuyển động trong cài đặt trình duyệt', 2800)
-        }
-      } catch {
-        gyroRequested=false
-        setTiltBtnsVisible(true)
-      }
-    } else {
-      attachGyro()
-      setTiltBtnsVisible(false)
+    if (!DOE || typeof DOE.requestPermission !== 'function') {
+      return Promise.resolve('unsupported')
     }
+    try {
+      // MUST be called synchronously before any await so iOS 13+ Safari sees the active user gesture
+      const result = DOE.requestPermission()
+      return (result && typeof result.then === 'function')
+        ? result.catch(() => 'denied')
+        : Promise.resolve(result)
+    } catch {
+      return Promise.resolve('denied')
+    }
+  }
+
+  function onGyroTouchStart(e) {
+    if (!e.touches || !e.touches.length) return
+    touchStartX = e.touches[0].clientX
+    touchStartY = e.touches[0].clientY
+    touchMoved = false
+  }
+
+  function onGyroTouchMove(e) {
+    if (touchMoved || !e.touches || !e.touches.length) return
+    if (Math.hypot(e.touches[0].clientX - touchStartX, e.touches[0].clientY - touchStartY) > 10) {
+      touchMoved = true
+    }
+  }
+
+  function removeGyroGestureListeners() {
+    if (!gyroGestureArmed) return
+    gyroGestureArmed = false
+    document.removeEventListener('touchstart', onGyroTouchStart, true)
+    document.removeEventListener('touchmove', onGyroTouchMove, true)
+    document.removeEventListener('touchend', onFirstGyroGesture, true)
+    document.removeEventListener('click', onFirstGyroGesture, true)
+    document.removeEventListener('keydown', onFirstGyroGesture, true)
+  }
+
+  function onFirstGyroGesture(e) {
+    if (e.type === 'touchend' && touchMoved) return // Ignore scroll/drag so it does NOT consume the one-shot gesture
+    if (e.type === 'keydown') {
+      if (e.repeat || (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar')) return
+    }
+    if (gyroListening || gyroAttemptedOnGesture) {
+      removeGyroGestureListeners()
+      return
+    }
+    gyroAttemptedOnGesture = true
+    // Disarm synchronously BEFORE requestPermission so valid touchend -> click never double-fires
+    removeGyroGestureListeners()
+    // Never call preventDefault() or stopPropagation() — primary action (#mail, #musicCover, etc.) proceeds normally
+    invokeDeviceOrientationPermission().then(res => {
+      if (res === 'granted') {
+        attachGyro()
+        startLoop()
+      }
+    })
+  }
+
+  function armGyroGestureListeners() {
+    if (gyroGestureArmed || gyroListening || gyroAttemptedOnGesture) return
+    gyroGestureArmed = true
+    document.addEventListener('touchstart', onGyroTouchStart, { capture: true, passive: true })
+    document.addEventListener('touchmove', onGyroTouchMove, { capture: true, passive: true })
+    document.addEventListener('touchend', onFirstGyroGesture, { capture: true, passive: true })
+    document.addEventListener('click', onFirstGyroGesture, true)
+    document.addEventListener('keydown', onFirstGyroGesture, true)
   }
 
   // Initialize mobile tilt automatically where supported
+  setTiltBtnsVisible(false)
   if (typeof window.DeviceOrientationEvent !== 'undefined') {
     if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      if (isTouchCapable) {
-        // iOS 13+: reveal tiny subtle pill AND unlock seamlessly on first gesture
-        setTiltBtnsVisible(true)
-        for (const btn of tiltBtns) {
-          btn.addEventListener('click', () => {
-            soundStudio.playSoftClick()
-            requestGyroAccess(true)
-          })
+      // Attempt silently on page entry; catches both sync throws & rejected Promises
+      invokeDeviceOrientationPermission().then(res => {
+        if (res === 'granted') {
+          attachGyro()
+          startLoop()
+        } else {
+          // Standard iOS 13+ block outside gesture: wait for very first existing interaction
+          armGyroGestureListeners()
         }
-        const autoUnlock = () => {
-          if (!gyroActive) requestGyroAccess(false)
-        }
-        mail.addEventListener('click',autoUnlock,{once:true})
-      }
+      })
     } else {
-      // Android & non-gated mobile/sensor browsers: instant live tilt with zero tap!
+      // Android Chrome/Firefox, sensor-enabled browsers, desktop emulation: instant auto-attach
       attachGyro()
     }
   }
 
-  function paint() {
+  function paint(drawHeavy = true) {
     const { px, py, rx, ry, x, y, hx, hy, sx, sy } = current
     const scene = cover.hidden ? letter : cover
     scene.style.setProperty('--lightX', x.toFixed(2) + '%')
@@ -4544,7 +6203,14 @@ function setupPrism(letter) {
       letter.style.setProperty('--lean', ry.toFixed(2) + 'deg')
       letter.style.setProperty('--pitch', rx.toFixed(2) + 'deg')
       prism.tilt(signedX, signedY)
-      if (innerWidth >= 920) { heart?.paint(hx, hy); star?.paint(sx, sy) }
+      if (innerWidth >= 920) {
+        if (drawHeavy) {
+          heart?.paint(hx, hy); star?.paint(sx, sy)
+          heavyDirty = false
+        } else {
+          heavyDirty = true
+        }
+      }
       return
     }
     cover.style.setProperty('--px', px.toFixed(4))
@@ -4552,14 +6218,25 @@ function setupPrism(letter) {
     cover.style.setProperty('--rx', rx.toFixed(2) + 'deg')
     cover.style.setProperty('--ry', ry.toFixed(2) + 'deg')
     cover.style.setProperty('--discAngle', (210 + px * 68 + py * 34).toFixed(1) + 'deg')
-    heart?.paint(hx, hy)
-    star?.paint(sx, sy)
+    if (drawHeavy) {
+      heart?.paint(hx, hy)
+      star?.paint(sx, sy)
+      heavyDirty = false
+    } else {
+      heavyDirty = true
+    }
   }
 
   // Smooth continuous loop (pauses cleanly when quiet or hidden)
   function tick(now) {
     frame = 0
     if (reduced() || document.hidden) return
+
+    const lowCoarse = isCoarsePointer && getPerfTier() === 'low'
+    if (lowCoarse && !gyroActive && !pointer && !settling && last && (now - last) < 30) {
+      frame = requestAnimationFrame(tick)
+      return
+    }
 
     if (pointer) {
       samplePointer(pointer)
@@ -4587,12 +6264,30 @@ function setupPrism(letter) {
       if (Math.abs(d) < tolerance) current[k] = target[k]
       else current[k] += d * amount
     }
-    if(changed)paint()
+
+    const allowHeavyDraw = !lowCoarse || !lastHeavyDraw || (now - lastHeavyDraw >= 32)
+    if (changed) {
+      paint(allowHeavyDraw)
+    } else if (allowHeavyDraw && heavyDirty && !zoom.open) {
+      if (!cover.hidden || innerWidth >= 920) {
+        heart?.paint(current.hx, current.hy)
+        star?.paint(current.sx, current.sy)
+      }
+      heavyDirty = false
+    }
+
+    if (zoom.open && !changed) {
+      last = now
+      return
+    }
 
     // Render subtle depth-layered stardust canvas for active scene
-    if (!zoom.open) {
+    if (!zoom.open && allowHeavyDraw) {
       if (cover.hidden) letterDust.draw(now, current.px, current.py)
       else coverDust.draw(now, current.px, current.py)
+    }
+    if (allowHeavyDraw && (!zoom.open || changed)) {
+      lastHeavyDraw = now
     }
 
     last = now
@@ -4602,6 +6297,7 @@ function setupPrism(letter) {
   function startLoop() {
     if (!frame && !reduced() && !document.hidden) {
       last = 0
+      lastHeavyDraw = 0
       frame = requestAnimationFrame(tick)
     }
   }
@@ -4614,9 +6310,10 @@ function setupPrism(letter) {
     if (!gyroActive) Object.assign(target, rest)
     if (!immediate && !reduced()) { startLoop(); return }
     cancelAnimationFrame(frame)
-    frame = last = 0
+    frame = last = lastHeavyDraw = 0
+    heavyDirty = false
     Object.assign(current, rest)
-    paint()
+    paint(true)
     for (const node of [cover, letter]) {
       node.style.removeProperty('--lightX')
       node.style.removeProperty('--lightY')
@@ -4651,6 +6348,8 @@ function setupPrism(letter) {
     still.title = calm.title
     if (paused && !$('skip').hidden) $('skip').click()
     if (paused && zoom.open && zoom.classList.contains('contact-mode')) stopContactFx(true)
+    coverDust.resize()
+    letterDust.resize()
     prism.update()
     center(true)
   }
@@ -4709,6 +6408,7 @@ function setupPrism(letter) {
     }
   }, true)
   zoom.addEventListener('close', () => { if (!gyroActive) center(true); startLoop() })
+  window.__getSpatialLoopState = () => ({ frame, gyroActive, gyroListening, settling, lastHeavyDraw })
 })()
 
 // Backdrop click closes dialog cleanly
@@ -4721,8 +6421,9 @@ function setupPrism(letter) {
       : zoom
     const r = box.getBoundingClientRect()
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+      if (isContactClosing) return
       soundStudio.playSoftClick()
-      zoom.close()
+      closeContactDialog()
     }
   })
 })()
