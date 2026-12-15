@@ -48,9 +48,10 @@ h1,h2{font:italic 600 clamp(44px,5.5vw,83px)/1.08 Book,Georgia,serif;letter-spac
 @keyframes lift{0%{transform:rotateX(0)}49%{z-index:3}50%,100%{z-index:-1}100%{transform:rotateX(178deg)}}
 @keyframes pull{0%{transform:none}70%{transform:translateY(-88%) rotate(6deg)}100%{transform:translateY(-110%) rotate(10deg) scale(.1);opacity:0}}
 @keyframes away{to{transform:translateY(65%) rotateX(-68deg);opacity:0}}
-#flight{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:5}
-#plane{width:clamp(70px,10vw,148px);position:absolute;aspect-ratio:2;z-index:6;transform-style:preserve-3d;pointer-events:none;filter:drop-shadow(2px 7px 4px #563f282b)}
-#plane i{display:block;position:absolute;inset:0;background:linear-gradient(166deg,#bbd2de,#fafafa 53%,#a0afc2);clip-path:polygon(0 0,100% 50%,25% 56%)}#plane i:nth-child(2){background:#657d9a;clip-path:polygon(25% 56%,100% 50%,26% 88%)}#plane i:nth-child(3){background:linear-gradient(-14deg,#e3b59b,#fff7df 47%,white);clip-path:polygon(13% 100%,100% 50%,31% 60%)}
+#origamiStage{position:fixed;inset:0;width:100vw;height:100vh;z-index:6;pointer-events:none;overflow:hidden}
+#origamiStage[hidden]{display:none!important}
+#origamiGlCanvas,#origami2dCanvas,#origamiFallbackSvg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#origamiGlCanvas[hidden],#origami2dCanvas[hidden],#origamiFallbackSvg[hidden]{display:none!important}
 .petal{position:fixed;pointer-events:none;z-index:10;top:0;left:0;border-radius:90% 12% 85% 8%;background:linear-gradient(40deg,#9f2847,#f07c7a 52%,#ffb996);will-change:transform}
 #skip{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:8;font-size:13px;color:var(--rose);text-decoration:underline;text-underline-offset:5px}
 #letter{min-height:100svh;position:relative;padding:60px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 30%,#fae5dc99,transparent 45%),radial-gradient(ellipse at 90% 75%,#cce1ee88,transparent 50%)}
@@ -96,7 +97,7 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 #glow{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse at 50% 49%,white,transparent 26%),radial-gradient(ellipse at 16% 50%,#74aaff,transparent 68%),radial-gradient(ellipse at 82% 40%,#ff89c5,transparent 64%)}
 .flying #glow{animation:lights 3.8s both}.flying #datebar{opacity:0;transition:opacity .5s}
 @keyframes lights{0%,100%{opacity:0}16%{opacity:1}43%{opacity:.6}70%{opacity:.42}}
-.flying .seal{animation:beam 1.12s both;mix-blend-mode:normal}.flying .flap{animation-delay:.87s}.flying .note{animation-delay:1.5s}.flying .envelope{animation-delay:2.4s}
+.flying .seal{animation:beam 1.12s both;mix-blend-mode:normal}.flying .flap{animation-delay:.87s}.flying .note{animation-delay:1.68s}.flying .envelope{animation-delay:2.8s}
 @keyframes beam{0%{transform:translate(-50%,-50%) rotate(17deg)}45%,72%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.28);filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 28px #ff7fc5)}100%{transform:translate(-50%,-50%) scale(.45);opacity:0}}
 .halo{position:absolute;z-index:4;left:50%;top:46%;width:10vmin;aspect-ratio:1;pointer-events:none;opacity:0;border-radius:50%;border:2px solid white;box-shadow:0 0 24px #82c6ff,inset 0 0 22px #fb79bc}
 .flying .halo{animation:pulse 1.45s .1s 2}.flying .halo.alt{animation-delay:.43s}
@@ -110,7 +111,7 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 @media(min-aspect-ratio:3/4) and (max-width:760px){.intro h1{font-size:min(8vw,60px)}#mail{top:52%;width:45vw}.tape,.lamp{top:43%;width:16vw}.tape{left:5%}.lamp{right:5%}.s1,.s2{display:none}}
 @media(max-height:600px) and (orientation:landscape){#cover{height:590px}#mail{width:245px;top:52%}.intro h1{font-size:42px}.tape,.lamp{top:40%;width:97px}#datebar{bottom:4%}.seal{height:88%}}
 .intro h1{letter-spacing:-.045em;text-shadow:0 2px white}
-.note{visibility:hidden}.flying .note{visibility:visible}
+.note{visibility:hidden}
 
 .seal,.seal img,.flying .seal{mix-blend-mode:normal}
 
@@ -147,12 +148,8 @@ h1,h2,#proof h1,.sheet h2{font-family:Be,Arial,sans-serif;font-weight:900;font-s
 #invite{position:relative;isolation:isolate}
 .flying .nav{opacity:0;transition:opacity .35s}
 #invite.landing #cover{position:absolute;inset:0}
-#plane{left:0;top:0;will-change:transform}
-#flight{overflow:visible}
-#flight[hidden]{display:none}
-#plane i:first-child{background:linear-gradient(164deg,#a6c7ff,white 56%,#94ade4)}
-#plane i:nth-child(2){background:#858acb}
-#plane i:last-child{background:linear-gradient(-14deg,#f9abce,#fff0f9 52%,white)}
+@media(prefers-reduced-motion:reduce){#origamiStage{display:none!important}}
+body.quiet #origamiStage{display:none!important}
 #skip{top:8svh;min-height:44px}
 .landing #letter{z-index:5}
 .art3,#big.art3{clip-path:polygon(73.50% 32.17%,74.17% 32.17%,74.83% 32.17%,75.50% 32.17%,76.17% 32.17%,76.67% 32.33%,77.33% 32.33%,78.00% 32.33%,78.50% 32.50%,79.00% 32.67%,79.67% 32.67%,80.17% 32.83%,80.67% 33.00%,81.17% 33.17%,81.67% 33.33%,82.00% 33.67%,82.33% 34.00%,82.67% 34.33%,83.17% 34.50%,83.50% 34.83%,83.67% 35.33%,84.00% 35.33%,84.17% 35.83%,84.50% 36.17%,84.83% 36.50%,85.17% 36.83%,85.33% 37.33%,85.67% 37.67%,85.67% 38.33%,85.83% 38.83%,86.00% 39.33%,86.17% 39.83%,86.17% 40.50%,86.33% 41.00%,86.33% 41.67%,86.33% 42.33%,86.33% 43.00%,86.50% 43.50%,87.00% 43.67%,87.33% 44.00%,87.67% 44.33%,88.17% 44.50%,88.67% 44.67%,88.83% 45.17%,89.33% 45.33%,89.67% 45.67%,89.83% 46.17%,90.00% 46.67%,90.33% 47.00%,90.33% 47.67%,90.67% 47.67%,90.67% 48.33%,90.67% 49.00%,90.83% 49.50%,91.00% 50.00%,91.00% 50.67%,91.00% 51.33%,91.00% 52.00%,91.00% 52.67%,91.00% 53.33%,91.00% 54.00%,91.17% 54.50%,91.17% 54.83%,91.33% 55.33%,91.33% 56.00%,91.33% 56.67%,91.33% 57.33%,91.33% 58.00%,91.17% 58.50%,91.17% 59.17%,91.00% 59.67%,91.00% 60.33%,91.00% 61.00%,90.67% 61.33%,90.67% 62.00%,90.50% 62.50%,90.33% 63.00%,90.00% 63.33%,89.67% 63.67%,89.33% 64.00%,89.17% 64.50%,88.67% 64.67%,88.17% 64.83%,87.67% 65.00%,87.17% 65.17%,86.67% 65.33%,86.00% 65.33%,85.33% 65.33%,84.67% 65.33%,84.00% 65.33%,83.67% 65.33%,83.00% 65.33%,82.50% 65.17%,81.83% 65.17%,81.33% 65.33%,80.67% 65.33%,80.00% 65.33%,79.50% 65.50%,78.83% 65.50%,78.33% 65.33%,77.83% 65.50%,77.33% 65.67%,76.67% 65.67%,76.00% 65.67%,75.33% 65.67%,74.67% 65.67%,74.17% 65.50%,73.50% 65.50%,73.00% 65.67%,72.33% 65.67%,71.67% 65.67%,71.00% 65.67%,70.50% 65.83%,69.83% 65.83%,69.17% 65.83%,68.50% 65.83%,67.83% 65.83%,67.17% 65.83%,66.67% 65.67%,66.00% 65.67%,65.33% 65.67%,64.83% 65.50%,64.33% 65.67%,63.67% 65.67%,63.17% 65.83%,62.67% 66.00%,62.00% 66.00%,61.50% 66.17%,60.83% 66.17%,60.17% 66.17%,59.67% 66.00%,59.00% 66.00%,58.67% 66.00%,58.17% 65.83%,57.67% 66.00%,57.17% 66.17%,56.83% 66.50%,56.33% 66.33%,56.00% 66.67%,55.50% 66.50%,54.83% 66.50%,54.17% 66.50%,53.50% 66.50%,53.00% 66.33%,52.50% 66.17%,52.00% 66.00%,51.50% 66.17%,51.00% 66.33%,50.50% 66.50%,50.00% 66.33%,49.67% 66.67%,49.33% 66.67%,48.67% 66.67%,48.00% 66.67%,47.33% 66.67%,46.83% 66.50%,46.17% 66.50%,45.67% 66.67%,45.00% 66.67%,44.50% 66.83%,44.00% 67.00%,43.33% 67.00%,42.67% 67.00%,42.00% 67.00%,41.33% 67.00%,40.67% 67.00%,40.00% 67.00%,39.67% 66.67%,39.17% 66.83%,38.67% 67.00%,38.00% 67.00%,37.67% 67.33%,37.00% 67.33%,36.33% 67.33%,35.83% 67.50%,35.17% 67.50%,34.67% 67.33%,34.33% 67.33%,34.00% 67.33%,33.50% 67.17%,33.00% 67.00%,32.33% 67.00%,32.00% 66.67%,31.33% 66.67%,30.83% 66.50%,30.33% 66.33%,29.67% 66.33%,29.17% 66.50%,28.67% 66.67%,28.00% 66.67%,27.33% 66.67%,26.67% 66.67%,26.00% 66.67%,25.50% 66.50%,25.00% 66.33%,24.33% 66.33%,23.83% 66.17%,23.33% 66.00%,22.67% 66.00%,22.00% 66.00%,21.67% 65.67%,21.17% 65.83%,20.50% 65.83%,19.83% 65.83%,19.33% 66.00%,18.67% 66.00%,18.17% 66.17%,17.50% 66.17%,17.00% 66.00%,16.50% 66.17%,16.17% 65.83%,15.83% 65.83%,15.33% 65.67%,14.67% 65.67%,14.17% 65.50%,13.67% 65.33%,13.67% 65.00%,13.33% 65.00%,13.00% 64.67%,12.67% 64.33%,12.50% 63.83%,12.17% 63.50%,11.83% 63.17%,11.33% 63.00%,11.00% 62.67%,10.83% 62.17%,10.67% 61.67%,10.33% 61.33%,10.17% 60.83%,10.00% 60.33%,9.83% 59.83%,9.67% 59.33%,9.67% 58.67%,9.67% 58.00%,9.67% 57.33%,9.67% 56.67%,9.83% 56.17%,9.83% 55.50%,9.67% 55.00%,9.50% 54.50%,9.50% 53.83%,9.67% 53.33%,9.50% 52.83%,9.50% 52.17%,9.50% 51.50%,9.50% 50.83%,9.67% 50.33%,9.83% 49.83%,9.83% 49.17%,9.67% 48.67%,9.67% 48.00%,9.33% 47.67%,9.17% 47.17%,9.00% 46.67%,8.83% 46.17%,8.67% 45.67%,8.50% 45.17%,8.50% 44.50%,8.50% 43.83%,8.50% 43.17%,8.67% 42.67%,8.67% 42.00%,8.83% 41.50%,9.00% 41.00%,9.17% 40.50%,9.33% 40.00%,9.50% 39.50%,9.83% 39.17%,10.00% 38.67%,10.33% 38.33%,10.67% 38.00%,10.83% 37.50%,11.17% 37.17%,11.50% 36.83%,11.83% 36.50%,12.17% 36.17%,12.67% 36.00%,13.00% 35.67%,13.50% 35.50%,13.83% 35.17%,14.33% 35.00%,14.83% 34.83%,15.33% 34.67%,15.83% 34.50%,16.33% 34.33%,17.00% 34.33%,17.33% 34.33%,17.67% 34.00%,18.33% 34.00%,19.00% 34.00%,19.67% 34.00%,20.33% 34.00%,21.00% 34.00%,21.67% 34.00%,22.17% 34.17%,22.67% 34.33%,23.17% 34.17%,23.67% 34.33%,24.17% 34.50%,24.67% 34.67%,25.33% 34.67%,26.00% 34.67%,26.67% 34.67%,27.00% 34.33%,27.67% 34.33%,28.00% 34.00%,28.67% 34.00%,29.17% 33.83%,29.83% 33.83%,30.33% 33.67%,31.00% 33.67%,31.67% 33.67%,32.33% 33.67%,32.83% 33.83%,33.50% 33.83%,34.00% 34.00%,34.67% 34.00%,35.33% 34.00%,35.83% 33.83%,36.00% 33.33%,36.50% 33.50%,37.00% 33.33%,37.67% 33.33%,38.33% 33.33%,38.83% 33.17%,39.50% 33.17%,40.00% 33.33%,40.67% 33.33%,41.17% 33.50%,41.50% 33.50%,42.17% 33.50%,42.67% 33.67%,43.17% 33.83%,43.67% 34.00%,44.17% 33.83%,44.83% 33.83%,45.50% 33.83%,46.00% 33.67%,46.67% 33.67%,47.33% 33.67%,47.83% 33.83%,48.50% 33.83%,49.00% 34.00%,49.67% 34.00%,50.33% 34.00%,50.83% 33.83%,51.33% 33.67%,52.00% 33.67%,52.50% 33.50%,53.00% 33.33%,53.67% 33.33%,54.33% 33.33%,54.83% 33.50%,55.50% 33.50%,56.00% 33.67%,56.67% 33.67%,57.17% 33.83%,57.67% 34.00%,58.33% 34.00%,59.00% 34.00%,59.50% 34.17%,59.83% 33.83%,60.50% 33.83%,60.83% 33.50%,61.33% 33.33%,61.67% 33.33%,62.33% 33.33%,62.67% 33.00%,63.33% 33.00%,64.00% 33.00%,64.67% 33.00%,65.33% 33.00%,66.00% 33.00%,66.67% 33.00%,67.00% 33.33%,67.67% 33.33%,68.17% 33.50%,68.83% 33.50%,69.33% 33.67%,69.83% 33.50%,70.33% 33.33%,70.67% 33.00%,71.17% 32.83%,71.67% 32.67%,72.17% 32.50%,72.67% 32.33%,73.33% 32.33%)}
@@ -304,12 +301,12 @@ h1 em,h2 em{display:block;font:normal .88em/1.19 Hand;color:#a33977;letter-spaci
  48%{z-index:3;transform:translateZ(3px) rotateX(96deg);filter:drop-shadow(0 7px 4px #bb769044) brightness(.89)}
  60%{z-index:-1}100%{transform:translateZ(-2px) rotateX(180deg);z-index:-1;filter:drop-shadow(0 2px 3px #ad5b7d28)}
 }
-.flying .note{animation-name:pullPaper;animation-delay:1.62s}
+.flying .note{visibility:visible;animation:pullPaper 1s 1.68s cubic-bezier(.22,.82,.28,1) both}
 @keyframes pullPaper{
  0%{transform:translateZ(.5px);opacity:0}
- 12%{opacity:1}
- 68%{transform:translate3d(0,-86%,.5px) rotate(4deg);opacity:1}
- 100%{transform:translate3d(0,-110%,.5px) rotate(10deg) scale(.1);opacity:0}
+ 14%{opacity:1}
+ 76%{transform:translate3d(0,-76%,.5px) rotate(2deg);opacity:1}
+ 100%{transform:translate3d(0,-82%,.5px) rotate(0deg);opacity:0}
 }
 @keyframes beam{
  0%{transform:translate(-50%,-50%) translateZ(15px) rotate(11deg)}
@@ -318,7 +315,7 @@ h1 em,h2 em{display:block;font:normal .88em/1.19 Hand;color:#a33977;letter-spaci
 }
 .halo{top:52%}
 .flying .halo{animation-iteration-count:1}
-#skip{background:#fffd;min-width:132px;border-radius:24px;text-decoration:none;box-shadow:0 4px 16px #8b69871a}
+#skip{display:none!important}
 /* Composition. The controls are stable hit targets: only their surfaces respond. */
 #cover .orb{aspect-ratio:1;opacity:.84;z-index:0;translate:calc(12px * var(--px)) calc(9px * var(--py))}
 #cover .o1{width:2.6vmin;left:10%;top:25%}
@@ -1310,17 +1307,8 @@ body:not(.quiet) #letter .when .stone:nth-child(2) b{
   padding-bottom:4px;
 }
 
-/* Paper plane luminous trail particles */
-.wake-spark{
-  position:fixed;
-  pointer-events:none;
-  z-index:6;
-  border-radius:50%;
-  will-change:transform, opacity;
-}
-#plane{
-  filter:drop-shadow(0 0 8px rgba(255,255,255,.65)) drop-shadow(3px 10px 8px rgba(82,66,132,.22));
-}
+/* OrigamiFlightEngine overlay stage (3D WebGL1 & 2D fallback) */
+#origamiFallbackSvg{overflow:visible}
 
 /* ==========================================================================
    LETTER VIEW — MULTI-LAYER 3D COTTON DECK, FOIL LIGHT VEIL & SILK REVEAL
@@ -3015,15 +3003,21 @@ body.quiet #cover :is(#coverShaderCanvas, #coverStageCanvas, #coverCursorGlow, .
 <footer class="credit">Dev by Tran Hoang Son and Codex</footer>
 </section>
 
-<svg id="flight" aria-hidden="true" hidden>
-<defs>
- <linearGradient id="sky"><stop stop-color="#789de9"/><stop offset=".55" stop-color="#bc88cf"/><stop offset="1" stop-color="#ec87b7"/></linearGradient>
- <mask id="wake-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-  <path id="wake" fill="none" stroke="white" stroke-width="6"/>
- </mask>
-</defs>
-<path id="trail" mask="url(#wake-mask)" stroke="url(#sky)" stroke-width="2" fill="none" stroke-dasharray="6 7" stroke-linecap="round"/></svg>
-<div id="plane" hidden><i></i><i></i><i></i></div><button id="skip" hidden>Bỏ qua hoạt cảnh</button>
+<div id="origamiStage" aria-hidden="true" hidden>
+  <canvas id="origamiGlCanvas"></canvas>
+  <canvas id="origami2dCanvas"></canvas>
+  <svg id="origamiFallbackSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="origamiSilkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a6cbff" stop-opacity="0"/>
+        <stop offset="35%" stop-color="#a6cbff" stop-opacity="0.55"/>
+        <stop offset="68%" stop-color="#ffffff" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#ffb8d6" stop-opacity="0.92"/>
+      </linearGradient>
+    </defs>
+    <path id="origamiSilkPath" fill="none" stroke="url(#origamiSilkGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+  </svg>
+</div><button id="skip" hidden>Bỏ qua hoạt cảnh</button>
 
 <section id="letter" tabindex="-1" hidden>
 <canvas class="ambient-canvas" id="letterDust" aria-hidden="true"></canvas>
@@ -3332,17 +3326,18 @@ document.addEventListener('click', async e => {
 // ============================================================================
 const soundStudio = (() => {
  const musicBtns=[$('musicCover'),$('musicLetter')]
- let userMutedMusic=false,musicState='idle',ctx=null,master=null,reverb=null,noiseBuf=null
+ let userMutedMusic=false,backgroundPaused=false,wantMusic=false,musicState='idle',ctx=null,master=null,reverb=null,noiseBuf=null
   const mobileAudio=matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints>1
   function ensureAudio() {
     // On touch devices, use one continuous media playback session.
     if(mobileAudio)return null
+    if(backgroundPaused||userMutedMusic||document.hidden)return null
     const AC = window.AudioContext || window.webkitAudioContext
     if (!AC) return null
     if (!ctx) {
       try { ctx = new AC() } catch { return null }
       master = ctx.createGain()
-      master.gain.value = userMutedMusic ? 0 : 0.62
+      master.gain.value = (userMutedMusic || backgroundPaused || document.hidden) ? 0 : 0.62
       master.connect(ctx.destination)
 
       // Procedural airy crystal hall reverb (1.9s stereo IR)
@@ -3381,7 +3376,7 @@ const soundStudio = (() => {
         }
       }
     }
-    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+    if (!backgroundPaused && !userMutedMusic && !document.hidden && (ctx.state === 'suspended' || ctx.state === 'interrupted')) {
       ctx.resume().catch(() => {})
     }
     return ctx
@@ -3561,27 +3556,52 @@ const soundStudio = (() => {
     }
   }
   function gain(on){
-    if(master)master.gain.setTargetAtTime(on ? .62 : 0,ctx.currentTime,.016)
+    if(on&&(backgroundPaused||userMutedMusic||document.hidden))return
+    if(master&&ctx)master.gain.setTargetAtTime(on ? .62 : 0,ctx.currentTime,.016)
   }
   function pauseMusic(){
     ++attempt
     userMutedMusic=true
+    wantMusic=false
+    backgroundPaused=false
     song.pause()
     gain(false)
     sync('user-paused')
   }
+  function pauseForBackground(){
+    ++attempt
+    if(!userMutedMusic&&(wantMusic||!song.paused||musicState==='playing'||musicState==='waiting')){
+      backgroundPaused=true
+    }
+    song.pause()
+    gain(false)
+    if(ctx&&typeof ctx.suspend==='function'&&ctx.state!=='suspended'&&ctx.state!=='closed'){
+      ctx.suspend().catch(()=>{})
+    }
+    sync(userMutedMusic?'user-paused':'paused')
+  }
   function startMusic(fromOpen=false){
-    if(fromOpen&&userMutedMusic)return
+    if(document.hidden)return
+    if(fromOpen&&(userMutedMusic||backgroundPaused))return
     if(!song.paused||musicState==='waiting')return
-    userMutedMusic=false
+    if(!fromOpen){
+      backgroundPaused=false
+      userMutedMusic=false
+    }else{
+      userMutedMusic=false
+    }
+    wantMusic=true
     const token=++attempt
     sync('waiting')
     const fail=()=>{
-      if(attempt!==token||userMutedMusic)return
+      if(attempt!==token||userMutedMusic||backgroundPaused||document.hidden)return
       sync('paused')
       showToast('Chạm nút nhạc để phát Pinwheel',2500)
     }
-    try{song.play()?.catch(fail)}catch{fail()}
+    try{
+      const p=song.play()
+      if(p&&typeof p.catch==='function')p.catch(fail)
+    }catch{fail()}
     ensureAudio()
     gain(true)
   }
@@ -3590,20 +3610,25 @@ const soundStudio = (() => {
     else pauseMusic()
   }
   song.addEventListener('playing',()=>{
-    if(userMutedMusic)song.pause()
-    else sync('playing')
+    if(userMutedMusic||backgroundPaused||document.hidden){song.pause();return}
+    wantMusic=true
+    sync('playing')
   })
   song.addEventListener('pause',()=>{if(song.paused)sync(userMutedMusic?'user-paused':'paused')})
+  song.addEventListener('ended',()=>{wantMusic=false})
   // Keep the supplied MV intact. Loop before its extended ambient outro.
   song.addEventListener('timeupdate',()=>{
     if(!song.paused&&song.duration>270&&song.currentTime>=219.15)song.currentTime=0
   })
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForBackground()})
+  window.addEventListener('pagehide',pauseForBackground)
+  document.addEventListener('freeze',pauseForBackground)
   for(const btn of musicBtns)btn.addEventListener('click',toggleMusic)
   document.addEventListener('click',e=>{
-    if(!e.target.closest('.music-btn')&&!userMutedMusic&&song.paused)startMusic(true)
+    if(!e.target.closest('.music-btn')&&!userMutedMusic&&!backgroundPaused&&song.paused)startMusic(true)
   },true)
   function getState(){
-    return {musicState,currentTime:song.currentTime,duration:song.duration,paused:song.paused,userMutedMusic,audioContextState:ctx?.state||'uninitialized'}
+    return {musicState,currentTime:song.currentTime,duration:song.duration,paused:song.paused,userMutedMusic,backgroundPaused,wantMusic,audioContextState:ctx?.state||'uninitialized'}
   }
   function suppressScrollUnlock(){}
   return {ensureAudio,playUnseal,playPaperFold,playPaperSlide,playPlaneFlight,playLetterArrive,
@@ -3627,8 +3652,9 @@ function getPerfTier() {
   const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 4
   if (saveData) return 'low'
   if (isDesktopContactShowcase()) {
-    // Reserve desktop upfront 'low' for genuinely constrained hardware; rely on FPS watchdog for slow GPUs
+    // Give genuinely constrained laptops 'low', older 4-core/4GB laptops 'balanced', and rely on live FPS watchdog for slow GPUs
     if (cores <= 2 || mem <= 2) return 'low'
+    if (cores <= 4 || mem <= 4) return 'balanced'
     return 'high'
   }
   if (cores <= 4 || mem <= 3) return 'low'
@@ -6555,18 +6581,1780 @@ const coverDust = createAmbientDust($('coverDust'))
 const letterDust = createAmbientDust($('letterDust'))
 
 // ============================================================================
+// ORIGAMI FLIGHT ENGINE (7-PANEL RODRIGUES HINGE WEBGL1 + 2D FALLBACK)
+// ============================================================================
+const OrigamiFlightEngine = (() => {
+  const DEG = Math.PI / 180
+  const clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v
+  const lerp = (a, b, t) => a + (b - a) * t
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1)
+    return t * t * (3 - 2 * t)
+  }
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3)
+  const easeInOutCubic = t => {
+    const x = clamp(t, 0, 1)
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+  }
+
+  // ---- Build classic razor-sharp delta paper airplane mesh (x in [-0.5, 0.5], y in [TAIL_Y, NOSE_Y]) ----
+  // Panels (hierarchical rigid-origami hinges, zero self-intersection):
+  //   0: Center spine keel (x in [-SPINE_X, SPINE_X])
+  //   1 / 2: Left / Right inner 45deg nose flaps (fold 1 only)
+  //   7 / 8: Left / Right outer 45deg nose flaps (fold 1 + fold 2 dart tuck)
+  //   9 / 10: Left / Right 22.5deg swept dart wing flaps (fold 2 dart tuck)
+  //   3 / 4: Left / Right inner belly walls (deep classic V-keel)
+  //   5 / 6: Left / Right main razor-sharp swept delta wings
+  const SPINE_X = 0.025
+  const WING_TAIL_X = 0.21
+  const NOSE_Y = 0.72
+  const DX_EDGE = 0.5 - SPINE_X // 0.475
+  const TAN_22_5 = Math.SQRT2 - 1 // 0.41421356
+  const NOSE_DIAG_Y = NOSE_Y - DX_EDGE // 0.245
+  const NOSE_SPLIT_Y = NOSE_Y - DX_EDGE * TAN_22_5 // 0.52325
+  const DART_EDGE_Y = NOSE_Y - DX_EDGE / TAN_22_5 // -0.42675
+  const TAIL_Y = DART_EDGE_Y // Exact triangular delta wingtip corner (zero blunt side edge!)
+  const SHEET_H = NOSE_Y - TAIL_Y // 1.14675
+
+  function buildOrigamiTopology() {
+    const verts = [] // { x, y, panel, side, crease }
+    const tris = []  // [i0, i1, i2, panel]
+    const addV = (x, y, panel, side, crease) => {
+      verts.push({ x, y, panel, side, crease })
+      return verts.length - 1
+    }
+    const addTri = (a, b, c, panel) => {
+      // Ensure CCW in flat sheet (x right, y nose-up) -> +z normal -> gl_FrontFacing = top
+      const ax = verts[b].x - verts[a].x, ay = verts[b].y - verts[a].y
+      const bx = verts[c].x - verts[a].x, by = verts[c].y - verts[a].y
+      if (ax * by - ay * bx < 0) tris.push([a, c, b, panel])
+      else tris.push([a, b, c, panel])
+    }
+    // Helper: subdivide a triangle (pA, pB, pC) into a clean barycentric grid so curl & crease AO stay smooth
+    const addSubTri = (ax, ay, bx, by, cx, cy, panel, side, rows, creaseFn) => {
+      const grid = []
+      for (let r = 0; r <= rows; r++) {
+        const row = []
+        const t = r / rows
+        for (let c = 0; c <= r; c++) {
+          const u = r === 0 ? 0 : c / r
+          const px = lerp(ax, lerp(bx, cx, u), t)
+          const py = lerp(ay, lerp(by, cy, u), t)
+          const cr = creaseFn(t, u, r, c, rows)
+          row.push(addV(px, py, panel, side, cr))
+        }
+        grid.push(row)
+      }
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c <= r; c++) {
+          addTri(grid[r][c], grid[r + 1][c], grid[r + 1][c + 1], panel)
+          if (c < r) addTri(grid[r][c], grid[r + 1][c + 1], grid[r][c + 1], panel)
+        }
+      }
+    }
+
+    const Y_ROWS = 8
+    const ys = []
+    for (let r = 0; r <= Y_ROWS; r++) ys.push(lerp(TAIL_Y, NOSE_Y, r / Y_ROWS))
+
+    // Panel 0: Center spine keel (2 cols x Y_ROWS rows)
+    const p0Grid = []
+    for (let r = 0; r <= Y_ROWS; r++) {
+      const y = ys[r]
+      p0Grid.push([
+        addV(-SPINE_X, y, 0, 0, 0.0),
+        addV(0, y, 0, 0, 0.85),
+        addV(SPINE_X, y, 0, 0, 0.0)
+      ])
+    }
+    for (let r = 0; r < Y_ROWS; r++) {
+      for (let c = 0; c < 2; c++) {
+        const a = p0Grid[r][c], b = p0Grid[r][c + 1], d = p0Grid[r + 1][c], e = p0Grid[r + 1][c + 1]
+        addTri(a, b, e, 0)
+        addTri(a, e, d, 0)
+      }
+    }
+
+    // Helper: wing-root hinge X at y, and 22.5deg dart leading-edge X at y
+    const wingLineX = y => lerp(WING_TAIL_X, SPINE_X, (y - TAIL_Y) / SHEET_H)
+    const dartLineX = y => Math.min(0.5, SPINE_X + (NOSE_Y - y) * TAN_22_5)
+
+    // Panels 3 & 4: Left (-1) and Right (+1) inner belly walls
+    for (const side of [-1, 1]) {
+      const panel = side < 0 ? 3 : 4
+      const cols = 2
+      const grid = []
+      for (let r = 0; r <= Y_ROWS; r++) {
+        const y = ys[r]
+        const wx = wingLineX(y)
+        const row = []
+        for (let c = 0; c <= cols; c++) {
+          const u = c / cols
+          const x = side * lerp(SPINE_X, wx, u)
+          const crease = (c === 0 || c === cols) ? 0.0 : 0.72
+          row.push(addV(x, y, panel, side, crease))
+        }
+        grid.push(row)
+      }
+      for (let r = 0; r < Y_ROWS; r++) {
+        for (let c = 0; c < cols; c++) {
+          const a = grid[r][c], b = grid[r][c + 1], d = grid[r + 1][c], e = grid[r + 1][c + 1]
+          if (r === Y_ROWS - 1) {
+            if (c === 0) addTri(a, b, d, panel)
+            else addTri(a, b, grid[r + 1][0], panel)
+          } else {
+            addTri(a, b, e, panel)
+            addTri(a, e, d, panel)
+          }
+        }
+      }
+    }
+
+    // Panels 5 & 6: Left (-1) and Right (+1) main swept delta outer wings
+    // Bounded inside by wingLineX(y) and outside by 22.5deg dartLineX(y) straight to sharp corner (0.5, TAIL_Y)
+    const wingYs = [
+      TAIL_Y,
+      lerp(TAIL_Y, NOSE_Y, 0.16),
+      lerp(TAIL_Y, NOSE_Y, 0.34),
+      lerp(TAIL_Y, NOSE_Y, 0.52),
+      lerp(TAIL_Y, NOSE_Y, 0.70),
+      lerp(TAIL_Y, NOSE_Y, 0.86),
+      NOSE_Y
+    ]
+    const W_COLS = 4
+    for (const side of [-1, 1]) {
+      const panel = side < 0 ? 5 : 6
+      const grid = []
+      for (let r = 0; r < wingYs.length; r++) {
+        const y = wingYs[r]
+        const xIn = wingLineX(y)
+        const xOut = dartLineX(y)
+        const row = []
+        for (let c = 0; c <= W_COLS; c++) {
+          const u = c / W_COLS
+          const x = side * lerp(xIn, xOut, u)
+          const isLeading = (y >= DART_EDGE_Y - 1e-4 && c === W_COLS)
+          const crease = (c === 0 || isLeading) ? 0.0 : (c === 1 ? 0.55 : 1.0)
+          row.push(addV(x, y, panel, side, crease))
+        }
+        grid.push(row)
+      }
+      for (let r = 0; r < wingYs.length - 1; r++) {
+        for (let c = 0; c < W_COLS; c++) {
+          const a = grid[r][c], b = grid[r][c + 1], d = grid[r + 1][c], e = grid[r + 1][c + 1]
+          if (r === wingYs.length - 2) {
+            if (c === 0) addTri(a, b, d, panel)
+            else addTri(a, b, grid[r + 1][0], panel)
+          } else {
+            addTri(a, b, e, panel)
+            addTri(a, e, d, panel)
+          }
+        }
+      }
+    }
+
+    // Fold-1 & Fold-2 outer dart triangles filling the exact flat rectangle [SPINE_X..0.5] x [DART_EDGE_Y..NOSE_Y]
+    for (const side of [-1, 1]) {
+      const ax = side * SPINE_X, ay = NOSE_Y
+      const cx = side * 0.5, cy = NOSE_Y
+      const mx = side * 0.5, my = NOSE_SPLIT_Y
+      const dx = side * 0.5, dy = NOSE_DIAG_Y
+      const bx = side * 0.5, by = DART_EDGE_Y
+
+      // Panels 1 / 2: Inner 45deg nose flap (A - C - M) — folds in Beat 1 only, stays strictly inside dart wing
+      addSubTri(ax, ay, cx, cy, mx, my, side < 0 ? 1 : 2, side, 3, (t, u, r, c) => (c === 0 ? 0.45 : 0.9))
+
+      // Panels 7 / 8: Outer 45deg nose flap (A - M - D) — folds in Beat 1 around AD, then Beat 2 around AB
+      addSubTri(ax, ay, mx, my, dx, dy, side < 0 ? 7 : 8, side, 3, (t, u, r, c) => (c === r ? 0.0 : 0.85))
+
+      // Panels 9 / 10: 22.5deg swept dart flap (A - D - B) — folds in Beat 2 around AB
+      addSubTri(ax, ay, dx, dy, bx, by, side < 0 ? 9 : 10, side, 4, (t, u, r, c) => (c === r ? 0.0 : (c === 0 ? 0.25 : 0.9)))
+    }
+
+    // Identify key reference vertices for live 3D wingtips & tail center
+    let tailIdx = 0, wingtipLIdx = 0, wingtipRIdx = 0
+    for (let i = 0; i < verts.length; i++) {
+      const v = verts[i]
+      if (v.panel === 0 && Math.abs(v.x) < 1e-4 && Math.abs(v.y - TAIL_Y) < 1e-4) tailIdx = i
+      if (v.panel === 5 && Math.abs(v.x + 0.5) < 1e-4 && Math.abs(v.y - TAIL_Y) < 1e-4) wingtipLIdx = i
+      if (v.panel === 6 && Math.abs(v.x - 0.5) < 1e-4 && Math.abs(v.y - TAIL_Y) < 1e-4) wingtipRIdx = i
+    }
+
+    // Build non-indexed triangle vertex stream (9 floats per vertex: px,py,pz, nx,ny,nz, u,v, crease)
+    // Keeping crisp crease edges between panels while smoothing within panels
+    const triVertCount = tris.length * 3
+    return {
+      verts,
+      tris,
+      triVertCount,
+      tailIdx,
+      wingtipLIdx,
+      wingtipRIdx
+    }
+  }
+
+  const TOPO = buildOrigamiTopology()
+  const VCOUNT = TOPO.verts.length
+  const TCOUNT = TOPO.tris.length
+
+  // Pre-allocated CPU buffers (zero per-frame allocations)
+  const localPts = new Float32Array(VCOUNT * 3)
+  const worldPts = new Float32Array(VCOUNT * 3)
+  const triFaces = new Float32Array(TCOUNT * 3)
+  const paperVboData = new Float32Array(TOPO.triVertCount * 9)
+
+  // Hinge unit axes & anchors
+  const U_SPINE = [0, 1, 0]
+  const wingLen = Math.hypot(WING_TAIL_X - SPINE_X, TAIL_Y - NOSE_Y)
+  const U_WING_R = [(WING_TAIL_X - SPINE_X) / wingLen, (TAIL_Y - NOSE_Y) / wingLen, 0]
+  const U_WING_L = [-(WING_TAIL_X - SPINE_X) / wingLen, (TAIL_Y - NOSE_Y) / wingLen, 0]
+  const SQRT1_2 = Math.SQRT1_2
+  const U_NOSE_R = [SQRT1_2, -SQRT1_2, 0]
+  const U_NOSE_L = [-SQRT1_2, -SQRT1_2, 0]
+  const SIN_22_5 = Math.sin(22.5 * DEG)
+  const COS_22_5 = Math.cos(22.5 * DEG)
+  const U_DART_R = [SIN_22_5, -COS_22_5, 0]
+  const U_DART_L = [-SIN_22_5, -COS_22_5, 0]
+
+  // In-place Rodrigues rotation around point (px,py,pz) and unit axis (ux,uy,uz)
+  function rodriguesInto(out, idx3, px, py, pz, ux, uy, uz, cosT, sinT) {
+    const dx = out[idx3] - px
+    const dy = out[idx3 + 1] - py
+    const dz = out[idx3 + 2] - pz
+    const udotd = ux * dx + uy * dy + uz * dz
+    const cx = uy * dz - uz * dy
+    const cy = uz * dx - ux * dz
+    const cz = ux * dy - uy * dx
+    const omc = 1 - cosT
+    out[idx3] = px + dx * cosT + cx * sinT + ux * udotd * omc
+    out[idx3 + 1] = py + dy * cosT + cy * sinT + uy * udotd * omc
+    out[idx3 + 2] = pz + dz * cosT + cz * sinT + uz * udotd * omc
+  }
+
+  // ---- 3D Continuous Heart-Loop Trajectory + Arc-Length LUT ----
+  const LUT_N = 320
+  const lutX = new Float32Array(LUT_N + 1)
+  const lutY = new Float32Array(LUT_N + 1)
+  const lutLen = new Float32Array(LUT_N + 1)
+  let totalRouteLen = 1
+
+  function evalCubic(p0, c1, c2, p1, u) {
+    const m = 1 - u
+    const m2 = m * m, u2 = u * u
+    return m2 * m * p0 + 3 * m2 * u * c1 + 3 * m * u2 * c2 + u2 * u * p1
+  }
+
+  function buildSplineLut(w, h) {
+    // Graceful, natural C1-continuous breeze swoop: rises above envelope -> wide airy left arc -> sweeps smoothly across & soars up-right
+    const P0 = [w * 0.50, h * 0.34]
+    const C1 = [w * 0.30, h * 0.12]
+    const C2 = [w * 0.08, h * 0.34]
+    const P1 = [w * 0.18, h * 0.56]
+
+    const C3 = [w * 0.28, h * 0.78]
+    const C4 = [w * 0.74, h * 0.50]
+    const P2 = [w * 1.15, h * 0.08]
+
+    const segs = [
+      [P0, C1, C2, P1],
+      [P1, C3, C4, P2]
+    ]
+    const nSegs = segs.length
+    let acc = 0
+    for (let i = 0; i <= LUT_N; i++) {
+      const f = (i / LUT_N) * nSegs
+      const si = Math.min(nSegs - 1, Math.floor(f))
+      const u = si === nSegs - 1 && i === LUT_N ? 1 : f - si
+      const s = segs[si]
+      const x = evalCubic(s[0][0], s[1][0], s[2][0], s[3][0], u)
+      const y = evalCubic(s[0][1], s[1][1], s[2][1], s[3][1], u)
+      lutX[i] = x
+      lutY[i] = y
+      if (i > 0) acc += Math.hypot(x - lutX[i - 1], y - lutY[i - 1])
+      lutLen[i] = acc
+    }
+    totalRouteLen = acc || 1
+  }
+
+  function sampleSplineArc(sNorm, zAmp) {
+    const target = clamp(sNorm, 0, 1) * totalRouteLen
+    let lo = 0, hi = LUT_N
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1
+      if (lutLen[mid] <= target) lo = mid
+      else hi = mid
+    }
+    const segLen = lutLen[hi] - lutLen[lo]
+    const f = segLen > 1e-5 ? (target - lutLen[lo]) / segLen : 0
+    const x = lerp(lutX[lo], lutX[hi], f)
+    const y = lerp(lutY[lo], lutY[hi], f)
+    // Smooth natural 3D glide depth: floats slightly closer during the swoop, then glides gently into the sky
+    const z = zAmp * Math.sin(Math.PI * sNorm) * Math.sin(Math.PI * (0.18 + 0.82 * sNorm))
+    return { x, y, z }
+  }
+
+  function sampleFlightPose(tf, w, h) {
+    const t = clamp(tf, 0, 1)
+    const zAmp = Math.min(w, h) * 0.22
+    const s = 0.72 * t + 0.28 * t * t
+    const eps = 0.004
+    const p = sampleSplineArc(s, zAmp)
+    const pA = sampleSplineArc(Math.max(0, s - eps), zAmp)
+    const pB = sampleSplineArc(Math.min(1, s + eps), zAmp)
+    let tx = pB.x - pA.x, ty = pB.y - pA.y, tz = pB.z - pA.z
+    const tl = Math.hypot(tx, ty, tz) || 1
+    tx /= tl; ty /= tl; tz /= tl
+    // Smooth, natural aerodynamic roll banking into the left arc and climbing out to the right
+    const bank = 30 * DEG * Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t)
+    const scaleFactor = 0.92 + 0.20 * Math.sin(Math.PI * t) - 0.30 * t * t
+    return { x: p.x, y: p.y, z: p.z, tx, ty, tz, bank, scaleFactor }
+  }
+
+  // ---- Projection Matrix (CSS pixel space at z=0 -> 1:1 viewport) ----
+  const projMat = new Float32Array(16)
+  let focalDist = 960
+  function updateProjMatrix(w, h) {
+    const F = Math.max(820, Math.min(w, h) * 1.15)
+    focalDist = F
+    const near = 60, far = 2800
+    const A = (far + near) / (far - near)
+    const B = (-2 * far * near) / (far - near)
+    projMat.fill(0)
+    // Column-major 4x4: clip = M * [X, Y, Z, 1]^T
+    projMat[0] = (2 * F) / w
+    projMat[5] = -(2 * F) / h
+    projMat[10] = -A
+    projMat[11] = -1
+    projMat[12] = -F
+    projMat[13] = F
+    projMat[14] = A * F + B
+    projMat[15] = F
+  }
+
+  function projectPoint(x, y, z, w, h) {
+    const d = Math.max(80, focalDist - z)
+    const k = focalDist / d
+    return {
+      x: w * 0.5 + (x - w * 0.5) * k,
+      y: h * 0.5 + (y - h * 0.5) * k,
+      k
+    }
+  }
+
+  // ---- Ribbon, Vortices, and Particle Pools (Zero GC) ----
+  const MAX_RIBBON_PTS = 150
+  const MAX_PARTICLES = 140
+  const ribbonHistory = Array.from({ length: MAX_RIBBON_PTS }, () => ({
+    x: 0, y: 0, z: 0,
+    lx: 0, ly: 0, lz: 0,
+    rx: 0, ry: 0, rz: 0,
+    tx: 1, ty: 0, tz: 0,
+    nx: 0, ny: 0, nz: 1,
+    bx: 0, by: 1, bz: 0,
+    bank: 0, t: 0
+  }))
+  let ribbonHead = 0
+  let ribbonCount = 0
+
+  // Ribbon vertex buffer: main strip (80*2) + left vortex (80*2) + right vortex (80*2) = max 480 verts * 6 floats (px,py,pz,u,v,kind)
+  const ribbonVboData = new Float32Array(MAX_RIBBON_PTS * 2 * 3 * 6)
+  const ribbonDrawRanges = { mainCount: 0, vortexLStart: 0, vortexLCount: 0, vortexRStart: 0, vortexRCount: 0 }
+
+  const particles = Array.from({ length: MAX_PARTICLES }, () => ({
+    active: false,
+    x: 0, y: 0, z: 0,
+    vx: 0, vy: 0, vz: 0,
+    age: 0, life: 1,
+    size: 10, rot: 0, vRot: 0,
+    kind: 0, alpha: 1
+  }))
+  const particleVboData = new Float32Array(MAX_PARTICLES * 4 * 6) // x,y,z, u,v, alpha
+  const particleIdxData = new Uint16Array(MAX_PARTICLES * 6)
+  for (let i = 0; i < MAX_PARTICLES; i++) {
+    const v = i * 4, idx = i * 6
+    particleIdxData[idx] = v
+    particleIdxData[idx + 1] = v + 1
+    particleIdxData[idx + 2] = v + 2
+    particleIdxData[idx + 3] = v
+    particleIdxData[idx + 4] = v + 2
+    particleIdxData[idx + 5] = v + 3
+  }
+  const sortOrder = new Int16Array(TCOUNT)
+  const sortDepth = new Float32Array(TCOUNT)
+  for (let i = 0; i < TCOUNT; i++) sortOrder[i] = i
+
+  // ---- Engine State & Resource Tracking ----
+  let active = false
+  let visible = false
+  let mode = 'off' // 'off' | 'webgl' | '2d'
+  let tier = 'high'
+  let phase = 'idle' // 'idle' | 'unsealing' | 'folding' | 'flying'
+  let rafId = 0
+  let contextLost = false
+  let runs = 0
+  let startTime = 0
+  let lastFrameTime = 0
+  let lastLowDraw = 0
+  let phase3Triggered = false
+  let viewW = 1, viewH = 1, dpr = 1
+  let noteCx = 0, noteCy = 0, noteW = 200, noteH = 120, pocketClipY = 0
+  let flightBaseScale = 110
+  let onPhase3Cb = null
+  let prevPlanePos = null
+  let emitAcc = 0
+  let activeParticleBudget = 0
+  let maxRibbonSegs = 80
+  let enableVortices = true
+  let isSoftwareGpu = false
+  let adaptiveLevel = 0
+  let emaDtMs = 16.7
+  let perfSampleCount = 0
+
+  const timers = new Set()
+  const glBuffers = new Set()
+  const glPrograms = new Set()
+  const glTextures = new Set()
+
+  let gl = null
+  let glProgPaper = null, glProgRibbon = null, glProgParticles = null
+  let glPaperLocs = null, glRibbonLocs = null, glPartLocs = null
+  let glPaperVbo = null, glRibbonVbo = null, glPartVbo = null, glPartIbo = null, glAtlasTex = null
+  let ctx2d = null
+  let atlasCanvas = null
+
+  function createSpriteAtlas() {
+    if (atlasCanvas) return atlasCanvas
+    const c = document.createElement('canvas')
+    c.width = 256
+    c.height = 128
+    const g = c.getContext('2d')
+    if (!g) return null
+    // 4 sprites in 2x2 grid (128x64 each? Wait: 256x128 -> 4 columns of 64x64 in top row, or 2x2 of 128x64 -> use 256x64 4x64x64!)
+    c.width = 256
+    c.height = 64
+    // Cell 0: 4-point diamond star
+    g.save()
+    g.translate(32, 32)
+    const gr0 = g.createRadialGradient(0, 0, 1, 0, 0, 26)
+    gr0.addColorStop(0, 'rgba(255,255,255,1)')
+    gr0.addColorStop(0.35, 'rgba(232,243,255,0.75)')
+    gr0.addColorStop(1, 'rgba(166,203,255,0)')
+    g.fillStyle = gr0
+    g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.fill()
+    g.fillStyle = '#ffffff'
+    g.beginPath()
+    g.moveTo(0, -24); g.quadraticCurveTo(2, -2, 24, 0)
+    g.quadraticCurveTo(2, 2, 0, 24); g.quadraticCurveTo(-2, 2, -24, 0)
+    g.quadraticCurveTo(-2, -2, 0, -24); g.closePath(); g.fill()
+    g.restore()
+
+    // Cell 1: Rose Quartz sakura petal
+    g.save()
+    g.translate(96, 32)
+    g.rotate(-0.35)
+    const gr1 = g.createLinearGradient(-16, -16, 16, 16)
+    gr1.addColorStop(0, '#fff7fb')
+    gr1.addColorStop(0.55, '#ffb8d6')
+    gr1.addColorStop(1, '#e878ab')
+    g.fillStyle = gr1
+    g.beginPath()
+    g.moveTo(0, -22)
+    g.bezierCurveTo(18, -14, 18, 12, 0, 22)
+    g.bezierCurveTo(-18, 12, -18, -14, 0, -22)
+    g.fill()
+    g.restore()
+
+    // Cell 2: Pastel Rose Quartz mini-heart (floats gently off the heart loop)
+    g.save()
+    g.translate(160, 34)
+    const gr2 = g.createLinearGradient(-16, -18, 16, 18)
+    gr2.addColorStop(0, '#ffe6f1')
+    gr2.addColorStop(0.55, '#ffb4d4')
+    gr2.addColorStop(1, '#f28bb9')
+    g.fillStyle = gr2
+    g.beginPath()
+    g.moveTo(0, 17)
+    g.bezierCurveTo(-22, 4, -24, -14, -10, -18)
+    g.bezierCurveTo(-3, -20, 0, -12, 0, -10)
+    g.bezierCurveTo(0, -12, 3, -20, 10, -18)
+    g.bezierCurveTo(24, -14, 22, 4, 0, 17)
+    g.closePath()
+    g.fill()
+    g.restore()
+
+    // Cell 3: Silver pearl bokeh mote
+    g.save()
+    g.translate(224, 32)
+    const gr3 = g.createRadialGradient(0, 0, 1, 0, 0, 24)
+    gr3.addColorStop(0, 'rgba(255,255,255,1)')
+    gr3.addColorStop(0.32, 'rgba(255,234,246,0.75)')
+    gr3.addColorStop(0.7, 'rgba(182,212,255,0.28)')
+    gr3.addColorStop(1, 'rgba(255,255,255,0)')
+    g.fillStyle = gr3
+    g.beginPath(); g.arc(0, 0, 24, 0, Math.PI * 2); g.fill()
+    g.restore()
+
+    atlasCanvas = c
+    return c
+  }
+
+  function compileProgram(glCtx, vsSrc, fsSrc) {
+    const p = glCtx.createProgram()
+    const vs = glCtx.createShader(glCtx.VERTEX_SHADER)
+    const fs = glCtx.createShader(glCtx.FRAGMENT_SHADER)
+    glCtx.shaderSource(vs, vsSrc)
+    glCtx.compileShader(vs)
+    if (!glCtx.getShaderParameter(vs, glCtx.COMPILE_STATUS)) {
+      const err = glCtx.getShaderInfoLog(vs)
+      glCtx.deleteShader(vs); glCtx.deleteShader(fs); glCtx.deleteProgram(p)
+      throw new Error('Origami VS: ' + err)
+    }
+    glCtx.shaderSource(fs, fsSrc)
+    glCtx.compileShader(fs)
+    if (!glCtx.getShaderParameter(fs, glCtx.COMPILE_STATUS)) {
+      const err = glCtx.getShaderInfoLog(fs)
+      glCtx.deleteShader(vs); glCtx.deleteShader(fs); glCtx.deleteProgram(p)
+      throw new Error('Origami FS: ' + err)
+    }
+    glCtx.attachShader(p, vs)
+    glCtx.attachShader(p, fs)
+    glCtx.linkProgram(p)
+    glCtx.deleteShader(vs)
+    glCtx.deleteShader(fs)
+    if (!glCtx.getProgramParameter(p, glCtx.LINK_STATUS)) {
+      const err = glCtx.getProgramInfoLog(p)
+      glCtx.deleteProgram(p)
+      throw new Error('Origami Link: ' + err)
+    }
+    glPrograms.add(p)
+    return p
+  }
+
+  function createTrackedBuffer(glCtx) {
+    const b = glCtx.createBuffer()
+    if (b) glBuffers.add(b)
+    return b
+  }
+
+  function disposeGlResources() {
+    if (gl && !gl.isContextLost()) {
+      for (const b of glBuffers) gl.deleteBuffer(b)
+      for (const t of glTextures) gl.deleteTexture(t)
+      for (const p of glPrograms) gl.deleteProgram(p)
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+    }
+    glBuffers.clear()
+    glTextures.clear()
+    glPrograms.clear()
+    glProgPaper = glProgRibbon = glProgParticles = null
+    glPaperLocs = glRibbonLocs = glPartLocs = null
+    glPaperVbo = glRibbonVbo = glPartVbo = glPartIbo = glAtlasTex = null
+  }
+
+  function bindGlContextListeners(canvas) {
+    if (!canvas || canvas.dataset.origamiGlLossBound === 'true') return
+    canvas.dataset.origamiGlLossBound = 'true'
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault()
+      contextLost = true
+      disposeGlResources()
+      if (active && mode === 'webgl') {
+        switchTo2DFallback()
+      }
+    })
+    canvas.addEventListener('webglcontextrestored', () => {
+      contextLost = false
+    })
+  }
+
+  function initWebGL() {
+    const canvas = $('origamiGlCanvas')
+    if (!canvas || contextLost) return false
+    bindGlContextListeners(canvas)
+    if (!gl) {
+      gl = canvas.getContext('webgl', {
+        alpha: true,
+        antialias: tier === 'high',
+        depth: true,
+        premultipliedAlpha: true,
+        preserveDrawingBuffer: false,
+        powerPreference: tier === 'high' ? 'high-performance' : 'default'
+      })
+    }
+    if (!gl || gl.isContextLost()) {
+      contextLost = Boolean(gl && gl.isContextLost())
+      return false
+    }
+    isSoftwareGpu = false
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info')
+      if (dbg) {
+        const rend = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '')
+        if (/swiftshader|llvmpipe|software|microsoft basic|mesa offscreen/i.test(rend)) {
+          isSoftwareGpu = true
+        }
+      }
+    } catch {}
+
+    try {
+      // 1. PBR Paper Shader
+      glProgPaper = compileProgram(gl, `
+        attribute vec3 a_pos;
+        attribute vec3 a_normal;
+        attribute vec2 a_uv;
+        attribute float a_crease;
+        uniform mat4 u_proj;
+        varying vec3 v_worldPos;
+        varying vec3 v_normal;
+        varying vec2 v_uv;
+        varying float v_crease;
+        void main() {
+          v_worldPos = a_pos;
+          v_normal = a_normal;
+          v_uv = a_uv;
+          v_crease = a_crease;
+          gl_Position = u_proj * vec4(a_pos, 1.0);
+        }
+      `, `
+        precision mediump float;
+        uniform float u_alpha;
+        uniform float u_clipActive;
+        uniform float u_clipMaxY;
+        uniform vec3 u_lightDir;
+        uniform vec3 u_viewPos;
+        varying vec3 v_worldPos;
+        varying vec3 v_normal;
+        varying vec2 v_uv;
+        varying float v_crease;
+        void main() {
+          float clipAlpha = 1.0;
+          if (u_clipActive > 0.5) {
+            if (v_worldPos.y > u_clipMaxY) discard;
+            clipAlpha = smoothstep(u_clipMaxY, u_clipMaxY - 8.0, v_worldPos.y);
+          }
+          vec3 n = normalize(gl_FrontFacing ? v_normal : -v_normal);
+          vec3 v = normalize(u_viewPos - v_worldPos);
+          vec3 l = normalize(u_lightDir);
+          vec3 h = normalize(l + v);
+          float ndl = max(dot(n, l), 0.0);
+          float ndv = max(dot(n, v), 0.0);
+          float ndh = max(dot(n, h), 0.0);
+
+          // Cotton stationery micro-grain
+          float grain = fract(sin(dot(v_uv * 110.0, vec2(12.9898, 78.233))) * 43758.5453) * 0.022;
+
+          // Serenity top vs Rose Quartz underside palette
+          vec3 topBase = mix(vec3(0.996, 0.988, 0.976), vec3(0.651, 0.796, 1.0), 0.22 + 0.34 * (1.0 - ndl));
+          vec3 topLit = mix(topBase, vec3(0.933, 0.961, 1.0), 0.52 * ndl);
+          vec3 botBase = mix(vec3(1.0, 0.941, 0.969), vec3(1.0, 0.722, 0.839), 0.34 + 0.28 * (1.0 - ndl));
+          vec3 botLit = mix(botBase, vec3(1.0, 0.972, 0.988), 0.45 * ndl);
+
+          vec3 baseCol = gl_FrontFacing ? topLit : botLit;
+          // Specular silk sheen + bounce fill light
+          float spec = pow(ndh, 24.0) * 0.22;
+          float bounce = max(dot(n, normalize(vec3(0.25, 0.85, 0.45))), 0.0);
+          baseCol += gl_FrontFacing ? vec3(0.06, 0.08, 0.14) * bounce : vec3(0.14, 0.05, 0.10) * bounce;
+          baseCol += vec3(1.0, 0.98, 1.0) * spec;
+
+          // Fresnel pearl rim glow
+          float fresnel = pow(1.0 - ndv, 2.4);
+          vec3 rimCol = gl_FrontFacing ? vec3(0.93, 0.96, 1.0) : vec3(1.0, 0.88, 0.95);
+          baseCol = mix(baseCol, rimCol, fresnel * 0.46);
+
+          // Crease Ambient Occlusion along fold lines
+          float ao = mix(0.84, 1.0, clamp(v_crease, 0.0, 1.0));
+          baseCol = baseCol * ao + vec3(grain);
+
+          // Delicate Rose Quartz mini-heart embossed on right trailing wing
+          if (gl_FrontFacing) {
+            vec2 hp = (v_uv - vec2(0.82, 0.14)) * vec2(13.5, 13.5);
+            hp.y -= sqrt(abs(hp.x)) * 0.55 - 0.18;
+            float hd = dot(hp, hp);
+            float heartMask = 1.0 - smoothstep(0.36, 0.48, hd);
+            baseCol = mix(baseCol, vec3(0.98, 0.62, 0.78), heartMask * 0.65);
+          }
+
+          gl_FragColor = vec4(min(baseCol, 1.0), u_alpha * clipAlpha);
+        }
+      `)
+
+      glPaperLocs = {
+        a_pos: gl.getAttribLocation(glProgPaper, 'a_pos'),
+        a_normal: gl.getAttribLocation(glProgPaper, 'a_normal'),
+        a_uv: gl.getAttribLocation(glProgPaper, 'a_uv'),
+        a_crease: gl.getAttribLocation(glProgPaper, 'a_crease'),
+        u_proj: gl.getUniformLocation(glProgPaper, 'u_proj'),
+        u_alpha: gl.getUniformLocation(glProgPaper, 'u_alpha'),
+        u_clipActive: gl.getUniformLocation(glProgPaper, 'u_clipActive'),
+        u_clipMaxY: gl.getUniformLocation(glProgPaper, 'u_clipMaxY'),
+        u_lightDir: gl.getUniformLocation(glProgPaper, 'u_lightDir'),
+        u_viewPos: gl.getUniformLocation(glProgPaper, 'u_viewPos')
+      }
+
+      // 2. Volumetric Silk Ribbon & Twin Helical Wingtip Vortices Shader
+      glProgRibbon = compileProgram(gl, `
+        attribute vec3 a_pos;
+        attribute vec2 a_uv;
+        attribute float a_kind;
+        uniform mat4 u_proj;
+        varying vec2 v_uv;
+        varying float v_kind;
+        void main() {
+          v_uv = a_uv;
+          v_kind = a_kind;
+          gl_Position = u_proj * vec4(a_pos, 1.0);
+        }
+      `, `
+        precision mediump float;
+        uniform float u_alpha;
+        uniform float u_time;
+        varying vec2 v_uv;
+        varying float v_kind;
+        void main() {
+          float s = clamp(v_uv.x, 0.0, 1.0);
+          float v = clamp(v_uv.y, 0.0, 1.0);
+          float edge = sin(3.14159265 * v);
+          float core = pow(edge, 2.2);
+          float tailFade = pow(1.0 - s, 1.25) * smoothstep(0.0, 0.04, s);
+
+          vec3 rose = vec3(1.0, 0.722, 0.839);
+          vec3 serenity = vec3(0.651, 0.796, 1.0);
+          vec3 pearl = vec3(1.0, 0.992, 1.0);
+
+          vec3 irid = mix(serenity, rose, 0.5 + 0.5 * sin(s * 5.2 + v * 2.4 - u_time * 3.0));
+          if (v_kind > 0.5 && v_kind < 1.5) irid = mix(rose, pearl, 0.35);
+          else if (v_kind >= 1.5) irid = mix(serenity, pearl, 0.35);
+
+          vec3 col = mix(irid, pearl, core * 0.78);
+          float baseOp = v_kind < 0.5 ? 0.78 : 0.44;
+          float a = u_alpha * baseOp * edge * tailFade;
+          if (a < 0.004) discard;
+          gl_FragColor = vec4(col, a);
+        }
+      `)
+
+      glRibbonLocs = {
+        a_pos: gl.getAttribLocation(glProgRibbon, 'a_pos'),
+        a_uv: gl.getAttribLocation(glProgRibbon, 'a_uv'),
+        a_kind: gl.getAttribLocation(glProgRibbon, 'a_kind'),
+        u_proj: gl.getUniformLocation(glProgRibbon, 'u_proj'),
+        u_alpha: gl.getUniformLocation(glProgRibbon, 'u_alpha'),
+        u_time: gl.getUniformLocation(glProgRibbon, 'u_time')
+      }
+
+      // 3. Curl-Noise Sprite Particles Shader
+      glProgParticles = compileProgram(gl, `
+        attribute vec3 a_pos;
+        attribute vec2 a_uv;
+        attribute float a_alpha;
+        uniform mat4 u_proj;
+        varying vec2 v_uv;
+        varying float v_alpha;
+        void main() {
+          v_uv = a_uv;
+          v_alpha = a_alpha;
+          gl_Position = u_proj * vec4(a_pos, 1.0);
+        }
+      `, `
+        precision mediump float;
+        uniform sampler2D u_atlas;
+        uniform float u_alpha;
+        varying vec2 v_uv;
+        varying float v_alpha;
+        void main() {
+          vec4 tex = texture2D(u_atlas, v_uv);
+          float a = tex.a * v_alpha * u_alpha;
+          if (a < 0.005) discard;
+          gl_FragColor = vec4(tex.rgb, a);
+        }
+      `)
+
+      glPartLocs = {
+        a_pos: gl.getAttribLocation(glProgParticles, 'a_pos'),
+        a_uv: gl.getAttribLocation(glProgParticles, 'a_uv'),
+        a_alpha: gl.getAttribLocation(glProgParticles, 'a_alpha'),
+        u_proj: gl.getUniformLocation(glProgParticles, 'u_proj'),
+        u_atlas: gl.getUniformLocation(glProgParticles, 'u_atlas'),
+        u_alpha: gl.getUniformLocation(glProgParticles, 'u_alpha')
+      }
+
+      glPaperVbo = createTrackedBuffer(gl)
+      glRibbonVbo = createTrackedBuffer(gl)
+      glPartVbo = createTrackedBuffer(gl)
+      glPartIbo = createTrackedBuffer(gl)
+
+      // Pre-allocate dynamic GPU buffers once so per-frame bufferSubData causes zero driver reallocations
+      gl.bindBuffer(gl.ARRAY_BUFFER, glPaperVbo)
+      gl.bufferData(gl.ARRAY_BUFFER, paperVboData.byteLength, gl.DYNAMIC_DRAW)
+      gl.bindBuffer(gl.ARRAY_BUFFER, glRibbonVbo)
+      gl.bufferData(gl.ARRAY_BUFFER, ribbonVboData.byteLength, gl.DYNAMIC_DRAW)
+      gl.bindBuffer(gl.ARRAY_BUFFER, glPartVbo)
+      gl.bufferData(gl.ARRAY_BUFFER, particleVboData.byteLength, gl.DYNAMIC_DRAW)
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glPartIbo)
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, particleIdxData, gl.STATIC_DRAW)
+
+      const atlas = createSpriteAtlas()
+      glAtlasTex = gl.createTexture()
+      if (glAtlasTex) {
+        glTextures.add(glAtlasTex)
+        gl.bindTexture(gl.TEXTURE_2D, glAtlasTex)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas)
+      }
+      return true
+    } catch {
+      disposeGlResources()
+      return false
+    }
+  }
+
+  function resizeSurfaces() {
+    viewW = Math.max(1, window.innerWidth)
+    viewH = Math.max(1, window.innerHeight)
+    updateProjMatrix(viewW, viewH)
+    buildSplineLut(viewW, viewH)
+    flightBaseScale = Math.min(Math.max(viewW * 0.125, 84), 168)
+
+    const glCanvas = $('origamiGlCanvas')
+    const c2dCanvas = $('origami2dCanvas')
+    const svgFallback = $('origamiFallbackSvg')
+
+    if (mode === 'webgl' && glCanvas) {
+      const capDpr = (isSoftwareGpu || adaptiveLevel >= 2) ? 1.0 : (tier === 'high' ? 1.5 : 1.15)
+      dpr = Math.min(window.devicePixelRatio || 1, capDpr)
+      const pw = Math.max(1, Math.round(viewW * dpr))
+      const ph = Math.max(1, Math.round(viewH * dpr))
+      if (glCanvas.width !== pw) glCanvas.width = pw
+      if (glCanvas.height !== ph) glCanvas.height = ph
+      glCanvas.hidden = false
+      if (c2dCanvas) c2dCanvas.hidden = true
+      if (svgFallback) svgFallback.hidden = true
+      if (gl && !gl.isContextLost()) gl.viewport(0, 0, pw, ph)
+    } else if (mode === '2d' && c2dCanvas) {
+      dpr = 1
+      if (c2dCanvas.width !== viewW) c2dCanvas.width = viewW
+      if (c2dCanvas.height !== viewH) c2dCanvas.height = viewH
+      c2dCanvas.hidden = false
+      if (glCanvas) glCanvas.hidden = true
+      if (svgFallback) {
+        svgFallback.hidden = false
+        svgFallback.setAttribute('viewBox', '0 0 ' + viewW + ' ' + viewH)
+      }
+      ctx2d = c2dCanvas.getContext('2d')
+    }
+  }
+
+  function switchTo2DFallback() {
+    disposeGlResources()
+    mode = '2d'
+    activeParticleBudget = 28
+    maxRibbonSegs = 36
+    enableVortices = false
+    for (let i = activeParticleBudget; i < MAX_PARTICLES; i++) particles[i].active = false
+    resizeSurfaces()
+  }
+
+  // ---- Transform Swept-Delta Dart Origami Mesh for Given Frame ----
+  const FOLD_START = 2450
+  const FLIGHT_START = 3450
+  const FLIGHT_DUR = 2650
+
+  function updateOrigamiMesh(tElapsed) {
+    // Phase 2: 2450..3450ms (seamless handoff from raised "Gửi bạn, ♡" card -> 4-beat origami dart fold)
+    // Phase 3: >= 3450ms (3D sweeping volumetric flight)
+    const emerge = clamp((tElapsed - FOLD_START) / 300, 0, 1)
+    const noseP = clamp((tElapsed - (FOLD_START + 70)) / 300, 0, 1)
+    const dartP = clamp((tElapsed - (FOLD_START + 290)) / 340, 0, 1)
+    const spineP = clamp((tElapsed - (FOLD_START + 530)) / 300, 0, 1)
+    const wingP = clamp((tElapsed - (FOLD_START + 670)) / 330, 0, 1)
+
+    const thetaNose = 173 * DEG * easeInOutCubic(noseP)
+    const thetaDart = 173 * DEG * easeInOutCubic(dartP)
+    const thetaSpine = 80 * DEG * easeInOutCubic(spineP)
+    // Wing unfolds outward from 80deg belly wall by 72deg -> crisp +8deg dihedral & bold classic V-keel
+    const thetaWing = 72 * DEG * easeInOutCubic(wingP)
+    const curlAmp = 0.12 * Math.sin(Math.PI * emerge) * (1 - spineP)
+
+    const cosN = Math.cos(thetaNose), sinNR = Math.sin(thetaNose), sinNL = -sinNR
+    const cosD = Math.cos(thetaDart), sinDR = Math.sin(thetaDart), sinDL = -sinDR
+    const cosS = Math.cos(thetaSpine), sinSR = -Math.sin(thetaSpine), sinSL = -sinSR
+    const cosW = Math.cos(thetaWing), sinWR = -Math.sin(thetaWing), sinWL = -sinWR
+    const flapOffset1 = 0.0022 * Math.sin(thetaNose * 0.5)
+    const flapOffset2 = 0.0044 * Math.sin(thetaDart * 0.5)
+
+    // 1. Evaluate hierarchical Rodrigues folds into localPts
+    for (let i = 0; i < VCOUNT; i++) {
+      const v = TOPO.verts[i]
+      const idx = i * 3
+      localPts[idx] = v.x
+      localPts[idx + 1] = v.y
+      localPts[idx + 2] = curlAmp * Math.sin(((v.y - TAIL_Y) / SHEET_H) * Math.PI)
+
+      if (v.panel === 0) continue
+
+      const side = v.side
+      // Beat 1: 45deg nose flaps (panels 1/2 inner, 7/8 outer) fold inward around AD
+      if (v.panel === 1 || v.panel === 2 || v.panel === 7 || v.panel === 8) {
+        const uN = side > 0 ? U_NOSE_R : U_NOSE_L
+        const sN = side > 0 ? sinNR : sinNL
+        rodriguesInto(localPts, idx, side * SPINE_X, NOSE_Y, 0, uN[0], uN[1], uN[2], cosN, sN)
+        localPts[idx + 2] += flapOffset1
+      }
+      // Beat 2: 22.5deg swept dart tuck (panels 9/10 dart flap + panels 7/8 outer nose flap) folds around AB
+      if (v.panel === 7 || v.panel === 8 || v.panel === 9 || v.panel === 10) {
+        if (thetaDart > 1e-5) {
+          const uD = side > 0 ? U_DART_R : U_DART_L
+          const sD = side > 0 ? sinDR : sinDL
+          rodriguesInto(localPts, idx, side * SPINE_X, NOSE_Y, 0, uD[0], uD[1], uD[2], cosD, sD)
+          localPts[idx + 2] += flapOffset2
+        }
+      }
+      // Beat 4: outer wings & folded dart layers rotate outward around wing-root hinge
+      if (v.panel !== 3 && v.panel !== 4) {
+        if (thetaWing > 1e-5) {
+          const uW = side > 0 ? U_WING_R : U_WING_L
+          const sW = side > 0 ? sinWR : sinWL
+          rodriguesInto(localPts, idx, side * SPINE_X, NOSE_Y, 0, uW[0], uW[1], uW[2], cosW, sW)
+        }
+      }
+      // Beat 3: inner belly + wings + folded dart layers rotate inward around center spine
+      if (thetaSpine > 1e-5) {
+        const sS = side > 0 ? sinSR : sinSL
+        rodriguesInto(localPts, idx, side * SPINE_X, 0, 0, U_SPINE[0], U_SPINE[1], U_SPINE[2], cosS, sS)
+      }
+    }
+
+    // 2. Compute world-space position, orthonormal basis (right, forward, up), and scale
+    let px, py, pz, fx, fy, fz, rx, ry, rz, ux, uy, uz, sx, sy, sz
+    let alpha = 1
+    let clipActive = 0
+
+    const p0Pose = sampleFlightPose(0, viewW, viewH)
+
+    if (tElapsed < FLIGHT_START) {
+      // Folding phase (1950..2950ms) — starts right where the raised "Gửi bạn, ♡" card sits!
+      alpha = smoothstep(FOLD_START, FOLD_START + 190, tElapsed)
+      clipActive = 0
+
+      // Start at raised .note position above envelope, smoothly glide & align to P0 + dir0
+      const moveP = easeInOutCubic(clamp((tElapsed - (FOLD_START + 190)) / (FLIGHT_START - (FOLD_START + 190)), 0, 1))
+      const startX = noteCx
+      const startY = noteCy - noteH * 0.76
+      px = lerp(startX, p0Pose.x, moveP)
+      py = lerp(startY, p0Pose.y, moveP)
+      pz = Math.sin(moveP * Math.PI) * Math.min(viewW, viewH) * 0.08
+
+      // Forward direction: starts pointing up (-2deg card tilt) -> smoothly aligns to P0 tangent dir0
+      const envTilt = -2 * DEG
+      const f0x = -Math.sin(envTilt), f0y = -Math.cos(envTilt), f0z = 0
+      const rotP = easeInOutCubic(clamp((tElapsed - (FOLD_START + 190)) / (FLIGHT_START - (FOLD_START + 190)), 0, 1))
+      fx = lerp(f0x, p0Pose.tx, rotP)
+      fy = lerp(f0y, p0Pose.ty, rotP)
+      // Subtle 3D tilt during fold so wings & nose depth catch light dynamically
+      fz = lerp(0, p0Pose.tz, rotP) + Math.sin(rotP * Math.PI) * 0.28
+      const fl = Math.hypot(fx, fy, fz) || 1
+      fx /= fl; fy /= fl; fz /= fl
+
+      // Reference Up tilts slightly toward camera during fold, settling to (0,0,1) at FLIGHT_START
+      const pitchTilt = Math.sin(rotP * Math.PI) * 0.34
+      let refUx = Math.sin(pitchTilt) * 0.35, refUy = -Math.sin(pitchTilt) * 0.45, refUz = 1
+      // right = normalize(refU x forward)
+      rx = refUy * fz - refUz * fy
+      ry = refUz * fx - refUx * fz
+      rz = refUx * fy - refUy * fx
+      const rl = Math.hypot(rx, ry, rz) || 1
+      rx /= rl; ry /= rl; rz /= rl
+      // up = normalize(forward x right)
+      ux = fy * rz - fz * ry
+      uy = fz * rx - fx * rz
+      uz = fx * ry - fy * rx
+      const ul = Math.hypot(ux, uy, uz) || 1
+      ux /= ul; uy /= ul; uz /= ul
+
+      const targetFlightScale = flightBaseScale * p0Pose.scaleFactor // matches tf=0 continuously!
+      const sheetScaleX = noteW * 0.94
+      const sheetScaleY = (noteH * 0.94) / SHEET_H
+      const isoP = smoothstep(FOLD_START, FOLD_START + 420, tElapsed)
+      const startIso = lerp(sheetScaleY, sheetScaleX, isoP)
+      sx = lerp(sheetScaleX, targetFlightScale, moveP)
+      sy = lerp(startIso, targetFlightScale, moveP)
+      sz = lerp(sheetScaleX, targetFlightScale, moveP)
+    } else {
+      // Phase 3: 3D Volumetric Heart-Loop Flight (2950..5600ms)
+      const tf = clamp((tElapsed - FLIGHT_START) / FLIGHT_DUR, 0, 1)
+      const pose = sampleFlightPose(tf, viewW, viewH)
+      px = pose.x; py = pose.y; pz = pose.z
+      fx = pose.tx; fy = pose.ty; fz = pose.tz
+
+      // Base right0 = normalize((0,0,1) x forward) = (-fy, fx, 0)
+      let r0x = -fy, r0y = fx, r0z = 0
+      const r0l = Math.hypot(r0x, r0y) || 1
+      r0x /= r0l; r0y /= r0l
+      // Base up0 = normalize(forward x right0)
+      let u0x = fy * r0z - fz * r0y
+      let u0y = fz * r0x - fx * r0z
+      let u0z = fx * r0y - fy * r0x
+      const u0l = Math.hypot(u0x, u0y, u0z) || 1
+      u0x /= u0l; u0y /= u0l; u0z /= u0l
+
+      // Apply aerodynamic roll/bank around forward axis
+      const cb = Math.cos(pose.bank), sb = Math.sin(pose.bank)
+      rx = r0x * cb + u0x * sb
+      ry = r0y * cb + u0y * sb
+      rz = r0z * cb + u0z * sb
+      ux = -r0x * sb + u0x * cb
+      uy = -r0y * sb + u0y * cb
+      uz = -r0z * sb + u0z * cb
+
+      sx = sy = sz = flightBaseScale * pose.scaleFactor
+      alpha = tf < 0.96 ? 1 : 1 - smoothstep(0.96, 1.0, tf)
+    }
+
+    // 3. Transform localPts -> worldPts
+    for (let i = 0; i < VCOUNT; i++) {
+      const k = i * 3
+      const lx = localPts[k] * sx
+      const ly = localPts[k + 1] * sy
+      const lz = localPts[k + 2] * sz
+      worldPts[k] = px + lx * rx + ly * fx + lz * ux
+      worldPts[k + 1] = py + lx * ry + ly * fy + lz * uy
+      worldPts[k + 2] = pz + lx * rz + ly * fz + lz * uz
+    }
+
+    // 4. Compute crisp per-face normals in world space (Y down, Z toward viewer -> (p2-p0) x (p1-p0) points +Z)
+    for (let t = 0; t < TCOUNT; t++) {
+      const tri = TOPO.tris[t]
+      const a = tri[0] * 3, b = tri[1] * 3, c = tri[2] * 3
+      const abx = worldPts[b] - worldPts[a], aby = worldPts[b + 1] - worldPts[a + 1], abz = worldPts[b + 2] - worldPts[a + 2]
+      const acx = worldPts[c] - worldPts[a], acy = worldPts[c + 1] - worldPts[a + 1], acz = worldPts[c + 2] - worldPts[a + 2]
+      let nx = acy * abz - acz * aby
+      let ny = acz * abx - acx * abz
+      let nz = acx * aby - acy * abx
+      const nl = Math.hypot(nx, ny, nz) || 1
+      const tk = t * 3
+      triFaces[tk] = nx / nl
+      triFaces[tk + 1] = ny / nl
+      triFaces[tk + 2] = nz / nl
+    }
+
+    // 5. Pack WebGL VBO (9 floats per vertex)
+    let ptr = 0
+    for (let t = 0; t < TCOUNT; t++) {
+      const tri = TOPO.tris[t]
+      const tk = t * 3
+      const nx = triFaces[tk], ny = triFaces[tk + 1], nz = triFaces[tk + 2]
+      for (let j = 0; j < 3; j++) {
+        const vi = tri[j]
+        const v = TOPO.verts[vi]
+        const wk = vi * 3
+        paperVboData[ptr++] = worldPts[wk]
+        paperVboData[ptr++] = worldPts[wk + 1]
+        paperVboData[ptr++] = worldPts[wk + 2]
+        paperVboData[ptr++] = nx
+        paperVboData[ptr++] = ny
+        paperVboData[ptr++] = nz
+        paperVboData[ptr++] = v.x + 0.5
+        paperVboData[ptr++] = (v.y - TAIL_Y) / (NOSE_Y - TAIL_Y)
+        paperVboData[ptr++] = v.crease
+      }
+    }
+
+    const ti = TOPO.tailIdx * 3
+    const li = TOPO.wingtipLIdx * 3
+    const ri = TOPO.wingtipRIdx * 3
+    return {
+      px, py, pz,
+      fx, fy, fz,
+      ux, uy, uz,
+      rx, ry, rz,
+      tailX: worldPts[ti], tailY: worldPts[ti + 1], tailZ: worldPts[ti + 2],
+      tipLX: worldPts[li], tipLY: worldPts[li + 1], tipLZ: worldPts[li + 2],
+      tipRX: worldPts[ri], tipRY: worldPts[ri + 1], tipRZ: worldPts[ri + 2],
+      alpha,
+      clipActive,
+      scale: sx
+    }
+  }
+
+  function midXFallback(a, b, t) { return a + (b - a) * t }
+
+  // ---- Ribbon & Vortex Strip Builder ----
+  function pushRibbonSample(pose, nowMs) {
+    const slot = ribbonHistory[ribbonHead]
+    slot.x = pose.tailX; slot.y = pose.tailY; slot.z = pose.tailZ
+    slot.lx = pose.tipLX; slot.ly = pose.tipLY; slot.lz = pose.tipLZ
+    slot.rx = pose.tipRX; slot.ry = pose.tipRY; slot.rz = pose.tipRZ
+    slot.tx = pose.fx; slot.ty = pose.fy; slot.tz = pose.fz
+    slot.nx = pose.ux; slot.ny = pose.uy; slot.nz = pose.uz
+    slot.bx = pose.rx; slot.by = pose.ry; slot.bz = pose.rz
+    slot.t = nowMs
+    ribbonHead = (ribbonHead + 1) % MAX_RIBBON_PTS
+    if (ribbonCount < maxRibbonSegs) ribbonCount++
+  }
+
+  function buildRibbonVertices(nowMs) {
+    if (ribbonCount < 2) {
+      ribbonDrawRanges.mainCount = 0
+      ribbonDrawRanges.vortexLCount = 0
+      ribbonDrawRanges.vortexRCount = 0
+      return
+    }
+    const lifeMs = 950
+    const count = Math.min(ribbonCount, maxRibbonSegs)
+    const w0 = Math.max(10, flightBaseScale * 0.17)
+    let ptr = 0
+
+    const getSample = ageIdx => {
+      const idx = (ribbonHead - 1 - ageIdx + MAX_RIBBON_PTS * 2) % MAX_RIBBON_PTS
+      return ribbonHistory[idx]
+    }
+
+    // Main volumetric silk ribbon (kind = 0.0)
+    let validCount = 0
+    for (let i = 0; i < count; i++) {
+      const p = getSample(i)
+      const s = clamp((nowMs - p.t) / lifeMs, 0, 1)
+      if (i > 2 && s >= 1) break
+      const halfW = w0 * Math.sin(Math.PI * Math.pow(Math.max(0.03, s), 0.55)) * Math.exp(-1.55 * s)
+      const ox = p.bx * halfW, oy = p.by * halfW, oz = p.bz * halfW
+
+      ribbonVboData[ptr++] = p.x - ox
+      ribbonVboData[ptr++] = p.y - oy
+      ribbonVboData[ptr++] = p.z - oz
+      ribbonVboData[ptr++] = s
+      ribbonVboData[ptr++] = 0
+      ribbonVboData[ptr++] = 0
+
+      ribbonVboData[ptr++] = p.x + ox
+      ribbonVboData[ptr++] = p.y + oy
+      ribbonVboData[ptr++] = p.z + oz
+      ribbonVboData[ptr++] = s
+      ribbonVboData[ptr++] = 1
+      ribbonVboData[ptr++] = 0
+      validCount++
+    }
+    ribbonDrawRanges.mainCount = validCount >= 2 ? validCount * 2 : 0
+
+    if (!enableVortices || validCount < 2) {
+      ribbonDrawRanges.vortexLCount = 0
+      ribbonDrawRanges.vortexRCount = 0
+      return
+    }
+
+    const vHalfBase = Math.max(1.8, flightBaseScale * 0.026)
+    const helixAmp = Math.max(4.5, flightBaseScale * 0.07)
+    const omega = 14.5
+
+    // Left & Right helical wingtip vortices (kind = 1.0, 2.0)
+    for (const side of [-1, 1]) {
+      const startVert = ptr / 6
+      const kind = side < 0 ? 1 : 2
+      let vVerts = 0
+      for (let i = 0; i < validCount; i++) {
+        const p = getSample(i)
+        const s = clamp((nowMs - p.t) / lifeMs, 0, 1)
+        const cx0 = side < 0 ? p.lx : p.rx
+        const cy0 = side < 0 ? p.ly : p.ry
+        const cz0 = side < 0 ? p.lz : p.rz
+        const r = helixAmp * Math.sin(Math.PI * s) * (1 - 0.35 * s)
+        const ang = omega * s
+        const ca = Math.cos(ang), sa = Math.sin(ang) * side
+        const hx = r * (ca * p.nx + sa * p.bx)
+        const hy = r * (ca * p.ny + sa * p.by)
+        const hz = r * (ca * p.nz + sa * p.bz)
+        const vw = vHalfBase * (1 - 0.65 * s)
+        const ox = p.nx * vw, oy = p.ny * vw, oz = p.nz * vw
+
+        ribbonVboData[ptr++] = cx0 + hx - ox
+        ribbonVboData[ptr++] = cy0 + hy - oy
+        ribbonVboData[ptr++] = cz0 + hz - oz
+        ribbonVboData[ptr++] = s
+        ribbonVboData[ptr++] = 0
+        ribbonVboData[ptr++] = kind
+
+        ribbonVboData[ptr++] = cx0 + hx + ox
+        ribbonVboData[ptr++] = cy0 + hy + oy
+        ribbonVboData[ptr++] = cz0 + hz + oz
+        ribbonVboData[ptr++] = s
+        ribbonVboData[ptr++] = 1
+        ribbonVboData[ptr++] = kind
+        vVerts += 2
+      }
+      if (side < 0) {
+        ribbonDrawRanges.vortexLStart = startVert
+        ribbonDrawRanges.vortexLCount = vVerts
+      } else {
+        ribbonDrawRanges.vortexRStart = startVert
+        ribbonDrawRanges.vortexRCount = vVerts
+      }
+    }
+  }
+
+  // ---- Curl-Noise Particle Simulation ----
+  function spawnParticle(x, y, z, vx, vy, vz, kind) {
+    for (let i = 0; i < activeParticleBudget; i++) {
+      const p = particles[i]
+      if (!p.active) {
+        p.active = true
+        p.x = x + (Math.random() - 0.5) * 10
+        p.y = y + (Math.random() - 0.5) * 10
+        p.z = z + (Math.random() - 0.5) * 8
+        p.vx = vx * 0.35 + (Math.random() - 0.5) * 34
+        p.vy = vy * 0.35 + (Math.random() - 0.5) * 34 + 8
+        p.vz = vz * 0.35 + (Math.random() - 0.5) * 18
+        p.age = 0
+        p.life = 0.65 + Math.random() * 0.65
+        p.size = kind === 3 ? (6 + Math.random() * 7) : (8 + Math.random() * 10)
+        p.rot = Math.random() * Math.PI * 2
+        p.vRot = (Math.random() - 0.5) * 3.2
+        p.kind = kind
+        p.alpha = 0.72 + Math.random() * 0.25
+        return
+      }
+    }
+  }
+
+  function stepParticles(dtSec, nowSec, pose, tElapsed) {
+    // Emit from tail & wingtips during late fold + Phase 3 heart-loop flight
+    if (tElapsed >= FLIGHT_START - 200 && tElapsed <= FLIGHT_START + FLIGHT_DUR - 60 && pose.alpha > 0.15) {
+      let vx = 0, vy = 0, vz = 0
+      if (prevPlanePos) {
+        const inv = 1 / Math.max(0.004, dtSec)
+        vx = (pose.px - prevPlanePos.x) * inv
+        vy = (pose.py - prevPlanePos.y) * inv
+        vz = (pose.pz - prevPlanePos.z) * inv
+      }
+      const rate = activeParticleBudget * 1.35 // particles per second
+      emitAcc += dtSec * rate
+      while (emitAcc >= 1) {
+        emitAcc -= 1
+        const rPick = Math.random()
+        const slot = rPick < 0.28 ? 0 : (rPick < 0.56 ? 1 : (rPick < 0.78 ? 2 : 3))
+        const src = slot === 1 ? [pose.tipLX, pose.tipLY, pose.tipLZ] :
+                    slot === 2 ? [pose.tipRX, pose.tipRY, pose.tipRZ] :
+                                 [pose.tailX, pose.tailY, pose.tailZ]
+        spawnParticle(src[0], src[1], src[2], vx, vy, vz, slot)
+      }
+    }
+    prevPlanePos = { x: pose.px, y: pose.py, z: pose.pz }
+
+    // Curl-noise integration + pack quad VBO
+    let activeVerts = 0
+    let ptr = 0
+    for (let i = 0; i < activeParticleBudget; i++) {
+      const p = particles[i]
+      if (!p.active) continue
+      p.age += dtSec
+      if (p.age >= p.life) {
+        p.active = false
+        continue
+      }
+      const k = 0.0085
+      const t = nowSec * 0.85
+      // Analytic 2D curl of stream function psi(x, y, t)
+      const cx = (Math.sin(p.x * k + t) * Math.sin(p.y * k - t * 0.7) * 0.9 +
+                  Math.cos((p.x + p.y) * k * 1.4 - t * 1.1) * 0.45) * 62
+      const cy = (Math.cos(p.x * k + t) * Math.cos(p.y * k - t * 0.7) * 0.9 -
+                  Math.cos((p.x + p.y) * k * 1.4 - t * 1.1) * 0.45) * 62
+      p.vx = p.vx * (1 - 1.8 * dtSec) + cx * dtSec
+      const gravityBias = p.kind === 2 ? -24 : 14 // Mini Rose Quartz hearts float gently upward
+      p.vy = p.vy * (1 - 1.8 * dtSec) + (cy + gravityBias) * dtSec
+      p.vz *= (1 - 1.5 * dtSec)
+      p.x += p.vx * dtSec
+      p.y += p.vy * dtSec
+      p.z += p.vz * dtSec
+      p.rot += p.vRot * dtSec
+
+      const lifeT = p.age / p.life
+      const fade = Math.sin(Math.PI * Math.min(1, lifeT * 1.15)) * (1 - lifeT * 0.65)
+      const dof = clamp(1 - Math.abs(p.z) / 520, 0.45, 1.0)
+      const a = p.alpha * fade * dof
+      if (a <= 0.01) continue
+
+      const hs = p.size * (0.65 + 0.45 * (1 - lifeT))
+      const cr = Math.cos(p.rot) * hs, sr = Math.sin(p.rot) * hs
+      const u0 = p.kind * 0.25, u1 = u0 + 0.25
+
+      // Quad corners around (p.x, p.y, p.z)
+      // (-hs, -hs) -> (cr - sr? wait: rotate (-1,-1), (1,-1), (1,1), (-1,1))
+      const dx0 = -cr + sr, dy0 = -sr - cr
+      const dx1 = cr + sr, dy1 = sr - cr
+      particleVboData[ptr++] = p.x + dx0; particleVboData[ptr++] = p.y + dy0; particleVboData[ptr++] = p.z
+      particleVboData[ptr++] = u0; particleVboData[ptr++] = 0; particleVboData[ptr++] = a
+
+      particleVboData[ptr++] = p.x + dx1; particleVboData[ptr++] = p.y + dy1; particleVboData[ptr++] = p.z
+      particleVboData[ptr++] = u1; particleVboData[ptr++] = 0; particleVboData[ptr++] = a
+
+      particleVboData[ptr++] = p.x - dx0; particleVboData[ptr++] = p.y - dy0; particleVboData[ptr++] = p.z
+      particleVboData[ptr++] = u1; particleVboData[ptr++] = 1; particleVboData[ptr++] = a
+
+      particleVboData[ptr++] = p.x - dx1; particleVboData[ptr++] = p.y - dy1; particleVboData[ptr++] = p.z
+      particleVboData[ptr++] = u0; particleVboData[ptr++] = 1; particleVboData[ptr++] = a
+
+      activeVerts++
+    }
+    return activeVerts
+  }
+
+  // ---- WebGL1 Render Pass ----
+  function renderWebGL(pose, activeQuadCount, nowSec) {
+    if (!gl || gl.isContextLost()) return false
+    gl.clearColor(0, 0, 0, 0)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+    gl.enable(gl.BLEND)
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+    gl.disable(gl.CULL_FACE)
+
+    // 1. Volumetric Silk Ribbon + Wingtip Vortices (depth test enabled, depth mask off)
+    if (ribbonDrawRanges.mainCount >= 4 && phase === 'flying') {
+      gl.enable(gl.DEPTH_TEST)
+      gl.depthMask(false)
+      gl.useProgram(glProgRibbon)
+      gl.uniformMatrix4fv(glRibbonLocs.u_proj, false, projMat)
+      gl.uniform1f(glRibbonLocs.u_alpha, 1.0)
+      gl.uniform1f(glRibbonLocs.u_time, nowSec)
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, glRibbonVbo)
+      const totalFloats = (ribbonDrawRanges.mainCount + ribbonDrawRanges.vortexLCount + ribbonDrawRanges.vortexRCount) * 6
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, ribbonVboData.subarray(0, totalFloats))
+
+      gl.enableVertexAttribArray(glRibbonLocs.a_pos)
+      gl.vertexAttribPointer(glRibbonLocs.a_pos, 3, gl.FLOAT, false, 24, 0)
+      gl.enableVertexAttribArray(glRibbonLocs.a_uv)
+      gl.vertexAttribPointer(glRibbonLocs.a_uv, 2, gl.FLOAT, false, 24, 12)
+      gl.enableVertexAttribArray(glRibbonLocs.a_kind)
+      gl.vertexAttribPointer(glRibbonLocs.a_kind, 1, gl.FLOAT, false, 24, 20)
+
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, ribbonDrawRanges.mainCount)
+      if (ribbonDrawRanges.vortexLCount >= 4) {
+        gl.drawArrays(gl.TRIANGLE_STRIP, ribbonDrawRanges.vortexLStart, ribbonDrawRanges.vortexLCount)
+      }
+      if (ribbonDrawRanges.vortexRCount >= 4) {
+        gl.drawArrays(gl.TRIANGLE_STRIP, ribbonDrawRanges.vortexRStart, ribbonDrawRanges.vortexRCount)
+      }
+      gl.disableVertexAttribArray(glRibbonLocs.a_pos)
+      gl.disableVertexAttribArray(glRibbonLocs.a_uv)
+      gl.disableVertexAttribArray(glRibbonLocs.a_kind)
+      gl.depthMask(true)
+    }
+
+    // 2. 7-Panel Rodrigues Origami Mesh
+    if (pose.alpha > 0.004 && (phase === 'folding' || phase === 'flying')) {
+      gl.enable(gl.DEPTH_TEST)
+      gl.depthMask(true)
+      gl.useProgram(glProgPaper)
+      gl.uniformMatrix4fv(glPaperLocs.u_proj, false, projMat)
+      gl.uniform1f(glPaperLocs.u_alpha, pose.alpha)
+      gl.uniform1f(glPaperLocs.u_clipActive, pose.clipActive)
+      gl.uniform1f(glPaperLocs.u_clipMaxY, pocketClipY)
+      gl.uniform3f(glPaperLocs.u_lightDir, -0.45, -0.58, 0.72)
+      gl.uniform3f(glPaperLocs.u_viewPos, viewW * 0.5, viewH * 0.5, focalDist)
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, glPaperVbo)
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, paperVboData)
+
+      gl.enableVertexAttribArray(glPaperLocs.a_pos)
+      gl.vertexAttribPointer(glPaperLocs.a_pos, 3, gl.FLOAT, false, 36, 0)
+      gl.enableVertexAttribArray(glPaperLocs.a_normal)
+      gl.vertexAttribPointer(glPaperLocs.a_normal, 3, gl.FLOAT, false, 36, 12)
+      gl.enableVertexAttribArray(glPaperLocs.a_uv)
+      gl.vertexAttribPointer(glPaperLocs.a_uv, 2, gl.FLOAT, false, 36, 24)
+      gl.enableVertexAttribArray(glPaperLocs.a_crease)
+      gl.vertexAttribPointer(glPaperLocs.a_crease, 1, gl.FLOAT, false, 36, 32)
+
+      gl.drawArrays(gl.TRIANGLES, 0, TOPO.triVertCount)
+
+      gl.disableVertexAttribArray(glPaperLocs.a_pos)
+      gl.disableVertexAttribArray(glPaperLocs.a_normal)
+      gl.disableVertexAttribArray(glPaperLocs.a_uv)
+      gl.disableVertexAttribArray(glPaperLocs.a_crease)
+    }
+
+    // 3. Curl-Noise Star-Dust & Sakura Particles
+    if (activeQuadCount > 0) {
+      gl.enable(gl.DEPTH_TEST)
+      gl.depthMask(false)
+      gl.useProgram(glProgParticles)
+      gl.uniformMatrix4fv(glPartLocs.u_proj, false, projMat)
+      gl.uniform1f(glPartLocs.u_alpha, 1.0)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, glAtlasTex)
+      gl.uniform1i(glPartLocs.u_atlas, 0)
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, glPartVbo)
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, particleVboData.subarray(0, activeQuadCount * 4 * 6))
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glPartIbo)
+
+      gl.enableVertexAttribArray(glPartLocs.a_pos)
+      gl.vertexAttribPointer(glPartLocs.a_pos, 3, gl.FLOAT, false, 24, 0)
+      gl.enableVertexAttribArray(glPartLocs.a_uv)
+      gl.vertexAttribPointer(glPartLocs.a_uv, 2, gl.FLOAT, false, 24, 12)
+      gl.enableVertexAttribArray(glPartLocs.a_alpha)
+      gl.vertexAttribPointer(glPartLocs.a_alpha, 1, gl.FLOAT, false, 24, 20)
+
+      gl.drawElements(gl.TRIANGLES, activeQuadCount * 6, gl.UNSIGNED_SHORT, 0)
+
+      gl.disableVertexAttribArray(glPartLocs.a_pos)
+      gl.disableVertexAttribArray(glPartLocs.a_uv)
+      gl.disableVertexAttribArray(glPartLocs.a_alpha)
+      gl.depthMask(true)
+    }
+    return true
+  }
+
+  // ---- Lightweight 2D Canvas + SVG Silk Fallback ('low' tier or contextLost) ----
+  function render2DFallback(pose, nowMs) {
+    if (!ctx2d) return
+    ctx2d.clearRect(0, 0, viewW, viewH)
+
+    // Smooth non-dashed gradient silk path on SVG fallback
+    const silkPath = $('origamiSilkPath')
+    if (silkPath) {
+      if (phase === 'flying' && ribbonCount >= 2) {
+        const lifeMs = 950
+        const count = Math.min(ribbonCount, maxRibbonSegs)
+        let d = ''
+        for (let i = 0; i < count; i++) {
+          const idx = (ribbonHead - 1 - i + MAX_RIBBON_PTS * 2) % MAX_RIBBON_PTS
+          const pt = ribbonHistory[idx]
+          if (i > 2 && nowMs - pt.t >= lifeMs) break
+          const sp = projectPoint(pt.x, pt.y, pt.z, viewW, viewH)
+          d += (i === 0 ? 'M' : 'L') + sp.x.toFixed(1) + ' ' + sp.y.toFixed(1) + ' '
+        }
+        silkPath.setAttribute('d', d)
+        silkPath.setAttribute('opacity', String(clamp(pose.alpha * 0.85, 0, 0.85)))
+        silkPath.setAttribute('stroke-width', String(Math.max(2.5, flightBaseScale * 0.045)))
+      } else {
+        silkPath.setAttribute('d', '')
+        silkPath.setAttribute('opacity', '0')
+      }
+    }
+
+    // 2D Projected 7-Panel Origami Mesh (sorted back-to-front)
+    if (pose.alpha > 0.01 && (phase === 'folding' || phase === 'flying')) {
+      ctx2d.save()
+      if (pose.clipActive > 0.5) {
+        ctx2d.beginPath()
+        ctx2d.rect(0, 0, viewW, pocketClipY)
+        ctx2d.clip()
+      }
+      ctx2d.globalAlpha = pose.alpha
+      for (let t = 0; t < TCOUNT; t++) {
+        const tri = TOPO.tris[t]
+        const z0 = worldPts[tri[0] * 3 + 2]
+        const z1 = worldPts[tri[1] * 3 + 2]
+        const z2 = worldPts[tri[2] * 3 + 2]
+        sortDepth[t] = (z0 + z1 + z2) / 3
+        sortOrder[t] = t
+      }
+      sortOrder.sort((a, b) => sortDepth[a] - sortDepth[b])
+
+      for (let k = 0; k < TCOUNT; k++) {
+        const t = sortOrder[k]
+        const tri = TOPO.tris[t]
+        const p0 = projectPoint(worldPts[tri[0] * 3], worldPts[tri[0] * 3 + 1], worldPts[tri[0] * 3 + 2], viewW, viewH)
+        const p1 = projectPoint(worldPts[tri[1] * 3], worldPts[tri[1] * 3 + 1], worldPts[tri[1] * 3 + 2], viewW, viewH)
+        const p2 = projectPoint(worldPts[tri[2] * 3], worldPts[tri[2] * 3 + 1], worldPts[tri[2] * 3 + 2], viewW, viewH)
+        // Screen-space winding determines front vs underside
+        const cross2 = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x)
+        const front = cross2 < 0
+        const tk = t * 3
+        let nx = triFaces[tk], ny = triFaces[tk + 1], nz = triFaces[tk + 2]
+        if (!front) { nx = -nx; ny = -ny; nz = -nz }
+        const ndl = clamp(-nx * 0.45 - ny * 0.58 + nz * 0.72, 0, 1)
+        let r, g, b
+        if (front) {
+          r = Math.round(lerp(205, 252, ndl))
+          g = Math.round(lerp(222, 250, ndl))
+          b = Math.round(lerp(255, 255, ndl))
+        } else {
+          r = Math.round(lerp(255, 255, ndl))
+          g = Math.round(lerp(188, 236, ndl))
+          b = Math.round(lerp(218, 246, ndl))
+        }
+        ctx2d.fillStyle = `rgb(${r},${g},${b})`
+        ctx2d.strokeStyle = 'rgba(130, 148, 206, 0.22)'
+        ctx2d.lineWidth = 0.6
+        ctx2d.beginPath()
+        ctx2d.moveTo(p0.x, p0.y)
+        ctx2d.lineTo(p1.x, p1.y)
+        ctx2d.lineTo(p2.x, p2.y)
+        ctx2d.closePath()
+        ctx2d.fill()
+        ctx2d.stroke()
+      }
+      ctx2d.restore()
+    }
+
+    // 2D Lightweight Curl-Noise Particles
+    const atlas = createSpriteAtlas()
+    if (atlas) {
+      for (let i = 0; i < activeParticleBudget; i++) {
+        const p = particles[i]
+        if (!p.active) continue
+        const lifeT = p.age / p.life
+        const fade = Math.sin(Math.PI * Math.min(1, lifeT * 1.15)) * (1 - lifeT * 0.65)
+        const a = p.alpha * fade
+        if (a <= 0.01) continue
+        const sp = projectPoint(p.x, p.y, p.z, viewW, viewH)
+        const s = p.size * sp.k * (0.65 + 0.45 * (1 - lifeT)) * 1.8
+        ctx2d.save()
+        ctx2d.globalAlpha = a
+        ctx2d.translate(sp.x, sp.y)
+        ctx2d.rotate(p.rot)
+        ctx2d.drawImage(atlas, p.kind * 64, 0, 64, 64, -s * 0.5, -s * 0.5, s, s)
+        ctx2d.restore()
+      }
+    }
+  }
+
+  // ---- Authoritative Single-Clock RAF Loop ----
+  function step(now) {
+    rafId = 0
+    if (!active) return
+    if (reduced()) {
+      stop()
+      return
+    }
+
+    const tElapsed = now - startTime
+    const rawDtMs = lastFrameTime ? Math.max(1, now - lastFrameTime) : 16.7
+    const dtSec = clamp(rawDtMs * 0.001, 0.001, 0.05)
+    lastFrameTime = now
+
+    // Live weak-laptop FPS watchdog: shed optional GPU load smoothly without restarting flight
+    if (mode === 'webgl' && tElapsed >= FOLD_START && rawDtMs < 180) {
+      emaDtMs = emaDtMs * 0.82 + rawDtMs * 0.18
+      perfSampleCount++
+      if (adaptiveLevel === 0 && perfSampleCount >= 8 && emaDtMs > 26) {
+        adaptiveLevel = 1
+        enableVortices = false
+        activeParticleBudget = Math.min(activeParticleBudget, 36)
+        maxRibbonSegs = Math.min(maxRibbonSegs, 68)
+        for (let i = activeParticleBudget; i < MAX_PARTICLES; i++) particles[i].active = false
+      } else if (adaptiveLevel === 1 && perfSampleCount >= 16 && emaDtMs > 36) {
+        adaptiveLevel = 2
+        activeParticleBudget = Math.min(activeParticleBudget, 20)
+        for (let i = activeParticleBudget; i < MAX_PARTICLES; i++) particles[i].active = false
+        resizeSurfaces()
+      }
+    }
+
+    if (tElapsed < FOLD_START) {
+      phase = 'unsealing'
+      if (mode === 'webgl' && gl && !gl.isContextLost()) {
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+      } else if (ctx2d) {
+        ctx2d.clearRect(0, 0, viewW, viewH)
+      }
+      rafId = requestAnimationFrame(step)
+      return
+    }
+
+    if (tElapsed < FLIGHT_START) {
+      phase = 'folding'
+    } else {
+      phase = 'flying'
+      if (!phase3Triggered) {
+        phase3Triggered = true
+        if (typeof onPhase3Cb === 'function') onPhase3Cb()
+      }
+    }
+
+    // Coarse 30fps throttle on low tier (after authoritative Phase 3 transition check!)
+    if (mode === '2d' && tier === 'low' && lastLowDraw && (now - lastLowDraw) < 31) {
+      rafId = requestAnimationFrame(step)
+      return
+    }
+    lastLowDraw = now
+
+    const pose = updateOrigamiMesh(tElapsed)
+    if (phase === 'flying' && tElapsed <= FLIGHT_START + FLIGHT_DUR + 40) {
+      pushRibbonSample(pose, now)
+    }
+    if (mode === 'webgl') {
+      buildRibbonVertices(now)
+    }
+    const activeQuads = stepParticles(dtSec, now * 0.001, pose, tElapsed)
+
+    if (mode === 'webgl') {
+      if (!renderWebGL(pose, activeQuads, now * 0.001)) {
+        switchTo2DFallback()
+        render2DFallback(pose, now)
+      }
+    } else {
+      render2DFallback(pose, now)
+    }
+
+    // Safety cap if letter reveal animations were externally cancelled
+    if (tElapsed >= FLIGHT_START + FLIGHT_DUR + 950) {
+      stop()
+      return
+    }
+
+    rafId = requestAnimationFrame(step)
+  }
+
+  function onResize() {
+    if (active) resizeSurfaces()
+  }
+
+  function start(opts = {}) {
+    stop()
+    tier = typeof getPerfTier === 'function' ? getPerfTier() : 'high'
+    if (reduced() || tier === 'minimal') {
+      mode = 'off'
+      phase = 'idle'
+      return
+    }
+
+    runs++
+    active = true
+    visible = true
+    phase = 'unsealing'
+    phase3Triggered = false
+    lastLowDraw = 0
+    prevPlanePos = null
+    emitAcc = 0
+    ribbonHead = 0
+    ribbonCount = 0
+    adaptiveLevel = 0
+    emaDtMs = 16.7
+    perfSampleCount = 0
+    onPhase3Cb = opts.onPhase3Start || null
+
+    const rect = opts.noteRect || { left: window.innerWidth * 0.35, top: window.innerHeight * 0.38, width: 240, height: 145 }
+    const sz = opts.noteSize || { w: rect.width, h: rect.height }
+    noteCx = rect.left + rect.width * 0.5
+    noteCy = rect.top + rect.height * 0.5
+    noteW = Math.max(80, sz.w || rect.width || 220)
+    noteH = Math.max(50, sz.h || rect.height || 130)
+    pocketClipY = rect.top + rect.height * 0.50
+
+    for (let i = 0; i < MAX_PARTICLES; i++) particles[i].active = false
+
+    const stage = $('origamiStage')
+    if (stage) stage.hidden = false
+
+    if (tier === 'low' || contextLost) {
+      mode = '2d'
+      activeParticleBudget = 28
+      maxRibbonSegs = 56
+      enableVortices = false
+    } else {
+      const ok = initWebGL()
+      if (ok) {
+        mode = 'webgl'
+        if (isSoftwareGpu) {
+          activeParticleBudget = 36
+          maxRibbonSegs = 64
+          enableVortices = false
+        } else if (tier === 'high') {
+          activeParticleBudget = 110
+          maxRibbonSegs = 120
+          enableVortices = true
+        } else {
+          // balanced mobile/tablet & lower-spec laptops
+          activeParticleBudget = 54
+          maxRibbonSegs = 72
+          enableVortices = false
+        }
+      } else {
+        mode = '2d'
+        activeParticleBudget = 28
+        maxRibbonSegs = 56
+        enableVortices = false
+      }
+    }
+
+    resizeSurfaces()
+    window.addEventListener('resize', onResize, { passive: true })
+    startTime = performance.now()
+    lastFrameTime = startTime
+    rafId = requestAnimationFrame(step)
+  }
+
+  function stop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+    for (const id of timers) clearTimeout(id)
+    timers.clear()
+    window.removeEventListener('resize', onResize)
+
+    disposeGlResources()
+
+    const c2d = $('origami2dCanvas')
+    if (c2d && ctx2d) {
+      ctx2d.clearRect(0, 0, c2d.width, c2d.height)
+    }
+    const silkPath = $('origamiSilkPath')
+    if (silkPath) {
+      silkPath.setAttribute('d', '')
+      silkPath.setAttribute('opacity', '0')
+    }
+    const stage = $('origamiStage')
+    if (stage) stage.hidden = true
+
+    for (let i = 0; i < MAX_PARTICLES; i++) particles[i].active = false
+    ribbonHead = 0
+    ribbonCount = 0
+    ribbonDrawRanges.mainCount = 0
+    ribbonDrawRanges.vortexLCount = 0
+    ribbonDrawRanges.vortexRCount = 0
+    prevPlanePos = null
+    onPhase3Cb = null
+    activeParticleBudget = 0
+    active = false
+    visible = false
+    mode = 'off'
+    phase = 'idle'
+  }
+
+  function getState() {
+    let activeParticles = 0
+    for (let i = 0; i < activeParticleBudget; i++) {
+      if (particles[i].active) activeParticles++
+    }
+    return {
+      active,
+      visible,
+      mode,
+      tier: active ? tier : (typeof getPerfTier === 'function' ? getPerfTier() : tier),
+      phase,
+      rafId,
+      activeTimers: timers.size,
+      activeBuffers: glBuffers.size,
+      activePrograms: glPrograms.size,
+      activeTextures: glTextures.size,
+      particleCount: active ? activeParticleBudget : 0,
+      liveParticles: activeParticles,
+      contextLost,
+      runs
+    }
+  }
+
+  return { start, stop, getState }
+})()
+window.__origamiFlightEngine = OrigamiFlightEngine
+
+// ============================================================================
 // CINEMATIC OPENING CHOREOGRAPHY (ENVELOPE -> ORIGAMI PLANE -> LETTER REVEAL)
 // ============================================================================
 let timer = 0
 let sfxTimers = []
-let wakeInterval = 0
 const motion = new Set()
 
 function clearSfxTimers() {
   for (const id of sfxTimers) clearTimeout(id)
   sfxTimers = []
-  clearInterval(wakeInterval)
-  wakeInterval = 0
 }
 
 function play(node, frames, duration, delay = 0, easing = 'linear') {
@@ -6577,13 +8365,14 @@ function play(node, frames, duration, delay = 0, easing = 'linear') {
 
 function stop() {
   clearTimeout(timer)
+  timer = 0
   clearSfxTimers()
+  OrigamiFlightEngine.stop()
   for (const a of motion) { a.onfinish = null; a.cancel() }
   motion.clear()
-  document.querySelectorAll('#cover>b,.wake-spark').forEach(el => el.remove())
+  document.querySelectorAll('#cover>b').forEach(el => el.remove())
   $('invite').classList.remove('landing')
-  $('flight').setAttribute('hidden', '')
-  $('plane').hidden = $('skip').hidden = true
+  $('skip').hidden = true
   $('letter').inert = false
   $('cover').inert = false
 }
@@ -6670,133 +8459,79 @@ function burst(count) {
   $('cover').append(group)
 }
 
-function emitWakeSpark(x, y) {
-  if (reduced()) return
-  const s = document.createElement('i')
-  s.className = 'wake-spark'
-  const size = 3 + Math.random() * 5
-  const color = Math.random() > 0.5 ? '#ff99c8' : '#8cb8ff'
-  s.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:radial-gradient(circle,#fff 20%,${color} 80%,transparent);box-shadow:0 0 8px ${color}`
-  document.body.append(s)
-  const dx = (Math.random() - 0.5) * 28
-  const dy = 10 + Math.random() * 26
-  s.animate([
-    { opacity: 0.9, transform: 'translate(-50%,-50%) scale(1.1)' },
-    { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.2)` }
-  ], { duration: 720 + Math.random() * 420, easing: 'ease-out' }).onfinish = () => s.remove()
-}
-
-// Cache a single route by viewport. The same samples drive position, bank and wake.
-let cachedFlight
-function flightFrames(route, path) {
-  if (cachedFlight && cachedFlight.path === path) return cachedFlight
-  const len = route.getTotalLength(), tail = len * .24
-  const poses = [], offsets = [], points = []
-  for (let i = 0; i <= 100; i++) {
-    const t = i / 100
-    const dist = len * (.74 * t + .26 * t * t)
-    points.push(route.getPointAtLength(dist))
-    offsets.push({ strokeDashoffset: (tail - dist) + 'px' })
-  }
-  let previous = 0
-  for (let i = 0; i <= 100; i++) {
-    const t = i / 100, p = points[i]
-    const a = points[i - 1] || p, b = points[i + 1] || p
-    let angle = Math.atan2(b.y - a.y, b.x - a.x)
-    if (i) angle = previous + Math.atan2(Math.sin(angle - previous), Math.cos(angle - previous))
-    previous = angle
-    const bank = 38 * Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t)
-    const scale = (1 - Math.pow(1 - Math.min(t * 6, 1), 3)) * (.92 + .22 * Math.sin(t * Math.PI) - .34 * t * t)
-    poses.push({ transform: 'translate3d(' + p.x + 'px,' + p.y + 'px,0) translate(-50%,-50%) rotate(' + angle + 'rad) rotateX(' + bank + 'deg) scale(' + scale + ')' })
-  }
-  cachedFlight = { path, poses, offsets, points, dash: tail + ' ' + (len + 1) }
-  return cachedFlight
-}
-
-function fly() {
-  if (reduced()) return openLetter()
-  soundStudio.playPlaneFlight()
-  const cover = $('cover'), letter = $('letter'), plane = $('plane')
-  const w = cover.clientWidth, h = Math.min(cover.clientHeight, innerHeight)
-  const route = $('trail'), wake = $('wake')
-  const path = 'M ' + w * .5 + ' ' + h * .28 + ' C ' + w * .12 + ' ' + h * .02 + ' ' + (-w * .08) + ' ' + h * .69 + ' ' + w * .32 + ' ' + h * .55 +
-    ' C ' + w * .63 + ' ' + h * .4415 + ' ' + w * .78 + ' ' + h * .015 + ' ' + w * 1.15 + ' ' + h * .06
-  route.setAttribute('d', path)
-  wake.setAttribute('d', path)
-  $('invite').classList.add('landing')
-  letter.dispatchEvent(new Event('approaching'))
-  letter.inert = true
-  letter.hidden = false
-  $('flight').removeAttribute('hidden')
-  plane.hidden = false
-
-  const duration = 2640
-  const { poses, offsets, points, dash } = flightFrames(route, path)
-  wake.setAttribute('stroke-dasharray', dash)
-  const flight = play(plane, poses, duration)
-
-  // Follow the plane's animation clock without querying SVG geometry while flying.
-  clearInterval(wakeInterval)
-  wakeInterval = setInterval(() => {
-    const t = flight.currentTime / duration
-    if (t >= .88 || reduced()) { clearInterval(wakeInterval); wakeInterval = 0; return }
-    if (document.hidden || t <= 0) return
-    const pos = t * (points.length - 1)
-    const i = Math.floor(pos), f = pos - i
-    const a = points[i], b = points[i + 1]
-    emitWakeSpark(a.x + f * (b.x - a.x), a.y + f * (b.y - a.y))
-  }, 85)
-
-  play(wake, offsets, duration)
-  play($('flight'), [{ opacity: 0 }, { opacity: .88, offset: .18 }, { opacity: .72, offset: .72 }, { opacity: 0 }], duration - 180)
-  const soft = 'cubic-bezier(.22, .82, .28, 1)'
-  play($('skip'), [{ opacity: 1 }, { opacity: 0 }], 320, 1510)
-  play(letter, [{ opacity: 0 }, { opacity: 1 }], 920, 1500, 'ease-in-out')
-  play(letter.querySelector('.mount'), [
-    { opacity: 0, transform: 'perspective(1540px) translate3d(-14px, 64px, -160px) rotateX(-13deg) rotateY(9deg) scale(.96)' },
-    { opacity: 1, transform: 'perspective(1540px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1)' }
-  ], 1120, 1740, soft)
-  // Finish on the last staggered item, so the signature and controls settle fully.
-  const items = letter.querySelectorAll('.reveal-item')
-  items.forEach((el, idx) => {
-    const reveal = play(el, [
-      { opacity: 0, transform: 'translate3d(0, 12px, 0)' },
-      { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-    ], 580, 1980 + idx * 55, soft)
-    if (idx === items.length - 1) reveal.onfinish = openLetter
-  })
-  for (const el of letter.querySelectorAll('.friends')) {
-    play(el, [{ opacity: 0 }, { opacity: 1 }], 680, 2240, 'ease-in-out')
-  }
-}
-
 $('mail').onclick = () => {
   soundStudio.suppressScrollUnlock(180)
   scrollTo(0, 0)
   soundStudio.ensureAudio()
   soundStudio.startMusic(true)
-  if (reduced()) {
+  if (reduced() || getPerfTier() === 'minimal') {
     soundStudio.playUnseal()
     return openLetter()
   }
-  $('mail').disabled = true
+  const cover = $('cover'), letter = $('letter'), mail = $('mail')
+  const noteEl = mail.querySelector('.note')
+  const noteRect = noteEl ? noteEl.getBoundingClientRect() : mail.getBoundingClientRect()
+  const noteSize = noteEl && noteEl.offsetWidth > 0 ? { w: noteEl.offsetWidth, h: noteEl.offsetHeight } : { w: noteRect.width, h: noteRect.height }
+  const w = cover.clientWidth || innerWidth
+  const h = Math.min(cover.clientHeight || innerHeight, innerHeight)
+
+  mail.disabled = true
   $('invite').classList.add('inFlight')
-  $('cover').classList.remove('entering')
-  $('cover').classList.add('flying')
+  cover.classList.remove('entering')
   CoverShowcase.sync()
-  $('skip').hidden = false
-  $('skip').focus({ preventScroll: true })
-  $('cover').inert = true
+  if ($('skip')) $('skip').hidden = true
+  cover.inert = true
+
+  OrigamiFlightEngine.start({
+    w,
+    h,
+    noteRect,
+    noteSize,
+    onPhase3Start: () => {
+      if (reduced()) {
+        openLetter()
+        return
+      }
+      soundStudio.playPlaneFlight()
+      $('invite').classList.add('landing')
+      letter.dispatchEvent(new Event('approaching'))
+      letter.inert = true
+      letter.hidden = false
+
+      const soft = 'cubic-bezier(.22, .82, .28, 1)'
+      play(letter, [{ opacity: 0 }, { opacity: 1 }], 920, 1500, 'ease-in-out')
+      play(letter.querySelector('.mount'), [
+        { opacity: 0, transform: 'perspective(1540px) translate3d(-14px, 64px, -160px) rotateX(-13deg) rotateY(9deg) scale(.96)' },
+        { opacity: 1, transform: 'perspective(1540px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1)' }
+      ], 1120, 1740, soft)
+      // Finish on the last staggered item, so the signature and controls settle fully.
+      const items = letter.querySelectorAll('.reveal-item')
+      items.forEach((el, idx) => {
+        const reveal = play(el, [
+          { opacity: 0, transform: 'translate3d(0, 12px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ], 580, 1980 + idx * 55, soft)
+        if (idx === items.length - 1) reveal.onfinish = openLetter
+      })
+      for (const el of letter.querySelectorAll('.friends')) {
+        play(el, [{ opacity: 0 }, { opacity: 1 }], 680, 2240, 'ease-in-out')
+      }
+    }
+  })
+
+  cover.classList.add('flying')
+  CoverShowcase.sync()
 
   // Layered gentle opening sound choreography
   soundStudio.playUnseal()
-  sfxTimers.push(setTimeout(() => soundStudio.playPaperFold(), 740))
-  sfxTimers.push(setTimeout(() => soundStudio.playPaperSlide(), 1520))
+  sfxTimers.push(setTimeout(() => soundStudio.playPaperFold(), 870))
+  sfxTimers.push(setTimeout(() => soundStudio.playPaperSlide(), 1720))
 
-  const lightBurst = matchMedia('(pointer: coarse)').matches && getPerfTier() === 'low'
-  petals(lightBurst ? 18 : 26)
-  burst(lightBurst ? 14 : 20)
-  timer = setTimeout(fly, 2350)
+  const perf = getPerfTier()
+  const petalCount = perf === 'low' ? 6 : (perf === 'balanced' ? 10 : 18)
+  const burstCount = perf === 'low' ? 6 : (perf === 'balanced' ? 8 : 14)
+  petals(petalCount)
+  burst(burstCount)
 }
 
 $('skip').onclick = () => {
@@ -7416,10 +9151,10 @@ function setupPrism(letter) {
     }
   }
 
-  // Smooth continuous loop (pauses cleanly when quiet or hidden)
+  // Smooth continuous loop (pauses cleanly when quiet, hidden, modal open, or inFlight)
   function tick(now) {
     frame = 0
-    if (reduced() || document.hidden || zoom.open) return
+    if (reduced() || document.hidden || zoom.open || $('invite').classList.contains('inFlight')) return
 
     const lowCoarse = isCoarsePointer && getPerfTier() === 'low'
     if (lowCoarse && !pointer && !settling && last && (now - last) < 30) {
@@ -7472,7 +9207,7 @@ function setupPrism(letter) {
   }
 
   function startLoop() {
-    if (!frame && !reduced() && !document.hidden && !zoom.open) {
+    if (!frame && !reduced() && !document.hidden && !zoom.open && !$('invite').classList.contains('inFlight')) {
       last = 0
       lastHeavyDraw = 0
       frame = requestAnimationFrame(tick)
@@ -7499,7 +9234,7 @@ function setupPrism(letter) {
   }
 
   function track(e) {
-    if (!e.isPrimary || reduced() || zoom.open || !$('skip').hidden) return
+    if (!e.isPrimary || reduced() || zoom.open || $('invite').classList.contains('inFlight')) return
     if(e.pointerType==='touch'||(isCoarsePointer&&e.pointerType!=='mouse'))return
     if (cover.hidden) {
       clearTimeout(release)
@@ -7521,7 +9256,7 @@ function setupPrism(letter) {
     still.setAttribute('aria-pressed', String(paused))
     still.setAttribute('aria-label', calm.title)
     still.title = calm.title
-    if (paused && !$('skip').hidden) $('skip').click()
+    if (paused && $('invite').classList.contains('inFlight')) openLetter()
     if (paused && zoom.open && zoom.classList.contains('contact-mode')) stopContactFx(true)
     coverDust.resize()
     CoverShowcase.sync()
